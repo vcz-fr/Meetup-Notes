@@ -7,7 +7,7 @@ By Seifeddin Mansri, Cloud CTO @ Sfeir
 
 ## A delicate situation
 
-The posture of certain governement officials exert a high amount of pressure onto neighboring and partner states. This
+The posture of certain government officials exert a high amount of pressure onto neighboring and partner states. This
 pressure translates into heightened geopolitical, regulatory and organizational stakes. Added to the requirements of
 certain industries, this situation leads to legal, innovation and reputational risks. The best way to limit these risks
 would be for organizations to take control over their destiny. When it comes to IT infrastructure, this translates into
@@ -23,10 +23,10 @@ worth in the hundreds of billions of dollars.
 
 ## Cloud types
 
-Let's explore the some of the types of Clouds. Each comes with its flavors of sovereignty, data protections,
+Let's explore some of the types of Clouds. Each comes with its flavors of sovereignty, data protections,
 capabilities and legal controls.
 
-The **pioneers** such as OVHCloud, Scaleway and Outscale offer the best legal alignment and controls at the highest cost
+The **pioneers** such as OVHcloud, Scaleway and Outscale offer the best legal alignment and controls at the highest cost
 for an equivalent solution. Indeed, these solutions may require IT practitioners to implement missing technical
 requirements, leading to more resource usage and personnel to maintain the solution. These are all relatively small
 actors in the grand scheme of things; their innovation and scaling capabilities are quite small.
@@ -35,7 +35,7 @@ A **private cloud** is dedicated exclusively to a single customer, providing enh
 computing resources. It can be hosted on-premises or by a third-party provider, allowing organizations to benefit from
 cloud computing while maintaining compliance and customization.
 
-A **public cloud** is shared among multiple customers over the internet. It is offers better cost-efficiency,
+A **public cloud** is shared among multiple customers over the internet. It offers better cost-efficiency,
 scalability and flexibility, allowing users to pay only for the resources they use. This is the most famous type of
 Cloud with names such as Amazon Web Services, Azure and Google Cloud Platform. These three are also known as
 hyperscalers for their unfathomable amount of connected computing resources.
@@ -57,24 +57,24 @@ different ways to use Cloud services or assemble them.
 Cloud to a public Cloud Service Provider, while the latter connects multiple public Cloud Service Providers. These
 topologies can lead to more resilient infrastructure overall, with better guarantees if you leverage the best services
 from each provider. Hybrid Cloud can help with controls, since critical applications can be hosted privately. Both
-topologies adds a significant amount of infrastructure complexity; identity and access management, costs, skills, the
+topologies add a significant amount of infrastructure complexity; identity and access management, costs, skills, the
 organization itself.
 
 **Private in Public Cloud** is another option for regulatory reasons, even though they are quite rare. This is about
-physical host separation between customers of the same app and requires renting bate-metal servers, putting
+physical host separation between customers of the same app and requires renting bare-metal servers, putting
 virtualization software or an OS onto them and installing software. Such VMs exist in all major public cloud offerings
 and can also be used for scenarios of rapid datacenter exits.
 
 **Air-gapped Cloud** is a specific flavor of Private Cloud where the control plane is built to not necessitate Internet
-connectivity. For critical workloads, this ensures they or the control plane cannot phone home nor be access outside
+connectivity. For critical workloads, this ensures they or the control plane cannot phone home nor be accessed from outside
 their designated network area. Such installations usually respond to strict technical requirements. Air-gapped being a
 flavor, all the different Cloud offerings are technically achievable; [_Clever Cloud
 AirGap_](https://www.clever.cloud/clever-cloud-airgap/){:rel="nofollow"} provides a software-only solution, [_Google
 Distributed Cloud air-gapped_](https://cloud.google.com/distributed-cloud-air-gapped){:rel="nofollow"} brings _Google
 Cloud Platform_ anywhere and [Clarence](https://clarence-cloud.com){:rel="nofollow"} is a _Google Cloud Platform_
-control plane operated by Proximus and Luxconnect, two IT actors from Luxembourg.
+control plane operated by Proximus and LuxConnect, a Belgian and a Luxembourgish IT actor.
 
-**Confidential Computing** is a relatively new offering which goal is to encrypt data not only at rest and during
+**Confidential Computing** is a relatively new offering whose goal is to encrypt data not only at rest and during
 transfer but also _while processing it_. This level of data protection may require code changes, may not be mature
 enough today and significantly increase infrastructure costs. Users of this solution must be aware that there are two
 variants with different properties: Confidential VMs and Secure Enclaves.
@@ -88,7 +88,7 @@ source of trust.
 **Trusted Cloud** is the newest offering that goes in the same direction as _Local Controls_ but one step further; the
 governance of the solution is guaranteed to be local and it is certified to run regulated workloads following the
 regulations of the same jurisdiction. Unfortunately, all is not perfect as the first solutions to have achieved this
-certifications are derived from hyperscaler control planes:
+certification are derived from hyperscaler control planes:
 
 - [Bleu](https://www.bleucloud.fr){:rel="nofollow"} is a collaboration between Capgemini and Orange offering Azure and
   other Microsoft services in a trusted environment;
@@ -99,7 +99,7 @@ This leads to legal complexities due to the provenance of the control plane, bot
 alleviate these, _Trusted Cloud_ providers tend to implement stringent update procedures:
 
 1. The control plane provider notifies the _Trusted Cloud_ provider of an update for their control plane;
-2. The _Trusted Cloud_ provider create a Quarantine environment to host and test the new version of the control plane;
+2. The _Trusted Cloud_ provider creates a Quarantine environment to host and test the new version of the control plane;
 3. After an observation period that usually lasts two weeks, the production environment gets updated with the validated
    version of the control plane.
 
@@ -110,15 +110,15 @@ observe it in "Sovereign" or "Federal" installations managed by public Cloud Ser
 _Trusted Cloud_ is the control plane source code access from local actors!
 
 There have been attempts to create **European Cloud** providers such as [Gaia-X](https://gaia-x.eu){:rel="nofollow"},
-OVHCloud, [AWS European Sovereign Cloud](https://aws.eu){:rel="nofollow"} and SAP, but they do not fall under any
+OVHcloud, [AWS European Sovereign Cloud](https://aws.eu){:rel="nofollow"} and SAP, but they do not fall under any
 official classification. Gaia-X, for instance, does not aim to be a provider anymore but a "framework" while AWS
-European Sovereign Cloud is a locally governed entity of _Amazon Web Services_ running the _Amazon Web Services_ control
-plane in Ireland, which is not perfectly sovereign.
+European Sovereign Cloud is a locally governed entity of _Amazon Web Services_ running in Germany separately from other _Amazon Web Services_ Regions but still owned by a US
+company, which is not perfectly sovereign.
 
 ## SecNumCloud 3.2
 
 Certain states created their regulatory frameworks and requirement specifications. In France, the government agency in
-charge of information technology, [ANSSI](https://cyber.gouv.fr){:rel="nofollow"}, manages a [collection of regulatory
+charge of cybersecurity, [ANSSI](https://cyber.gouv.fr){:rel="nofollow"}, manages a [collection of regulatory
 frameworks](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/comprendre-levaluation-de-securite/qualification-de-produit-et-services/referentiels-qualification/){:rel="nofollow"}
 related to information systems.
 
@@ -140,7 +140,7 @@ It happens for some platforms to be so complex that their validated scope grows 
 sovereign hosting provider for Microsoft solutions to qualify the hosted collaboration platform Microsoft 365, the
 identity platform Entra, the OSes and database software platforms, the Cloud control plane —and so on— separately.
 Sometimes, the Cloud control planes require an identity and authorization backplane that they cannot provide, like
-Google–Cloud-based hosting providers which expose the same Console but relies on the managed identity federation service
+Google–Cloud-based hosting providers which expose the same Console but rely on the managed identity federation service
 to connect users to their Cloud identities.
 
 A critical question remains unanswered: is **Trusted Cloud** just a trend or will it last?

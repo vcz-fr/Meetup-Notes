@@ -10,7 +10,7 @@ By [Jean-Baptiste Dusseaut](https://twitter.com/bodysplash){:rel="nofollow"}, Pr
 
 DDD, Domain Driven Design, gets application development to be driven by the domain.
 
-Developpers generally move through the following steps during their careers:
+Developers generally move through the following steps during their careers:
 1. Specific technical development: Very straightforward but causes code duplication and does not give enough domain
    context;
 2. Generic technical development: Causes less code duplication but does not give enough domain context;
@@ -26,13 +26,13 @@ capturing the ideas in the software.
 
 ## Tactical and Strategic DDD
 
-There are multiple approaches to DDD. The most common one relates to patterns that can be applied to get put the domain
+There are multiple approaches to DDD. The most common one relates to patterns that can be applied to put the domain
 at the center of the application: aggregates, entities, Value Objects, Services and Repositories. This approach, called
 "Tactical DDD", may not be the best suited to the project you are building. It may sit too far from the domain you are
 modeling and feel anemic.
 
-An alternative approach is Strategic DDD, that is orienting the architecture towards the domain. It was Martin Fowler
-that said that architecture is the set of decisions you wish you would have made successfully. You want to minimize the
+An alternative approach is Strategic DDD, that is orienting the architecture towards the domain. It was Ralph Johnson that said that architecture is the set of decisions you wish you could get right early in a
+project. You want to minimize the
 set of bad decisions and make them less permanent.
 
 ### Bounded context
@@ -40,8 +40,8 @@ set of bad decisions and make them less permanent.
 An application may sit at the frontier between multiple domains and terms may have different meanings that may not
 benefit from being merged. In e-commerce, "order" is used to describe the set of items a customer wants as well as the
 package to send to them. These two definitions do not have everything in common: customers send orders with prices and
-coupons, delivery services receive instructions to locate items and plan the delivery. The customer is not interested by
-the path taken by each individual item and delivery services are not interested by the price paid by the customer.
+coupons, delivery services receive instructions to locate items and plan the delivery. The customer is not interested in
+the path taken by each individual item and delivery services are not interested in the price paid by the customer.
 
 A Bounded context is a subdomain within the larger domain of the problem to solve. Bounded contexts can be linked within
 a Bounded contexts map. In there, relations may have multiple meanings, including:
@@ -73,7 +73,7 @@ relevant to create, externalize the development, use externally developed compon
 standpoint, each component may be implemented with Tactical DDD, CRUD, CQRS or Event Sourcing, take requests through a
 REST API, a Message broker topic, gRPC or a custom protocol and be implemented in a Functional, Object, Dynamic or
 Static fashion. Any of these choices are correct as long as they are backed up. Here, an error will only impact the
-surrounding bounding context and not the whole application.
+surrounding bounded context and not the whole application.
 
 ### Recommendations
 
@@ -90,7 +90,7 @@ run further analyses, which is the point of Strategic DDD. This means that DDD i
 
 ### Communication between Bounded Contexts
 
-If your Bounded Contextx are internal, you may use the technology that is the most relevant for your use cases. If it is
+If your Bounded Contexts are internal, you may use the technology that is the most relevant for your use cases. If it is
 external, use standards such as REST APIs with JSON.
 
 ### Bounded contexts inside a monolith

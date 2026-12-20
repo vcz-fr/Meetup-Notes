@@ -18,10 +18,10 @@ One of the key concepts of Software Craftsmanship is the community. This concept
 during the last ten years with a shift from mostly online sharing to Groups such as [Okiwi](https://okiwi.org/){:rel="nofollow"},
 Meetups, Brown Bag Lunches, Coding Dojos and entire conferences like the [BDX I/O](https://www.bdx.io/){:rel="nofollow"}.
 
-Software development is not just defined by a set of people writing lines of codes. This step is preceded and followed
+Software development is not just defined by a set of people writing lines of code. This step is preceded and followed
 by a list of decisions that will ease future maintenance, if applicable. Developers are constantly reading software thus
 making decisions that tend to make the code understandable more quickly will prove beneficial to the development teams
-in the long term. This can avoid situations such as retro-engineering each piece of code or rewriting from scratch.
+in the long term. This can avoid situations such as reverse engineering each piece of code or rewriting from scratch.
 Software quality is a very vast domain that spreads across architecture, code and tests.
 
 ## Architecture
@@ -42,7 +42,7 @@ Statistically speaking, the number of tests and the number of bugs are correlate
 is tested, the fewer the bugs.
 
 It is common practice using code coverage to identify code sections that have not been tested. This is not a bad thing
-if and only if your tests are relevant! To help with that, TDD is recommended. Not only it will strenghten your code,
+if and only if your tests are relevant! To help with that, TDD is recommended. Not only will it strengthen your code,
 TDD also reduces the feedback loop, failing faster and allowing you to spend more time focused on your code.
 
 Well-made tests lead to less refactoring, frustrating development experience, attention loss, time lost understanding
@@ -71,7 +71,7 @@ You never need to comment everything as long as your code is clear.
 > Good read: [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882){:rel="nofollow"},
 > by Robert C. Martin.
 
-The number of code smells is negatively correlated with the number of bugs in your application. There are tools that can
+The number of code smells is positively correlated with the number of bugs in your application. There are tools that can
 detect such issues such as your favorite linter or [SonarQube](https://www.sonarqube.org/){:rel="nofollow"}. Used
 correctly, their reports help technical teams identifying issues and solving errors before they happen, reducing
 maintenance costs for companies and future developers.
@@ -85,7 +85,7 @@ Sometimes, the correction of an issue may necessitate the correction of another 
 code may have a disastrous impact on developers such as skill or motivation loss. This situation can be related to the [Boiling Frog metaphor](https://en.wikipedia.org/wiki/Boiling_frog){:rel="nofollow"}.
 
 It is normal for technical debt to evolve with time. Sometimes, you have to make concessions for some piece of software
-to be ready sooner. Keep in mind that, much like an actual credit, technical debt must be repaid as soon as possible and
+to be ready sooner. Keep in mind that, much like an actual loan, technical debt must be repaid as soon as possible and
 must be kept in check in order not to grow exponentially over time.
 
 To keep technical debt in check, you can opt for code reviews as they diffuse code ownership and ideas and help
@@ -110,7 +110,7 @@ purposes."_
 
 Also dangerous is over-quality: always choosing the rewrite route does not always lead to better results. Even though
 your developers will always use the trending technologies, this leads to hazardous bets on the future of the rewritten
-applications and may not solve the issues laying around.
+applications and may not solve the issues lying around.
 
 ## Practices
 
@@ -120,7 +120,7 @@ Software Quality is not just limited to SonarQube as much as Agile is not limite
 
 Some practices induce organizational debt, which may also affect production: how change is conducted, communication, offshore teams, team turnover, remote, team heterogeneity.
 
-Software Craftsmanship is starting to take flight in 2019 and we might start to see parallels with Agile soon: events, best practices. This philosophy is still on its premises and applied heterogeneously.
+Software Craftsmanship is starting to take flight in 2019 and we might start to see parallels with Agile soon: events, best practices. This philosophy is still in its infancy and applied heterogeneously.
 
 ## Questions and Answers session
 
@@ -134,8 +134,8 @@ Technical debt is not always linked to conscious decisions and shortcuts. It is 
 
 ### How to sell Technical debt?
 
-Technical debt is contracted during development and refunded by its resolution. If debt starts to become uncontrollable, start rejecting new features. Some development teams add debt refunding to their backlogs and prioritize it with their other tasks.
+Technical debt is contracted during development and repaid by its resolution. If debt starts to become uncontrollable, start rejecting new features. Some development teams add debt refunding to their backlogs and prioritize it with their other tasks.
 
 ### Including C-Levels to Software Quality
 
-Present solid studies, preferably executive summaries. Talk about the notion of debt, its relationship with bugs, experience feedbacks from other companies. Show examples of companies that applied and did not apply Software Craftsmanship practices. If this does not lead to anything, let it go.
+Present solid studies, preferably executive summaries. Talk about the notion of debt, its relationship with bugs, experience feedback from other companies. Show examples of companies that applied and did not apply Software Craftsmanship practices. If this does not lead to anything, let it go.

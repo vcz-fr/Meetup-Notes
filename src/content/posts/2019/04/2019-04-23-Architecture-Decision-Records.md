@@ -6,13 +6,12 @@ title: "Architecture Decision Records"
 ## Google News
 
 * During the Google Next 2019 event, new projects have been announced: [Anthos](https://cloud.google.com/anthos/){:rel="nofollow"},
-  [Cloud Run](https://cloud.google.com/run/){:rel="nofollow"} and [Cloud SQL](https://cloud.google.com/sql/){:rel="nofollow"}.
-    * Anthos is basically the new Google Cloud Platform. It can manage private, hybrid and multi-cloud solutions,
-      meaning that it can manage solutions hosted on Azure or AWS. In addition, Anthos Migrate can help companies
-      bringing their applications to the Cloud.
+  [Cloud Run](https://cloud.google.com/run/){:rel="nofollow"} Beta with upcoming support for [Cloud SQL](https://cloud.google.com/sql/){:rel="nofollow"}.
+    * Anthos can manage private, hybrid and multi-cloud solutions. In addition, Anthos Migrate can help companies
+      bring their applications to the Cloud.
     * Cloud Run allows deploying containers that will be managed automatically like serverless applications.
-    * Cloud SQL is the managed database service that was missing from Google Cloud Platform's offering. It currently
-      supports MySQL, PostgreSQL and SQL Server.
+    * Cloud SQL is Google Cloud Platform's managed relational database service. It currently supports MySQL and
+      PostgreSQL.
 * Devfest: no Devfest for Bordeaux yet but do not miss out on the [Devfest Lille](https://devfest.gdglille.org/){:rel="nofollow"}
   on June 14th, [Devfest Toulouse](https://2019.devfesttoulouse.fr/){:rel="nofollow"} on October 3rd and [Devfest Nantes](https://devfest.gdgnantes.com/){:rel="nofollow"}
   on October 21st and 22nd;
@@ -63,16 +62,16 @@ One of the most common forms of documentation is to have a Wiki, an architecture
 the choices and evolutions made to reach the diagram. This approach works but forces the application to always be
 aligned with the documentation. An alignment issue can cause the loss of part of the project history, which can lead to
 the ossification to a part of the project. This, in turn, can either lead to increased debt if the development team is
-afraid to break things or actual breakeage in case they should not have removed code that looked unused.
+afraid to break things or actual breakage in case they should not have removed code that looked unused.
 
 What if, instead of documenting the whole application at every instant, we focused on a history that has the power to
-render part of an application obsolete and safely detacheable? That is where ADRs come into play.
+render part of an application obsolete and safely detachable? That is where ADRs come into play.
 
 ### Architecture Decision Records
 
 #### Rules and composition
 
-There are many formats of ADRs and the best one fits to your team and systems. Nevertheless, an Architect Decision
+There are many formats of ADRs and the best one fits to your team and systems. Nevertheless, an Architecture Decision
 Record will always contain the following set of information:
 - ID: Like an RFC ID. ADR-001, for instance;
 - Title: As relevant as possible;
@@ -92,7 +91,7 @@ replaced in its status and the newer ADR must also mention it in its context.
 
 An ADR can only have the following statuses:
 - Proposal: The only state during which the ADR can be discussed and its contents can change;
-- Accepted: The decision reached consensus and is goind to be put into practice. No change is allowed in the content of
+- Accepted: The decision reached consensus and is going to be put into practice. No change is allowed in the content of
   the ADR except for additions in the status field;
 - Rejected: The decision has not been accepted and is recorded as such.
 
@@ -120,7 +119,7 @@ Working with ADRs will enable you to keep a history of the choices made in a pro
 the teams and discussed. Maintaining this solution requires processes so its integration in your daily Agile must be
 clarified and agreed upon from the start, as well as the format you want to respect.
 
-It is very important to stick to the process of redacting these documents for the future of the product you are
+It is very important to stick to the process of writing these documents for the future of the product you are
 developing!
 
 ### Questions and Answers session

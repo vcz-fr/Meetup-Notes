@@ -13,7 +13,7 @@ Imagine an application used on many devices of different shapes, sizes and OSes.
 state-of-the-art RESTful API. The API delivers the exact same resources irrespective of the requesting device, user or
 OS, even though all applications will not have the same needs since they do not have the same capabilities or abilities
 at all. Moreover, APIs tend to increase in openness and genericity of purpose. Thus, they are optimized for the business
-and their own constraints but no the end users'.
+and their own constraints but not the end users'.
 
 The Backend for Frontend approach, often seen as "BFF", proposes to proxy the API requests and responses to adapt them
 to their specific use cases. This way, you could greatly reduce network calls, even compose them. Frontend teams are
@@ -56,10 +56,10 @@ is the spiritual successor of [Flux](https://facebook.github.io/flux/), by Faceb
 application produces Actions that are sent to a Dispatcher which triggers operations. The operations could very well
 produce Actions, etc.
 
-Dan Abramov has also been inspired by the idea of immutability, Reactive and Elm. Redux posesses Views which generate
+Dan Abramov has also been inspired by the idea of immutability, Reactive and Elm. Redux possesses Views which generate
 Actions sending notifications to Reducers which trigger operations related to Stores. A Reducer is similar to a state
 machine: from a state S, the action A shall lead you in the state S'. Of course, this only works if the implied
-function, the Reducer, is idempotent and pure. That is, if an input always leads to the same instructions and if they
+function, the Reducer, is pure. That is, if an input always leads to the same instructions and if they
 induce no side effect.
 
 One simple advantage of this approach is that, provided the log of actions are conserved, bugs become naturally

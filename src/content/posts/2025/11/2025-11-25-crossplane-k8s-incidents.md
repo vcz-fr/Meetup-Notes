@@ -8,7 +8,7 @@ By Vivien Ramahandry, Lead SRE @ Jump
 
 ### Context
 
-Software engineering is an ever-evolving topic that grows in complexity over time by the amount and systems,
+Software engineering is an ever-evolving topic that grows in complexity over time by the amount of systems,
 specialization and business knowledge it touches on. The last decade has seen data, AI and the Cloud taking shape and
 growing in adoption. Kubernetes has become the _de facto_ platform for hosting apps, from the point of view of
 developers in larger organizations. Outside of the situations where it may be less desirable, development teams have
@@ -33,7 +33,7 @@ are designed to reduce the prevalence of these issues.
 ### Crossplane
 
 Created by Upbound and CNCF Graduated since November 2025, Crossplane is technologically mature and used in production
-is large organizations. It is designed to extend the orchestration and provisioning capabilities of Kubernetes to
+in large organizations. It is designed to extend the orchestration and provisioning capabilities of Kubernetes to
 external resources, especially Cloud. Like with most Kubernetes-based solution, it is configured with YAML manifests.
 
 #### A refresher about Kubernetes
@@ -53,7 +53,7 @@ of the managed resources, Crossplane will reset the resource configuration to it
 Crossplane creates a set of [CustomResourceDefinitions (CRDs)](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/){:rel="nofollow"}
 once installed. It won't immediately be able to provision Cloud resources, as this requires authorization from the Cloud
 provider. However, it's possible to replicate what would happen in a real AWS Account by additionally setting up
-[Minikube](https://minikube.sigs.k8s.io){:rel="nofollow"} and [Localstack](https://www.localstack.cloud){:rel="nofollow"}.
+[Minikube](https://minikube.sigs.k8s.io){:rel="nofollow"} and [LocalStack](https://www.localstack.cloud){:rel="nofollow"}.
 For real environments, we would create a Crossplane [ProviderConfig](https://docs.crossplane.io/latest/packages/providers/#provider-configuration){:rel="nofollow"}
 to configure the connection to the Cloud provider.
 
@@ -63,7 +63,7 @@ Once the resource has been properly configured, the managementPolicy can be adap
 resource.
 
 Crossplane is not particularly hard to master and can be relevant for development teams familiar with Kubernetes and
-Cloud services. It is best used for resources which lifecycle is tied with the app they serve, less so for foundational
+Cloud services. It is best used for resources whose lifecycle is tied with the app they serve, less so for foundational
 resources such as network components, shared infrastructure or complex configurations.
 
 ### Questions and Answers
@@ -84,7 +84,7 @@ can be provisioned. Non-official providers would work too with some quirks.
 
 For development teams already familiar with Kubernetes, Helm and their Cloud provider, the ability to template and
 provision common Cloud resources with their app does help. Organizations developing apps following similar topologies
-could go as far as implemting them as Helm Charts capturing Cloud resources as well.
+could go as far as implementing them as Helm Charts capturing Cloud resources as well.
 
 #### How can one follow Crossplane changes to resources?
 
@@ -104,7 +104,7 @@ with underlying hardware and adds features thanks to this integration and its ec
 In any base resource, Kubernetes has mechanisms for apps to report their health under different angles:
 
 - The liveness probe indicates that the app is healthy;
-- The readiness probe informs the the app is ready to receive traffic;
+- The readiness probe informs that the app is ready to receive traffic;
 - The startup probe is rare to be seen. This is for slow-starting apps to report when they are ready to handle traffic
   for the first time.
 
@@ -126,7 +126,7 @@ This happens when development teams do not understand what probes are for and im
 with the message broker was not enough because the apps were still crash looping. The chosen solution was to edit the
 probes in all the manifests, to request for liveness and readiness probes to be implemented the proper way, to formally
 prohibit external dependencies in probe code and for a non-native endpoint to be added for apps that really wish to
-expose the srtates of their dependencies.
+expose the states of their dependencies.
 
 There was an alternate solution: restarting all kubelets then all the pods at once to solve app dependency issues.
 
@@ -135,28 +135,28 @@ There was an alternate solution: restarting all kubelets then all the pods at on
 Helm is a Kubernetes package manager, a templating tool and an app lifecycle management service.
 
 In this story, a migration from Helm v2 to v3 was in progress. Before concluding the migration, some cleanup was in
-order and it turns out the cleanup may have caught resources that it shouldn't have because their API version was
+order and it turns out the cleanup may have caught resources that it shouldn't have because their type was
 "helm.sh/release.v1"! 
 
 > \- "v1"? That's so old that it should have been deleted ages ago!  
 > \- Not too fast! These resources were critical for Helm!
 
-Indeed, some of these resources were storing the state of Helm and of the apps it managed. Simply recreating thoses
+Indeed, some of these resources were storing the state of Helm and of the apps it managed. Simply recreating those
 resources manually doesn't cut it because Helm only manages resources created by Helm. You cannot re-install Helm from
 scratch either in a production environment. So is all hope lost?
 
 Not really, but only because the etcd database was backed up. Restoring the service required extracting the right data
 and manually applying the missing resources with a Shell script. Solutions such as [Velero](https://velero.io){:rel="nofollow"}
-can protect against these kinds on incidents, in only they are installed before they happen.
+can protect against these kinds of incidents, if only they are installed before they happen.
 
-There are alternate solutions: if the deployments were automated through [ArgoCD](https://argo-cd.readthedocs.io/en/stable/){:rel="nofollow"}
-or [FluxCD](https://fluxcd.io){:rel="nofollow"}, the source of truth would have moved from Kubernetes-managed resources
-to Git. By the way ArgoCD is compatible with Helm boes does not use Helm under the hood while FluxCD does! FluxCD is
+There are alternate solutions: if the deployments were automated through [Argo CD](https://argo-cd.readthedocs.io/en/stable/){:rel="nofollow"}
+or [Flux](https://fluxcd.io){:rel="nofollow"}, the source of truth would have moved from Kubernetes-managed resources
+to Git. By the way Argo CD is compatible with Helm but does not use Helm under the hood while Flux does! Flux is
 thus exposed to some Helm issues. In any case, GitOps prevents certain classes of issues but are not effective against
 all of them.
 
 One last theory that could be worth experimenting would be to deploy a fake secret that would fool Helm into believing
-that a realease happened.
+that a release happened.
 
 #### Two VirtualServices, one URL
 
@@ -168,13 +168,13 @@ developed and hosted in Kubernetes. In these situations, developers tend to copy
 work. This caused the VirtualService resources to listen for the same URLs, which might not seem much but caused all
 apps to somehow become unreachable even though they were all up.
 
-Helf of the network calls to the service responded with 4xx and the rest with 5xx, which made debugging way harder then
+Half of the network calls to the service responded with 4xx and the rest with 5xx, which made debugging way harder than
 it should have been. This was caused by a load balancing mechanism similar to a round robin from the Ingress controller
 to the two VirtualServices. There is no definitive fix, however there are solutions to validate manifests before
-applying them: ValidatingAdmissionControllers and MutatingAdmissionControllers
+applying them: ValidatingAdmissionWebhooks and ValidatingAdmissionPolicies
 ([documentation](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/){:rel="nofollow"}).
 
-While they are not very ops-friendly today, solutions like [OpenPolicyAgent](https://www.openpolicyagent.org){:rel="nofollow"}
+While they are not very ops-friendly today, solutions like [Open Policy Agent](https://www.openpolicyagent.org){:rel="nofollow"}
 and [Kyverno](https://kyverno.io){:rel="nofollow"} implement the specification well enough that such issues can be
 prevented with custom rules.
 
@@ -185,7 +185,7 @@ clusters deployed manually with tools such as [kubeadm](https://kubernetes.io/do
 cluster administrators must monitor certificate renewal even though it is automated by default.
 
 In this story, certificates were _manually_ managed, which must be avoided when possible. Certificates were about to
-expired though thankfully didn't. In the scenario where they did expire, what would have happened?
+expire though thankfully didn't. In the scenario where they did expire, what would have happened?
 
 - Kubernetes clients cannot talk with the API server;
 - Nodes cannot talk with the API server;
@@ -209,11 +209,11 @@ if their renewal is automated or not, put calendar events if you need to. If you
 Kubernetes components using a ServiceAccount, don't use the long-lived token issued with the Service Account and
 generate time-bound tokens using the [TokenRequest API](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-request-v1/){:rel="nofollow"}.
 Finally, you may use [enix/x509-certificate-exporter](https://github.com/enix/x509-certificate-exporter){:rel="nofollow"}
-to back up your certificates.
+to monitor your certificates' expiration.
 
 #### systemd, where are you?
 
-In this story, a manually deployed cluster was being migrated to a kubeadm one. The intentions were commendable: ubuntu
+In this story, a manually deployed cluster was being migrated to a kubeadm one. The intentions were commendable: Ubuntu
 22.04 (latest stable at the time), [Cilium CNI](https://cilium.io/use-cases/cni/){:rel="nofollow"}, baremetal nodes,
 immutable infrastructure (cattle, rather than pets) and GitOps-managed apps.
 
@@ -221,7 +221,7 @@ During the migrations, nodes only became responsive on their management IP and t
 All containers became unreachable, probes were failing and control plane components were crash-looping. Reinstalling the
 nodes did not solve anything.
 
-It turns out that on this version of Ubuntu systemd introduced a subcomponent called `systemd-networkd` which resets
+It turns out that this version of Ubuntu switched to `systemd-networkd`, a systemd component which resets
 network routing rules on startup. All is fine since the infrastructure is immutable. Well the infrastructure sure was
 but not the OS: nodes had a component that would trigger OS updates whenever a vulnerability was found. Such a
 vulnerability happened, which triggered updates, a node restart, then `systemd-networkd` reset the route table and
@@ -231,7 +231,7 @@ updates on every node of the cluster.
 Whether you like it or not, you cannot delete systemd and should not stop updating your nodes. However, you could set up
 your systems differently: creating a secure base image, testing it and deploying it in a rolling update. Ideally, you
 might prefer minimalistic OSes like [Talos Linux](https://www.talos.dev){:rel="nofollow"} or [Flatcar Container Linux](https://www.flatcar.org){:rel="nofollow"},
-which only contain the absolute minimum to run containers and cannot be updated.
+which only contain the absolute minimum to run containers and cannot be modified at runtime.
 
 ### Takeaways
 
@@ -243,5 +243,5 @@ do anything the hard way and make everything immutable to simplify management ta
 
 #### Was there a situation where things went wrong?
 
-None where production was broken and beyond repair but situations where neighboring systems where! Kubernetes just works
+None where production was broken and beyond repair but situations where neighboring systems were! Kubernetes just works
 and prevents a lot of incidents when used correctly, which is the hard part.

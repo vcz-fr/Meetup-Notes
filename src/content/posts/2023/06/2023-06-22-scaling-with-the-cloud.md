@@ -9,7 +9,7 @@ By Christophe Héral, VP of Engineering @ Wanteeed
 
 ### History
 
-Wanteeed works with a press agency which wrote an article for _Le Monde_, a French journal. This article helped
+Wanteeed works with a press agency which wrote an article for _Le Monde_, a French newspaper. This article helped
 popularize the platform so much that _TF1_, a French TV station, wanted to publish a story about them on the daily news.
 This news segment would generate a spectacular need for IT infrastructure scaling. How can things be kept under control?
 
@@ -22,7 +22,7 @@ Fortunately, these events can be prepared and Wanteed would need to do the follo
 
 ### Planning phase begins
 
-Worst case scenario, the infrastructure catastrophically fails because of a overload of visitors. A temporary
+Worst case scenario, the infrastructure catastrophically fails because of an overload of visitors. A temporary
 redirection ([HTTP 302](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302){:rel="nofollow"}) leading to a
 static homepage dedicated to the event to optimize for conversion could mitigate this. And if this were to fail, a
 static homepage deployed with Cloudflare and Infrastructure as Code with [Terraform](https://www.terraform.io/){:rel="nofollow"}
@@ -34,8 +34,8 @@ your usual 4vCPU and 15GB RAM instance is priced $15/d. The exposure this event 
 database infrastructure would need to be upgraded for the event and no more to avoid incurring costs for no reason. A 4x
 upgrade to 16vCPU and 104GB RAM would cost $65/d.
 
-On the compute side, with Cloud Run and a NodeJS API, would it be preferable to consider horizontal or vertical scaling?
-NodeJS runs tasks on one flow —which is often a source of confusion because NodeJS does not run in a single thread!—,
+On the compute side, with Cloud Run and a Node.js API, would it be preferable to consider horizontal or vertical scaling?
+Node.js runs tasks on one flow —which is often a source of confusion because Node.js does not run in a single thread!—,
 therefore horizontal scaling is preferable. Autoscaling is a great option if the containers can start fast and the
 traffic increase is progressive. Unfortunately a sharp increase of traffic is expected here, which meant that
 infrastructure had to be prepared.
@@ -123,12 +123,12 @@ great but developers were not feeling it. So what's up?
 
 CDK has been announced some time before re:Invent 2018 ([blog post](https://aws.amazon.com/blogs/developer/aws-cdk-developer-preview/){:rel="nofollow"})
 and made generally available in July 2019 ([blog post](https://aws.amazon.com/about-aws/whats-new/2019/07/the-aws-cloud-development-kit-aws-cdk-is-now-generally-available1/){:rel="nofollow"}).
-When interest in this technology was building up, [CDK8S](https://cdk8s.io/){:rel="nofollow"} and [CDKTF](https://developer.hashicorp.com/terraform/cdktf){:rel="nofollow"}
+When interest in this technology was building up, [cdk8s](https://cdk8s.io/){:rel="nofollow"} and [CDKTF](https://developer.hashicorp.com/terraform/cdktf){:rel="nofollow"}
 were reaching a sufficient level of maturity, with a glimpse of developer-friendly interfaces.
 
-[CDK Constructs](https://docs.aws.amazon.com/cdk/v2/guide/constructs.html){:rel="nofollow"} sealed the deal. By they
+[CDK Constructs](https://docs.aws.amazon.com/cdk/v2/guide/constructs.html){:rel="nofollow"} sealed the deal. By their
 nature, they represent all the abstraction that is needed to engage with infrastructure. They can abstract a single
-service very well or connecta collection of them by taking care of repetitive or complicated stuff. Higher level
+service very well or connect a collection of them by taking care of repetitive or complicated stuff. Higher level
 Constructs would be opinionated in their security, cohesiveness and integration to simplify developer experience. This
 enabled developers to deploy more easily, using TypeScript code. In just one year, adoption grew to 350 microservices!
 
@@ -137,21 +137,21 @@ enabled developers to deploy more easily, using TypeScript code. In just one yea
 The key to this adoption was good initial design, introducing key developers, prototyping with them and standardising
 the approach. As for the Constructs themselves, they adopted a product approach. If the product is good, it sells
 itself. Changelog, support, announcements and branding are an integral part of the product. And as with any product, the
-idea was to deliver fast and get feedbacks to iterate faster and faster. It started with the priority at that time, EKS
+idea was to deliver fast and get feedback to iterate faster and faster. It started with the priority at that time, EKS
 APIs and [Amazon S3 buckets](https://aws.amazon.com/s3/){:rel="nofollow"} then the project grew and grew with the needs
 and migrations from the Old way of running infrastructure were progressively automated.
 
 This product is not meant to cover 100% of the technical needs. Some services are not supported, some may never be. All
 infrastructure cannot fit in the mold and this is not a bad thing! This product concentrates on the golden path without
-being in the path to innovation. It becomes more extensible and integrates progresively more stuff: CDK8s, Helm
+being in the path to innovation. It becomes more extensible and integrates progressively more stuff: cdk8s, Helm
 deployments, developer contributions and so on. Thanks to its surrounding code, this abstraction is agnostic enough
 relative to what's deployed. So much that some components could transparently be replaced with others and their
 migrations automatically handled.
 
-This model enabled an organizational shift such that developement teams could autonomously deliver services end to end
+This model enabled an organizational shift such that development teams could autonomously deliver services end to end
 and SREs could work on improving the platform reliability again. New developers would be onboarded by their team
 members, with support and examples provided by them. Only complex issues and questions reached support after a while.
 
 Oh and what's **Spinak** you ask? Well that's the internal name for this product. The idea for this name came from
-Popeye, this fictional character that derives its incredible strength from eating spinach. This strength enables him to
-boost his productivity and save Olivia, of course!
+Popeye, this fictional character that derives his incredible strength from eating spinach. This strength enables him to
+boost his productivity and save Olive Oyl, of course!

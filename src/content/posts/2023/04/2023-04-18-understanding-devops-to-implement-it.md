@@ -7,18 +7,18 @@ By Mehdi El Kouhen, Cloud & DevOps Architect @ Ippon Technologies
 
 ## What is DevOps
 
-The DevOps movement has been founded in 2009 by Patrick Dubois after he noticed that operations teams were having
+The DevOps movement was founded in 2009 by Patrick Debois after he noticed that operations teams were having
 trouble moving to Agile, a transition which posed no trouble to development teams. He considered that both teams should
 collaborate more and to that extent that the concept of Agile should be pushed further.
 
 He developed the following pillars for DevOps:
 
+- Culture: Sharing common ideas, vocabulary and vision to efficiently focus on novel matters;
 - Automation: Improving velocity, simplicity, security. Less humans in the loop means that systems can be brought up and
   down faster, thus shortening feedback time and accelerating the business even more;
 - Measurements: You cannot control what you cannot measure. This pillar is about measuring what matter to have a sense
   on what improvements to prioritize, understanding their impact across the board and identifying potential issues by
   correlating them with captured metrics;
-- Culture: Sharing common ideas, vocabulary and vision to efficiently focus on novel matters;
 - Sharing: Documenting and sharing knowledge to ensure everybody is on the same page and raise the technical bar.
 
 ## Exploring the pillars
@@ -55,9 +55,9 @@ _CD_ means two things depending on the context: it's either "Continuous Delivery
 is about being able to deploy some package issued by the CI part of a pipeline. Not automatically though as automated
 deployments necessitate advanced capabilities in terms of deployment strategies and observability. An example of
 deployment strategies is Canary deployments, which limits a new version of a software to a set of the user base that
-grows to 100% over a period of time. If you wish to use this method, be especially careful about retrocompatibility: you
+grows to 100% over a period of time. If you wish to use this method, be especially careful about backward compatibility: you
 may host multiple versions of your software backed by the same data layer, migrations can cause the old version to break
-or the new version to be fed inconsistend data. Similarly, session preservation is a common issue for canary
+or the new version to be fed inconsistent data. Similarly, session preservation is a common issue for canary
 deployments. Having to reconnect because the backend changed is uncomfortable at the very least.
 
 Configuration management is about designing and managing the state of deployment environments so that they reach
@@ -80,7 +80,7 @@ Scanning resources after the fact is a common practice as resources can be chang
 
 ### Measurements
 
-Two terms are swung around when it comes to measuring the state of an application: supervision and observability.
+Two terms are thrown around when it comes to measuring the state of an application: supervision and observability.
 Considering that software runs as a black box in production, observability aims at determining the internal state of a
 system based on what it outputs: logs, metrics and traces. Analyzing health check endpoints and response times is not
 enough as we want to correlate data.
@@ -98,12 +98,12 @@ Service levels are a way to measure the real-world impact of software. There are
 
 ### Sharing
 
-Collecting knowledge, summarizing and spreading it to the organization is a healthy way or raising the bar over time.
-Doing so requires properly documenting, expressing feedbacks about a capability, technology, tool or project and
+Collecting knowledge, summarizing and spreading it to the organization is a healthy way of raising the bar over time.
+Doing so requires properly documenting, expressing feedback about a capability, technology, tool or project and
 training individuals and teams to achieve their objectives.
 
 To anchor practices, they must appear frequently. Sharing them is good, putting them to the test through code reviews,
-peer programming, mob programming and post-mortems is better. Sometimes, this will require development teams to learn
+pair programming, mob programming and post-mortems is better. Sometimes, this will require development teams to learn
 how to operate their software to understand how certain practices improve resilience. This is known as "You build it,
 you own it".
 

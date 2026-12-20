@@ -12,13 +12,13 @@ component.
 
 **522**. This is the number of services available in the Drupal Dependency Injection Container. In Symfony 4 vanilla,
 there are only just under 100. Initially, Drupal 8 was supposed to use the built-in Dependency Injection Container from
-Symfony. Drupal being a CMS, the approach taken by Symfony's solution has deemed not the best suited for its needs.
+Symfony. Drupal being a CMS, the approach taken by Symfony's solution was deemed not the best suited for its needs.
 
 Drupal relies on the file system a lot and tries to offload as much as it can to databases or other systems. That is why
 it cannot allow Symfony to dynamically build the Dependency Injection Container and halt the production environment
 while its large number of services are being compiled.
 
-Symfony's Dependency Injection Container is static and compiled while Drupal's one needs to be modifiable at runtine
+Symfony's Dependency Injection Container is static and compiled while Drupal's one needs to be modifiable at runtime
 because of the module system. The developer community chose to follow the custom path.
 
 ## Dependency Injection Container
@@ -43,13 +43,13 @@ The compiler is there to manipulate and optimize the resulting container and the
 and add the services to the to-be container.
 
 In Drupal, a database access is considered much faster than a file system access since the database can be scaled much
-easily than the file system. As such, the implementation chosen by the community will try to minimally stress the file
+more easily than the file system. As such, the implementation chosen by the community will try to minimally stress the file
 system and leverage the database. To do so, a majority of the classic components of a Dependency Injection Container
 have been reimplemented.
 
 Drupal's container builder is similar to Symfony's. Since environments are not a thing, it disables resource tracking
 and changes the conventions to be more familiar for the community thus easing the migration to Drupal 8. The default
-dumpers, `PHPArrayDumper` and `OptimizedPHPArrayDumper`, both create an array containing the container dependencies. The
+dumpers, `PhpArrayDumper` and `OptimizedPhpArrayDumper`, both create an array containing the container dependencies. The
 optimized version serializes the result to speed up the subsequent reads.
 
 ## Altering the Dependency Injection Container
@@ -81,4 +81,4 @@ Kernel to improve the developer experience with Drupal.
 
 ### What happens when two modules are registered for the same service?
 
-A priority system is applied. By default, the module which name comes first alphabetically is loaded.
+A priority system is applied. By default, the module whose name comes first alphabetically is loaded.

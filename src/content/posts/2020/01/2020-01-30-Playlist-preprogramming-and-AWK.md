@@ -32,11 +32,11 @@ list of atomic and orchestrable operations.
 
 Deezer uses DDD and CQRS and their apps are architected in three layers: Domain, Application and Presentation. CQRS
 separates operations that read data from those who persist data with all the advantages that such patterns can bring.
-Thanks to that, a Playlist domain was already available and it already managed more complex problematics such as cache
+Thanks to that, a Playlist domain was already available and it already managed more complex problems such as cache
 management.
 
 Thanks to event sourcing, we do not consider a state at any given moment but rather a collection of states. This allows
-to easily implement versioning and previews without heavily interfering with the current ecosystem. With this change, it
+you to easily implement versioning and previews without heavily interfering with the current ecosystem. With this change, it
 has become possible to optimize performance by separating playlist and track operations to reduce the quantity of
 events.
 
@@ -52,7 +52,7 @@ On top of this system, adding notifications, reporting and monitoring was almost
 
 ### The end product
 
-In the end, the playlist manager handled a list of operations to apply to a playlist. This features comes along with a
+In the end, the playlist manager handled a list of operations to apply to a playlist. This feature comes along with a
 preview interface and a Slack integration.
 
 Any task sufficiently complex can be divided onto simpler sub-tasks, recursively. This may require altering the need or
@@ -72,7 +72,7 @@ They are retrieved from the user browser. Dates are automatically stored as UTC.
 
 Also read: [Back to Basics: Never lose time with Dates again](/meetups/bdx-js/2019/04/11/Never-lose-time-dates)
 
-#### How does validation works?
+#### How does validation work?
 
 Actions are grouped and validated client-side before being sent and re-validated server-side.
 
@@ -83,12 +83,12 @@ By [Benjamin Rambaud](https://twitter.com/rambaud_b){:rel="nofollow"}, PHP engin
 
 ### A primer on awk
 
-[AWK](https://en.wikipedia.org/wiki/AWK){:rel="nofollow"} is a language that has been created in 1977. Its name
+[AWK](https://en.wikipedia.org/wiki/AWK){:rel="nofollow"} is a language that was created in 1977. Its name
 originates from the initials of its authors, three accomplished developers named Alfred Aho, Peter Weinberger, and Brian
 Kernighan. This language performs well on text streams and gets mainly used for data transformation including log
 manipulation.
 
-UNIX has been released in 1969, its manual -man- in 1971, pipelines in 1973 and finally awk in 1977. It has evolved
+UNIX was released in 1969, its manual -man- in 1971, pipelines in 1973 and finally awk in 1977. It has evolved
 since: in 1985 with _new awk_, 1986 with GNU awk also named _gawk_ and 1988 with POSIX awk.
 
 awk is an interpreted language which command line is the interpreter. It reads and interprets the script that is passed
@@ -98,10 +98,10 @@ variables are natively supported such as the following:
 
 - `$0`, the whole line or record;
 - `$n`, the nth field of the record;
-- `$NF`, the number of fields of the current record;
-- `$FS`, the field separator, which is a single space by default;
-- `$RS`, the record separator, which is `\n` by default;
-- `$OFS` and `$ORS` which represent the output counterparts of the file and record separators.
+- `NF`, the number of fields of the current record;
+- `FS`, the field separator, which is a single space by default;
+- `RS`, the record separator, which is `\n` by default;
+- `OFS` and `ORS` which represent the output counterparts of the field and record separators.
 
 To match only certain lines, you would need to place a conditional statement at the beginning of the block. Example:
 `$0 ~ /^184/ { print "Hello world!\n" }`.
@@ -120,7 +120,7 @@ awk can be used for a multitude of applications. Not all of them may be recommen
 - A minimalistic web server;
 - [Zodiac](https://github.com/nuex/zodiac){:rel="nofollow"}, a static website generator;
 - [Grawkit](https://grawkit.deuill.org/){:rel="nofollow"}, a Git graph generator;
-- [TranslateShell](https://www.soimort.org/translate-shell/){:rel="nofollow"}, a text translation readily available from
+- [Translate Shell](https://www.soimort.org/translate-shell/){:rel="nofollow"}, a text translation readily available from
   your CLI based on Google Translate, Bing Translator, Yandex.Translate, etc;
 - [AWKTC](https://github.com/mikkun/AWKTC){:rel="nofollow"}, a Tetris game;
 - [awkaster](https://github.com/TheMozg/awk-raycaster){:rel="nofollow"}, a FPS game;

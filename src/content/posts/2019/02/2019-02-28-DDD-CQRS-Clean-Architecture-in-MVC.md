@@ -59,7 +59,7 @@ separation between your queries and your commands. The separation is subject to 
 is particularly fitting complex domains and out of control business rules.
 
 Rather than using an ORM, it is possible to rely on a Query to use your database better. Doctrine tends to send
-unoptimlized SQL queries by default and can induce bad habits such as fetching unused fields to suit multiple business
+unoptimized SQL queries by default and can induce bad habits such as fetching unused fields to suit multiple business
 rules at once. You can also rely on Views and the power of NoSQL for search queries. The Clean Architecture and DDD
 should not make your solution more difficult to maintain.
 
@@ -116,6 +116,6 @@ declarable outside of your code is debatable.
 Even with DDD in, the end of CRUD is not near at all. CRUD is good for very simple resources and could be connected to
 simple administration interfaces or APIs.
 
-Aggregates are collections of entities of the same type. When designing RESTful APIs, you can use Aggregates to validate
+Aggregates are clusters of related entities and value objects, accessed through their root. When designing RESTful APIs, you can use Aggregates to validate
 the query at every step and navigate through the resources. You could fetch the address from a specific user with a
 query like `GET /users/123/addresses`.

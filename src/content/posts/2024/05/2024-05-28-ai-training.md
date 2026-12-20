@@ -4,19 +4,19 @@ title: "On AI Training"
 ---
 
 ## High Performance Computing for LLM training
-By Hugo Larcher, Machine Learning Infrastructure Engineer @ HuggingFace
+By Hugo Larcher, Machine Learning Infrastructure Engineer @ Hugging Face
 
-### HuggingFace and Models
+### Hugging Face and Models
 
-[HuggingFace](https://huggingface.co/){:rel="nofollow"} is more or less the GitHub of Machine Learning where code,
+[Hugging Face](https://huggingface.co/){:rel="nofollow"} is more or less the GitHub of Machine Learning where code,
 weights and datasets get uploaded. The idea is to train models to reproduce them as accurately as possible from their
 research papers and available data to make them publicly available and progress the state of the art. This also requires
-curating quality datasets and benchmarking performance to optimize training. Examples of the latest HuggingFace
+curating quality datasets and benchmarking performance to optimize training. Examples of the latest Hugging Face
 creations include [StarCoder](https://huggingface.co/blog/starcoder){:rel="nofollow"}, [Zephyr](https://huggingface.co/HuggingFaceH4/zephyr-7b-beta){:rel="nofollow"}
 and [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb){:rel="nofollow"}.
 
 But then what's a model exactly? Today most of them are trained based on the same Transformer architecture. These are
-predictors based on a dataset that is diverse, large enough and qualitative. Training studies the dataset to extract
+predictors based on a dataset that is diverse, large enough and of good quality. Training studies the dataset to extract
 statistically significant correlations then used for predictions. This number of correlation is the model size (7B, 13B,
 70B and so on). Optimizing the statistical convergence of a model reduces to optimizing gradient descent. Usually, model
 developers choose when to stop the training. This is like curing wine to hit perfect taste while avoiding overfitting:
@@ -38,7 +38,7 @@ Training and predicting from a model with more parameters require more RAM. Let'
 is just for fitting the model in RAM! Prediction requires storing initial states and neuron activations, which usually
 requires 20x the RAM or 80GB per billion parameters!!
 
-Training and inference require an astronomical quantity of interconnected GPUs usually sourced from NVidia that must be
+Training and inference require an astronomical quantity of interconnected GPUs usually sourced from NVIDIA that must be
 addressed and coordinated in software. In High Performance Computing, the speed of a system is bottlenecked by its
 slowest components: compute, network and storage. Outages and contention must be avoided at all costs.
 
@@ -46,21 +46,21 @@ slowest components: compute, network and storage. Outages and contention must be
 
 To improve a cluster, there are myriad avenues:
 
-- Fitting more GPUs in a server. There is a limit: you need power and cooling. We usually stop at 8 per rack;
+- Fitting more GPUs in a server. There is a limit: you need power and cooling. We usually stop at 8 per server;
 - Interconnecting GPUs with Server PCI-Express Modules or SXM. These support up to 900GB/s and deliver up to 700W of
   power per GPU;
-- Connecting more racks together: HuggingFace has 768 NVidia H100 GPUs;
+- Connecting more racks together: Hugging Face has 768 NVIDIA H100 GPUs;
 - Scaling vertically: bi-socket fast CPUs with loads of fast RAM for operations that cannot be handled by GPUs;
-- Scaling horizontally: Ethernet is slow. Even 100GB/s is slow when your GPUs can connect at 900GB/s to each other.
-  Supercalculators tend to use Infiniband because it's way faster and adds delivery guarantees. On AWS, [Elastic Fabric Adapter](https://aws.amazon.com/hpc/efa/){:rel="nofollow"}
-  is the fastest you'll get, with speeds ranging to up to 3200GB/s per node! EFA implements a Scalable Reliable Datagram
+- Scaling horizontally: Ethernet is slow. Even 100Gb/s is slow when your GPUs can connect at 900GB/s to each other.
+  Supercomputers tend to use InfiniBand because it's way faster and adds delivery guarantees. On AWS, [Elastic Fabric Adapter](https://aws.amazon.com/hpc/efa/){:rel="nofollow"}
+  is the fastest you'll get, with speeds ranging to up to 3200Gb/s per node! EFA implements a Scalable Reliable Datagram
   protocol which augments the capabilities of the Ethernet transport;
 - Physically close nodes can reduce the amount of hops needed to talk to each other;
 - Remote Direct Memory Access or RDMA allows GPUs to talk to each other bypassing their CPU;
-- EFA's latency is similar to Ethernet by design. Infiniband is much an order of magnitude better;
+- EFA's latency is similar to Ethernet by design. InfiniBand is much an order of magnitude better;
 - AWS uses multipath internally to accelerate throughput;
-- NVLink can do 900GB/s between GPUs, EFA can do 3200GB/s across nodes. 8 GPU per node = 8 * 900GB/s = 7200GB/s <
-  3200GB/s. The current bottleneck is EFA.
+- NVLink can do 900GB/s between GPUs, EFA can do 3200Gb/s across nodes. 8 GPU per node = 8 * 900GB/s = 7200GB/s &gt;
+  3200Gb/s. The current bottleneck is EFA.
 
 Storage is a beast too: how to deliver high-performance distributed storage? The solution uses Lustre and S3: the former
 for hot data and the latter for checkpoints and cold data. Checkpoints regularly save the training state for debug and
@@ -72,10 +72,10 @@ also handle retrieval.
 ### Monitoring and performance
 
 In these super-infrastructures, everything must be measured all the time. The link between GPUs, between CPUs and GPUs,
-NUMA affinities, etc. Benchmarks are node using inefficient operations such as computing the sum of contents sharing the
+NUMA affinities, etc. Benchmarks are done using inefficient operations such as computing the sum of contents sharing the
 same index on all GPUs. This is called a "collective". Performance is measured in TFLOPs or in token/s. Additionally,
-observing the infrastructure must not significantly slow down tasks running on it. Fortunately, NVidia GPUs come with an
-administration network and hardware counters which data is extracted and sent to Prometheus.
+observing the infrastructure must not significantly slow down tasks running on it. Fortunately, NVIDIA GPUs come with an
+administration network and hardware counters whose data is extracted and sent to Prometheus.
 
 These infrastructures fail very frequently and in often arcane ways. GPUs are known to be very unstable. As such
 Monitoring must span every layer of the infrastructure to facilitate debug:
@@ -103,23 +103,23 @@ their next synchronization step and hard fail.
 
 ### Orchestration
 
-HuggingFace uses [Slurm](https://slurm.schedmd.com/){:rel="nofollow"} to schedule and orchestrate jobs.
+Hugging Face uses [Slurm](https://slurm.schedmd.com/){:rel="nofollow"} to schedule and orchestrate jobs.
 
 ```
-[Logging node]            ➡ [ [Cluster] ]
+[Login node]            ➡ [ [Cluster] ]
       ⬆                   ➡ (Job queue w/ priorities)
 Users + Job definition
 ```
 
-Job definitions can be submitted by users on Slurm Logging nodes. Access to the rest of the infrastructure is denied
+Job definitions can be submitted by users on Slurm Login nodes. Access to the rest of the infrastructure is denied
 except to authorized personnel. Job definitions contain information about the job and reserved resources such as GPUs,
 memory, CPUs, etc.
 
 Slurm understands topology, NUMA and Network placement, cgroups isolation for CPUs, RAM and GPUs, Quality of Service,
-rootless containers using [NVidia Pyxis](https://github.com/NVIDIA/pyxis){:rel="nofollow"} and [NVidia Enroot](https://github.com/nvidia/enroot){:rel="nofollow"}
+rootless containers using [NVIDIA Pyxis](https://github.com/NVIDIA/pyxis){:rel="nofollow"} and [NVIDIA Enroot](https://github.com/nvidia/enroot){:rel="nofollow"}
 and job arrays.
 
-Supporting Slurm does not require any code change, however the code must be aware that in runs in a distributed
+Supporting Slurm does not require any code change, however the code must be aware that it runs in a distributed
 environment. [`torch.distributed`](https://pytorch.org/docs/stable/distributed.html){:rel="nofollow"} can help with
 coordination and distributing work, no need for anything else. Same goes with the data since it is prepared separately
 for consumption and integrates seamlessly.
@@ -127,7 +127,7 @@ for consumption and integrates seamlessly.
 This infrastructure supports AWS's custom AI chips [Trainium](https://aws.amazon.com/machine-learning/trainium/){:rel="nofollow"}
 and [Inferentia](https://aws.amazon.com/machine-learning/inferentia/){:rel="nofollow"}, unfortunately Inferentia is
 difficult to use because of its SDK which requires the code to be written in a different way. This added friction makes
-Inferentia not worth it, unless [HuggingFace Optimum](https://huggingface.co/docs/optimum/index){:rel="nofollow"} is
+Inferentia not worth it, unless [Hugging Face Optimum](https://huggingface.co/docs/optimum/index){:rel="nofollow"} is
 used.
 
 New offerings are popping up on the market such as [Groq](https://groq.com/){:rel="nofollow"} which optimized AI
@@ -159,10 +159,10 @@ training. We find that smaller and focused models can be trained more efficientl
 ethics: the FineWeb dataset is derived from [CommonCrawl](https://commoncrawl.org/){:rel="nofollow"}. Free and open
 source code is used for training and data is removed from datasets when requested.
 
-If you wish to try some models trained and hosted by HuggingFace without the need for a user account, head over to [HuggingChat](https://huggingface.co/chat/){:rel="nofollow"}.
+If you wish to try some models trained and hosted by Hugging Face without the need for a user account, head over to [HuggingChat](https://huggingface.co/chat/){:rel="nofollow"}.
 
 ## Your LLM stack LGTM!
-By Wilfried Roset, Engineering Manager @ OVHCloud
+By Wilfried Roset, Engineering Manager @ OVHcloud
 
 Technology is a universe of ideas, practices and tools of its own. It is so vast that it is self-sustaining and
 professions branched out and specialized, offering the capability to really pick the best tool for the right job. Take
@@ -182,7 +182,7 @@ provisioning the solution. For instance, to deliver an infrastructure capable of
 Large Language Models, we would need to deploy the following layers:
 
 - Kubernetes and its nodes, with their underlying infrastructure;
-- HuggingFace's solutions such as [UI Chat](https://huggingface.co/docs/chat-ui/index){:rel="nofollow"};
+- Hugging Face's solutions such as [UI Chat](https://huggingface.co/docs/chat-ui/index){:rel="nofollow"};
 - An observability stack such as the one provided by Grafana Labs: [Loki](https://grafana.com/products/cloud/logs/){:rel="nofollow"},
   [Grafana](https://grafana.com/grafana/){:rel="nofollow"}, [Tempo](https://grafana.com/products/cloud/traces/){:rel="nofollow"},
   [Mimir](https://grafana.com/products/cloud/metrics/){:rel="nofollow"}, [Pyroscope](https://pyroscope.io/){:rel="nofollow"};
@@ -190,6 +190,6 @@ Large Language Models, we would need to deploy the following layers:
 
 While everything can be deployed with Terraform and Ansible, we do not advise doing so: duplicating infrastructure state
 in multiple places may cause complex issues. Apps deployed in Kubernetes, including observability tooling, should be
-deployed with [ArgoCD](https://argo-cd.readthedocs.io/en/stable/){:rel="nofollow"} or [FluxCD](https://fluxcd.io/){:rel="nofollow"}.
+deployed with [Argo CD](https://argo-cd.readthedocs.io/en/stable/){:rel="nofollow"} or [Flux](https://fluxcd.io/){:rel="nofollow"}.
 Their state will depend on configuration hosted in a place accessible to target infrastructure and synchronized with it.
 Plus, most Cloud providers and services have started supporting GitOps solutions natively.

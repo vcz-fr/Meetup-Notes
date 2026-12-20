@@ -18,11 +18,11 @@ the same configurations and tools and that code is analyzed and formatted before
 As for libraries, the most famous ones in the JavaScript ecosystem are [Prettier](https://prettier.io/){:rel="nofollow"}
 and [ESLint](https://eslint.org/){:rel="nofollow"}. In fact this is where Biome got started: Prettier's creator started
 a challenge where a piece of software had to cover 95% of Prettier's tests but be written in [Rust](https://www.rust-lang.org/){:rel="nofollow"}.
-Not only was Biome first to pass the prerequisites, but it ran must faster and scaled with the size of the code base!
+Not only was Biome first to pass the prerequisites, but it ran much faster and scaled with the size of the code base!
 
 Since Biome won the challenge at the end of 2023, there has been an ambition to support more web languages including
 multiple within the same file! Checking for dependencies across different technologies such as JS, NPM, HTML and so on
-is also planned. Version 1.7 has been released in April 2024 and 1.8 is in the works.
+is also planned. Version 1.7 was released in April 2024 and 1.8 is in the works.
 
 ### Commands
 
@@ -45,8 +45,7 @@ By Rémi Pachet, Frontend Lead @ Onepoint
 [Slides](https://so-day-2024.remi-pachet.fr/){:rel="nofollow"}
 
 Today, it is infrequent to come across websites that take full advantage of the HTML and CSS specifications. JS
-frameworks are currently the stars of the web, much to the detriment of CSS 3, which has evolved a lot since it was
-first introduced in 2013. The World Wide Web Consortium —W3C— and its Working Groups regularly gathers with major
+frameworks are currently the stars of the web, much to the detriment of CSS 3, which has evolved a lot since it was first introduced in 1999. The World Wide Web Consortium —W3C— and its Working Groups regularly gathers with major
 browser vendors to advance the state of the platform.
 
 > A note: what follows may not be compatible with older browsers.
@@ -63,12 +62,12 @@ blocks.
 Native HTML/CSS can do that with [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details){:rel="nofollow"}
 and [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary){:rel="nofollow"} tags. The marker
 that toggles the accordion can be styled with the [`::marker`](https://developer.mozilla.org/en-US/docs/Web/CSS/::marker){:rel="nofollow"}
-CSS pseudo-class. Note that the `<details>` tag, which acts as a container, is also animatable and that markers can be
+CSS pseudo-element. Note that the `<details>` tag, which acts as a container, is also animatable and that markers can be
 styled in the open and closed state. When open, the browser sets an `open` attribute to the `<details>` tag, therefore
 you can style contents with `details[open]`.
 
 **Forms and validation:**  
-Adding good validation is the frontend can guide your user but will not prevent mistakes from happening. You **must**
+Adding good validation in the frontend can guide your user but will not prevent mistakes from happening. You **must**
 implement equal or stronger validation in your backend as well!
 
 The [`pattern`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern){:rel="nofollow"} is the most
@@ -76,7 +75,7 @@ complex to wield but also the most flexible. It implements regex validation with
 accent-sensitive.
 
 Inputs can be styled with the [`:valid`](https://developer.mozilla.org/en-US/docs/Web/CSS/:valid){:rel="nofollow"} and [`:invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/:invalid){:rel="nofollow"}
-pseud-classes, though they apply as soon as the input is loaded which may cause bad UX for required fields as the user
+pseudo-classes, though they apply as soon as the input is loaded which may cause bad UX for required fields as the user
 will be assailed with invalid fields. To style fields after registering user interaction, use [`:user-valid`](https://developer.mozilla.org/en-US/docs/Web/CSS/:user-valid){:rel="nofollow"}
 and [`:user-invalid`](https://developer.mozilla.org/en-US/docs/Web/CSS/:user-invalid){:rel="nofollow"} instead.
 
@@ -183,7 +182,7 @@ By Lucas Baste, Web Developer @ Onepoint
 JavaScript is fundamentally asynchronous and [RxJS](https://rxjs.dev/){:rel="nofollow"} implements a reactive approach
 to event handling thanks to its [Observables](https://rxjs.dev/guide/observable){:rel="nofollow"} and surrounding types.
 In that sense, JavaScript [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise){:rel="nofollow"}
-are pull-based while Observables are push-based: Observables emit values when an observer subscribes to it. Observes can
+push a single value while Observables push any number of values: Observables emit values when an observer subscribes to it. Observers can
 retrieve values, completion events and error events from Observables.
 
 [Angular](https://angular.dev/){:rel="nofollow"} is tightly coupled to Observables, sometimes too much as it won't
@@ -226,10 +225,10 @@ Here is a list of common and less common operators:
   values. This can be used to trigger side-effects;
 - [delay](https://rxjs.dev/api/operators/delay){:rel="nofollow"} adds artificial latency to the emission of the
   Observable items;
-- [catchError](https://rxjs.dev/api/operators/catchError){:rel="nofollow"} can be use for error management. It will
+- [catchError](https://rxjs.dev/api/operators/catchError){:rel="nofollow"} can be used for error management. It will
   return an error or a new Observable whenever the source one errors;
 - [retry](https://rxjs.dev/api/operators/retry){:rel="nofollow"} is most useful when the source is unstable. It will
-  resubscribe when the source errors. Note that it is incompatible by design with `catchError`.
+  resubscribe when the source errors. Combine it with `catchError` to handle the error once retries run out.
 
 Here are some final tips:
 

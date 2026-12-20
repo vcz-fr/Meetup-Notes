@@ -15,7 +15,7 @@ PrestaShop was the e-commerce leader in 2019 with the following statistics:
 
 PrestaShop's back-office contains modules that may retrieve a lot of information server-side from many third-party
 services. These services include but are not limited to analytics, ads, tips and tricks, updates, news. What happens if
-one of these services were to become available?
+one of these services were to become unavailable?
 
 By the end of 2017, shop administrators started complaining about their back-office slow response times. The Core team
 could indeed reproduce the issue and trace its source to a third-party service that went down and caused timeouts when
@@ -59,7 +59,7 @@ social contract and in turn of your own Circuit Breaker.
 How a Circuit Breaker works, credits: [PrestaShop/circuit-breaker](https://github.com/PrestaShop/circuit-breaker/){:rel="nofollow"}
 
 In the best scenario, the circuit is said to be **closed** and the covered system to be open. When facing
-unavailability, the circuit applies a degraded behavior. Is is then said to be **open** and the covered system to be
+unavailability, the circuit applies a degraded behavior. It is then said to be **open** and the covered system to be
 closed or isolated. The capacity to reach the closed or isolated system is degraded until its recovery.
 
 The circuit reopens itself temporarily after a while. Depending on the response of the once isolated system, it will
@@ -102,7 +102,7 @@ is recommended to use the event system. Testing unavailability is simpler than t
 
 ## Questions and Answers
 
-### Does the circuit breaker only opens on timeouts?
+### Does the circuit breaker only open on timeouts?
 
 It is possible to open it when catching an exception but this is not default behavior.
 

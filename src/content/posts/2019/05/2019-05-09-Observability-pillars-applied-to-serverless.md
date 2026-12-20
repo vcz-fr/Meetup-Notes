@@ -35,7 +35,7 @@ for irregularities, we start to **observe**. From the output of a system we dedu
 There are four categories of states a system can be in:
 * OK: HTTP 2xx, nothing wrong;
 * Known error: HTTP 5xx, to investigate;
-* Unknown knowns: A kind of errors that happen seemingly randomly;
+* Known unknowns: A kind of errors that happen seemingly randomly;
 * Unknown unknowns: The worst kind. Errors that happen but have not been detected at all.
 
 Monitoring watches for known errors but cannot do anything against unknown unknowns! Like Abraham Wald, rather than
@@ -92,10 +92,10 @@ know what happens on your platform.
 ### How to effectively version endpoints in serverless?
 
 [Amazon API Gateway](https://aws.amazon.com/api-gateway/){:rel="nofollow"} ships a canary release system. AWS Lambda
-proposes alias shifting pre-packaged with [Amazon CodeDeploy](https://aws.amazon.com/codedeploy/){:rel="nofollow"}.
+offers alias shifting pre-packaged with [AWS CodeDeploy](https://aws.amazon.com/codedeploy/){:rel="nofollow"}.
 
-The origin of "canary": coal miners explored mines with a canary acting as a scout. Canaries are very sensitive
-creatures that scream in case on instability of the section they were in, thus alerting the other miners not to join.
+The origin of "canary": coal miners explored mines with a canary acting as a scout. Canaries are very sensitive to toxic gases
+and would show distress or die before the miners were harmed, thus alerting them to leave.
 
 ### How to implement new connectors with Datadog?
 

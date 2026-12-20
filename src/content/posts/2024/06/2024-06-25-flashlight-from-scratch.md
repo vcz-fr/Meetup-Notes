@@ -37,11 +37,11 @@ How would you call a **lighthouse** that fits in a pocket? A flashlight!
 
 Lighthouse can be used on any website. Can we achieve the same on any Android app with an equivalent solution? First,
 you will need [Android Debug Bridge](https://developer.android.com/tools/adb){:rel="nofollow"} or _adb_ to communicate
-with and Android phone over its debug interface. Android is based on Linux and has a shell on which we can execute
+with an Android phone over its debug interface. Android is based on Linux and has a shell on which we can execute
 commands such as [`top`](https://www.man7.org/linux/man-pages/man1/top.1.html){:rel="nofollow"}.
 
 How can one estimate the power consumption of the JavaScript thread of React Native apps? By using the `-H` option
-(**H**ardware frame) of `top`. While this approach works, `top` is resource-heavy and even appears in the list if you
+of `top`, which shows threads. While this approach works, `top` is resource-heavy and even appears in the list if you
 increase the sampling rate. Its format is difficult to parse and there is a limit to the sampling rate.
 
 To get better results, we need to turn to its code in the Android Open Source Project to understand where `top` sources
@@ -55,13 +55,13 @@ the process identifier of the main thread of the application. `adb shell ls /pro
 task (thread) identifiers. `adb shell cat /proc/${process_id}/task/${task_id}/stat` returns raw information on the
 thread including its name.
 
-By retrieving the information of all the threads in the app, we can find the one named `mot_v_js` which represents the
+By retrieving the information of all the threads in the app, we can find the one named `mqt_v_js` which represents the
 JavaScript thread of the React Native app and focus on its statistics. The meaning of each column in the `/stat` file is
 explained in [this documentation](https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html){:rel="nofollow"}. The 14th
 and 15th columns are `utime` and `stime` and they represent the user time and the system time as measured in clock
 ticks. Added together, they represent the time the CPU spent on the app.
 
-To measure fps, use [`atrace`](https://perfetto.dev/docs/data-sources/atrace){:rel="nofollow"} which traces android and
+To measure fps, use [`atrace`](https://perfetto.dev/docs/data-sources/atrace){:rel="nofollow"} which traces Android and
 app events. Its output can be used to build flame graphs as it returns the list of instructions and functions that run
 the creation of views in Android. One function stands out in particular: `Choreographer#doFrame`. This one triggers
 regularly and the difference between two invocations leads to believe that it is responsible for the app framerate. As a

@@ -12,11 +12,11 @@ Before explaining what WebAuthn is, what is the difference between Authenticatio
 These three concepts are very different and have little to nothing in common.
 - Identification is the action of claiming your identity. It can be used to grant access to part of a system;
 - Authentication, on the other hand, is the action of proving your identity. In that sense, authentication is stronger
-  that identification and used everyday by everyone;
+  than identification and used every day by everyone;
 - Finally, Authorization is the process of granting access to a set of features to an authorized user.
 
 The final goal of the Web Authentication API or "WebAuthn" for short, is purely to eliminate passwords while providing a
-strong Authentification method to the public! The user and password combinations dates back to a time where computers
+strong Authentication method to the public! The user and password combinations dates back to a time where computers
 were not really powerful and above all not connected to the Internet, greatly limiting attacks. Today, these two
 propositions are not true anymore and that method of authentication is starting to show cracks, with a lot of
 combinations to remember or the need for systems that remember combinations for us. Today, we too often rely on third

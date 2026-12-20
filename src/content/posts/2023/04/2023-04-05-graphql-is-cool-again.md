@@ -7,7 +7,7 @@ By [Jean-Yves Couët](https://twitter.com/jycouet){:rel="nofollow"}, Founder @ D
 
 ## A little bit of history
 
-A long time ago, communication betwween services used [SOAP](https://en.wikipedia.org/wiki/SOAP){:rel="nofollow"}
+A long time ago, communication between services used [SOAP](https://en.wikipedia.org/wiki/SOAP){:rel="nofollow"}
 (Simple Object Access Protocol). [REST](https://en.wikipedia.org/wiki/Representational_state_transfer){:rel="nofollow"}
 (Representational state transfer) came soon after, to better organize APIs and interactions. REST was closely followed
 by [OData](https://en.wikipedia.org/wiki/Open_Data_Protocol){:rel="nofollow"} (Open Data Protocol) to simplify
@@ -21,8 +21,8 @@ what GraphQL can accomplish, GraphQL is still cool!
 
 ## Why GraphQL exists
 
-GraphQL is first and foremost a specification rather than a set technology. Developers describe their data structure one
-one and and query and mutate this data on the other. In GraphQL, you specifically retrieve data you have requested and
+GraphQL is first and foremost a specification rather than a set technology. Developers describe their data structure on
+one end and query and mutate this data on the other. In GraphQL, you specifically retrieve data you have requested and
 nothing more.
 
 No matter the frontend or backend language, GraphQL will work identically. You will still use `query` and `mutation` to
@@ -41,7 +41,7 @@ rendering the content and as such we talk about Client-Side Rendering.
 Search engines and crawlers aren't fans of Client-Side Rendering as they require an expensive JavaScript engine that is
 difficult to fully secure and slows down crawling compared to plain static websites. Lower-end devices also struggle to
 translate complex experiences as a result. Could a frontend be pre-rendered in a server first? That is where
-meta-frameworks come in: SvelteKit, NextJS, NuxtJS handle Server-Side Rendering then bind the application state
+meta-frameworks come in: SvelteKit, Next.js, Nuxt handle Server-Side Rendering then bind the application state
 client-side. This is the best of both worlds.
 
 Enters [Houdini](https://houdinigraphql.com/){:rel="nofollow"}.
@@ -54,7 +54,7 @@ querying and the ability to discover types and fields with keyboard shortcuts. M
 
 The crux of this demo is not GraphiQL though, it's Houdini. As of April 2023, Houdini supports SvelteKit applications.
 
-This demo starts with data binding, which is accomplishing by taking SvelteKit's convention `+page.svelte` and creating
+This demo starts with data binding, which is accomplished by taking SvelteKit's convention `+page.svelte` and creating
 a `+page.gql` page that dynamically loads data specified in the GraphQL queries. Thanks to TypeScript, these queries
 automatically generate typed data to simplify the typical SvelteKit development experience! It is essential to remind
 the reader that SvelteKit cleanly manages Server-Side Rendering, Client-Side Rendering and the transition between the
@@ -77,7 +77,7 @@ Other directives exist, such as `@paginate`. This one takes arguments to facilit
 This is what's missing in tRPC: use cases. And if you want to know more about Houdini, go read [the documentation](https://houdinigraphql.com){:rel="nofollow"}!
 
 ## Questions and Answers
-### Has it been difficult to keep up with Svelt's frequent changes?
+### Has it been difficult to keep up with Svelte's frequent changes?
 
 Yes, it has. Knowing Svelte maintainers sure helps: they tell us about incoming changes and some of them were beneficial
 for Houdini in the end.
@@ -92,7 +92,7 @@ cases. The relationship worked out and the ideas from both projects were consoli
 
 ### What is wrong with tRPC?
 
-The following three keys are holding tRPS back:
+The following three keys are holding tRPC back:
 
 - Its setup is more complex;
 - It is a one-to-one communication between a frontend and a backend;

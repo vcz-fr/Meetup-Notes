@@ -18,7 +18,7 @@ Why would their platform need a rewrite? Because it was not mobile-first. Their 
 for mobile usage. Nearing the approach of the 2018 Soccer World cup, the team has decided to re-engineer their platforms
 with Angular and native applications.
 
-At the same time, BetClic was in the process of moving some of their technical teams from Paris to Bordeaux. This would
+At the same time, Betclic was in the process of moving some of their technical teams from Paris to Bordeaux. This would
 also mark the beginning of their new team organization, which will be mentioned later.
 
 ## The architecture
@@ -29,11 +29,11 @@ applications rely on the same APIs. The new infrastructure would allow the use o
 native applications.
 
 From the technological standpoint, the new web application is written in Angular 7.1 with a planned migration to 7.2.
-The APIs are developed in .Net Core 2.0 with an integration of Angular Universal. The front-end contains 600 components,
+The APIs are developed in .NET Core 2.0 with an integration of Angular Universal. The front-end contains 600 components,
 300 services, 450 modules for a total of 200k lines of code in 14k commits.
 
 Why Angular? Because the front is an SPA, allows for robust architectures and because there was internal knowledge about
-this technology, just like .Net Core.
+this technology, just like .NET Core.
 
 For each request, the server will prepare some data, call the Server-Side Rendering and enrich the results with tracking
 or metadata depending on the user type. Anonymous requests are cached and served from the edge. The architecture does
@@ -55,8 +55,8 @@ the [Cucumber](https://cucumber.io/){:rel="nofollow"} framework. They make sure 
 test scenarios up to date.
 
 Their Git flow is classic: they have a development branch which developers branch out from to develop their features.
-After a successful review tunnel, developers rebase their changes on the latest version of the development branch and
-publish them. The review tunnel must receive two validations based on the following checks: code expressiveness, tests,
+After a successful review process, developers rebase their changes on the latest version of the development branch and
+publish them. The review process must receive two validations based on the following checks: code expressiveness, tests,
 best practices, build checks. Reviews are also used as an opportunity to spark discussion and train new developers on
 the technologies and the architecture of their respective projects.
 
@@ -64,7 +64,7 @@ Some recommendations from the team:
 - Keep your builds small, always keep tab of their size during your CI;
 - Stay up to date with your technologies, especially Angular: Angular 8 promises to speed up rendering with its new
   engine;
-- Use performance tools at every step: [WebPageTest](https://www.webpagetest.org/){:rel="nofollow"}, [LightHouse](https://developers.google.com/web/tools/lighthouse/){:rel="nofollow"},
+- Use performance tools at every step: [WebPageTest](https://www.webpagetest.org/){:rel="nofollow"}, [Lighthouse](https://developers.google.com/web/tools/lighthouse/){:rel="nofollow"},
   [YellowLab](https://yellowlab.tools/){:rel="nofollow"}, etc.
 
 ## Organization

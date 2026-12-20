@@ -28,9 +28,9 @@ Tactic is about how you get there and is rich in concepts:
 - Value objects are objects **not** defined by their identity. It represents a "what" rather than a "who". Value objects
   are very domain-bound: an address does not hold the same value for postal services and for taxis. In addition, value
   objects are immutable;
-- Aggregates are groups of objects forming a unity. Only one aggregate known as the _root aggregate_ is exposed
+- Aggregates are groups of objects forming a unity. Only one entity known as the _aggregate root_ is exposed
   externally, and it becomes the entry point. Objects within the same aggregate can reference each other. Each bounded
-  context possesses its root aggregate which defines its collections of entities, value objects and sub-aggregates.
+  context possesses its aggregate root which defines its collections of entities, value objects and sub-aggregates.
 
 Service classes and repositories are acceptable if they can prevent polluting value objects and entities. Possibilities
 are endless and there are many notions left to explore in DDD. This is only scratching the surface!

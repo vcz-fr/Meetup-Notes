@@ -10,7 +10,7 @@ By [Marc Wieser](https://twitter.com/marcwieserdev){:rel="nofollow"}, Software e
 
 Java is a language that aged a lot and that is verbose. Recently, JetBrains, the company behind IntelliJ and WebStorm,
 decided to tackle this issue by presenting their take on the Java ecosystem and their new language, Kotlin. Its adoption
-has sharply increased throughout the years that followed, even more when Google made it a first citizen for their
+has sharply increased throughout the years that followed, even more when Google made it a first-class citizen for their
 Android platform. This means that new APIs will be developed for Kotlin but still compatible with Java.
 
 Kotlin is also good for JVM programming, native and JS, even though the work on the second and the latter are ongoing.
@@ -26,7 +26,7 @@ val otherValue // Declares an immutable variable
 foo is Type // Tests if the variable foo is of type Type
 foo as Type // Casts the variable foo to the type Type
 
-Type?                    // A variable which type is followed by an interrogation mark is nullable
+Type?                    // A variable which type is followed by a question mark is nullable
 someValue?.someAttribute // Returns null if an element in the chain is null
 someValue!!              // Throws an exception if someValue is null
 
@@ -60,8 +60,8 @@ of numbers, you could write the following:
 list.filter{ it % 2 == 0 }
 ```
 
-`it` is the name given by Kotlin to arguments resulting of such constructions. In JavaScript, this would be the
-equivalent of the `this` variable. Not to be confused with the `this` variable in Kotlin.
+`it` is the name given by Kotlin to the single parameter of such lambdas. Not to be confused with `this`, which
+refers to the receiver object, such as the class instance in a method.
 
 The exception ecosystem is mostly identical to Java, as is type erasure with Generics. However, unlike Java, you can
 easily extend primitive types.
@@ -74,7 +74,7 @@ Classes are final by default and can be made inheritable by adding the `open` ke
 classes are natively supported and static unless you add the keyword `inner`, in which case they can freely access the
 attributes and methods of their parent class, since they carry a reference to an object of that class.
 
-Data classes can be one-liners since equals, hashCode, toString, copy and destructuration are automatically handled by
+Data classes can be one-liners since equals, hashCode, toString, copy and destructuring are automatically handled by
 the compiler.
 
 Sealed classes are abstracts with a private constructor and children declared within the same file. They are especially
@@ -84,8 +84,7 @@ Enum classes can contain functions and globally provision one instance per value
 
 Singletons are to be declared as "objects", while a companion object is a singleton for a class.
 
-To do type transformation, it is possible to use the special function `with`, which, when provided with a type, can
-transform its attribute to change its value to cast it to some other type.
+The scope function `with` runs a block with an object as its receiver, `this`, so its members need no prefix.
 
 Lambdas are straightforward:
 
@@ -110,8 +109,8 @@ extending primitive types. Their creation is very similar to basic type extensio
 rather use the keyword `infix` and do not need to reference the instance on which they are called since it is sent to a
 variable called "this".
 
-Terminal recursion is also supported under the operator `tailrec`. This actually transforms recursive functions to
-iterative ones by simulating the call stack in an actual stack data structure.
+Tail recursion is also supported under the modifier `tailrec`. This actually transforms recursive functions to
+iterative ones which do not grow the call stack.
 
 Initialization can be lazy, too. This is especially useful if you need to initialize some variable later or never and
 the initialization is a costly or asynchronous process.

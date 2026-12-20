@@ -17,7 +17,7 @@ Kubernetes is an orchestration framework hosted on nodes, which are themselves h
 These appliances come with their own set of limitations. The Kubernetes control plane is usually managed by Cloud
 providers while the data plane which execute loads is managed by customers.
 
-On start, new nodes are marked as _pending_. When they are fully provisioned they are _creating_ and when the ecosystem
+On start, new pods are marked as _pending_. When they are fully provisioned they are _creating_ and when the ecosystem
 is alive and well they become _running_. To complete this startup behavior, you can rely on readiness probes.
 
 If the cluster is misconfigured, Kubernetes may transparently move pods to healthy nodes. What happens when all nodes
@@ -48,10 +48,10 @@ Beware: misconfigured limits can impact production. Requests and limits must be 
 Chaos Engineering is a process that aims at discovering vulnerabilities and failure modes by injecting all sorts of
 issues in a system.
 
-It starts by defining hypotheses that relate to the application failure modes. We posit hat can fail and how. The next
+It starts by defining hypotheses that relate to the application failure modes. We posit that can fail and how. The next
 step is estimating the result of every failure mode and looking for the Key Performance Indicators that correlate the
 most with each failure mode. After which we define a fallback policy and create the systems needed to collect the
-metrict that back the KPI.
+metrics that back the KPI.
 
 For instance, we expect that changing settings, upgrading or evicting services from a Kubernetes cluster should not
 alter the stability nor performance of the cluster, have user impacts or cause downtime. If we need to build KPIs to
@@ -69,7 +69,7 @@ Let's talk abstractions and observability. Kubernetes exposes multiple layers of
 - Pod: _requests_, _limits_, _usage_ metrics, _evictions_, _failed schedulings_, _OoMKills_ and _unhealthy reporting_ events;
 - Container: no particular metric or event at this layer.
 
-To simulate a maintenance evnt or an eviction, we could initiate a node drain. The effect of a node drain is similar to
+To simulate a maintenance event or an eviction, we could initiate a node drain. The effect of a node drain is similar to
 that of an upgrade or a service eviction when it comes to node pressure. It is possible to trigger a node drain manually
 or to cause an unusual situation by stressing a particular node until it becomes unhealthy.
 
@@ -111,7 +111,7 @@ release!
 You can do that in Kubernetes too with [Keptn](https://keptn.sh/){:rel="nofollow"}! This tool will observe every piece
 of data made available and avoids copy-pasting practices left and right by shipping its own analyses. You can implement
 quality gates in Keptn too! And if production gets broken, you can implement remediations within Keptn. Everything can
-be configured with Yaml.
+be configured with YAML.
 
 You can implement Service Level Indicators and Service Level Objectives in Keptn too and these become the foundation of
 your interactions with this tool. In practice when CI/CD finishes running tests, it asks Keptn to evaluate the quality
@@ -120,7 +120,7 @@ evaluate the state of the quality gate. The evaluation is score-based, each SLO 
 score. This means that it is possible to allow some SLOs to fail and still have a score high enough that the quality
 gate is green.
 
-SLOs that relate to performance and long taim response latency can get lower scores while those relating to application
+SLOs that relate to performance and long tail response latency can get lower scores while those relating to application
 errors must not get worse as that would imply that the shipped code or configuration contains regressions. This is all
 configuration through Keptn, too!
 
@@ -180,13 +180,13 @@ Usually, external probes such as those from [Pingdom](https://www.pingdom.com/){
 and [UptimeRobot](https://uptimerobot.com/){:rel="nofollow"} call externally facing fixed URLs expecting some kind of
 HTTP success code in the likes of 200 - OK or 204 - No Content.
 
-There comes the question: what happens if no real user is offline and the service is down?
+There comes the question: what happens if no real user is online and the service is down?
 
 ### Measuring what matters
 
 > If a tree falls in a forest and no one is around to hear it, does it make a sound?
 
-Is a downtime when noone is here to see it still a downtime? What happens when an application is responding slowly or
+Is a downtime when no one is here to see it still a downtime? What happens when an application is responding slowly or
 when one of many load-balanced hosts is down or when some requests are failing but not others? What qualifies as an
 outage? On the subject of experience, how do you take tail latencies, response times and timeouts into account?
 

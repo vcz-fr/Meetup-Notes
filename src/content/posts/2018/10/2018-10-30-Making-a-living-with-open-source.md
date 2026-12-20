@@ -10,7 +10,7 @@ could very well be packaged by any third party or final user. Nevertheless, ther
 - Launching services that share the base project ideas: Symfony does that with [Blackfire](https://blackfire.io/){:rel="nofollow"},
   their trainings and their certifications;
 - Offer integration or third party maintenance services;
-- Provide a marketplace and partnerships, like Prestashop;
+- Provide a marketplace and partnerships, like PrestaShop;
 - Have an Enterprise Edition with richer services. This solution is notably used by [Akeneo PIM](https://www.akeneo.com/){:rel="nofollow"}
   with [Ask Franklin](https://www.akeneo.com/ask-franklin/){:rel="nofollow"}, formerly known as pim.ai and [Akeneo Onboarder](https://www.akeneo.com/akeneo-onboarder/){:rel="nofollow"}.
 

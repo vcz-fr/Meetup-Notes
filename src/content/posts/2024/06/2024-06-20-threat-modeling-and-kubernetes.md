@@ -27,7 +27,7 @@ increase friction, processes and decisions.
 
 As with any cross-functional task, the responsibility of Threat Modeling should not exclusively fall onto a single team,
 but to the whole organization and its constituents. When time is not strictly committed to this activity, priorities
-shift all the time and nothing gets done. Developers want to deliver value and may degrade the quality of Thread
+shift all the time and nothing gets done. Developers want to deliver value and may degrade the quality of Threat
 Modeling activities.
 
 Theory may not help here: training is most useful in the context of a Threat Modeling activity for a project of the same
@@ -73,16 +73,16 @@ for a compromised app to damage the whole system after escalating and accessing 
 There are privilege escalation techniques for all three major Cloud providers and most involve the Instance MetaData
 Service —_IMDS_— which provides information about a Cloud instance including Cloud credentials. This can be used by apps
 to access Cloud services natively or by malware to escalate and break out of containers or worst case scenario into
-privileges pods, also called "trampolines" and list secrets.
+privileged pods, also called "trampolines" and list secrets.
 
 ### Good practices
 
 What can we do? Defense in depth is a defense method that applies protections at every layer traversed by an application:
 
-- Keeping Kubernetes, OSes and nodes to date;
+- Keeping Kubernetes, OSes and nodes up to date;
 - Logging orchestrator events, metrics and logs and analyzing them for anomalies;
 - Preferring allowlists to blacklists:
-- Using stripped down distributions like [RKE2](https://docs.rke2.io/){:rel="nofollow"} by Ranger or applying CIS
+- Using stripped down distributions like [RKE2](https://docs.rke2.io/){:rel="nofollow"} by Rancher or applying CIS
   benchmarks for effective hardening;
 - Keeping the OS, libraries and kernel up to date;
 - Implementing [Pod Security Admissions](https://kubernetes.io/docs/concepts/security/pod-security-admission/){:rel="nofollow"};
@@ -129,4 +129,4 @@ requests.
 #### Are the same vulnerabilities present in Azure Container Apps?
 
 Because Azure Container Apps is Azure-managed and shares resources between many customers, Microsoft has an incentive to
-apply better security practices than Azure Kubernetes Services.
+apply better security practices than Azure Kubernetes Service.

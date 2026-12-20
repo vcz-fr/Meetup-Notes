@@ -28,7 +28,7 @@ plain PHP code! The Symfony framework follows this release cycle:
   years.
 
 There are 73 Symfony components today. [Scheduler](https://symfony.com/doc/current/scheduler.html){:rel="nofollow"} has
-been introduced with Symfony 6.3, released in March 2023. Guillaume Loulier, a SensioLabs developer who is also the
+been introduced with Symfony 6.3, released in May 2023. Guillaume Loulier, a SensioLabs developer who is also the
 first to pass the Symfony 7 certification, is the author of that component.
 
 The goal of the Scheduler is to handle complex task planning and execution that requires implementing business logic. To
@@ -155,7 +155,7 @@ profiler in debug mode:
 
 ### GotenbergBundle
 
-Going into this, the objectives were to enable a seamless integration between Gotenberg, Symfony and PHPStorm and enable
+Going into this, the objectives were to enable a seamless integration between Gotenberg, Symfony and PhpStorm and enable
 nice-to-haves such as templating with Twig and better asset management. Installing the Bundle requires a running
 installation of Gotenberg. Developer eXperience has been central in the development of this Bundle: PHPStan level 8, an
 integration with the Profiler in Debug mode and virtually all Gotenberg options are addressable through the Bundle.
@@ -163,8 +163,8 @@ integration with the Profiler in Debug mode and virtually all Gotenberg options 
 To use Twig within the Bundle, you'll need to invoke
 `$this->gotenberg->html()->content("myfile.twig")->fileName("my-file.pdf")->generate()`. Builder-like APIs make code
 readable linearly and can be part of good DX. Autocompletion is the other part of a good experience and this is
-accomplished using [PHPStorm Hashes](https://www.jetbrains.com/help/phpstorm/symfony-creating-helper-functions.html#hashes){:rel="nofollow"},
-which, when added to code comments and with the addition of metadata file, guide PHPStorm's autocompletions. Constants
+accomplished using [PhpStorm Hashes](https://www.jetbrains.com/help/phpstorm/symfony-creating-helper-functions.html#hashes){:rel="nofollow"},
+which, when added to code comments and with the addition of metadata file, guide PhpStorm's autocompletions. Constants
 would go into a `.phpstorm.meta.php` file. Its syntax is terrible, the behavior is not guaranteed by the IDE and the
 integration is far from complete.
 
@@ -193,7 +193,7 @@ It should be 6.4 or 7.0. You want to check this before using it.
 
 #### Can it handle tables?
 
-That is actually what it was build for initially! Invoices may sometimes span multiple pages that must feature repeating
+That is actually what it was built for initially! Invoices may sometimes span multiple pages that must feature repeating
 headers and footers. It turns out this overflow can be nicely managed in pure CSS.
 
 #### The TreeBuilder example in the presentation is badly formatted. Are there plans to maintain PSR-compatible indentations?

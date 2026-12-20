@@ -1,16 +1,16 @@
 ---
 categories: ["meetups/aws-bdx"]
-title: "AWS Feedbacks from AT Internet and Betclic"
+title: "AWS feedback from AT Internet and Betclic"
 ---
 
 ## AT Internet feedback
 By Samuel Renassia, Solution Architect @ Gekko  
-By [David Boyrie](https://twitter.com/dboyrie){:rel="nofollow"}, Responsable R&D @ AT Internet  
+By [David Boyrie](https://twitter.com/dboyrie){:rel="nofollow"}, R&D Manager @ AT Internet  
 By Fedor Myznikov, Lead Developer @ AT Internet
 
 ### Offerings
 
-AWS proposes many offerings for data science: [EMR](https://aws.amazon.com/emr/){:rel="nofollow"}, [Glue](https://aws.amazon.com/glue/){:rel="nofollow"},
+AWS provides many offerings for data science: [EMR](https://aws.amazon.com/emr/){:rel="nofollow"}, [Glue](https://aws.amazon.com/glue/){:rel="nofollow"},
 [Athena](https://aws.amazon.com/athena/){:rel="nofollow"}, [Redshift](https://aws.amazon.com/redshift/){:rel="nofollow"},
 [DynamoDB](https://aws.amazon.com/dynamodb/){:rel="nofollow"} or [S3](https://aws.amazon.com/s3/){:rel="nofollow"}. When
 you create an EMR cluster, AWS will guide you through the choice of its size in terms of number of instances and
@@ -18,19 +18,19 @@ capacity and its application layer (Hadoop, Spark, etc.). AWS will also allow yo
 from data retrieved from S3.
 
 You can start your clusters on demand to avoid reserving and paying instances if you have no plan on using them all the
-time. Dependenging on your workloads, different types of reservation may fit and they can even be combined:
-- For sustained workloads, toy can reserve capacity for up to three years, with optional upgrades with the convertible
+time. Depending on your workloads, different types of reservation may fit and they can even be combined:
+- For sustained workloads, you can reserve capacity for up to three years, with optional upgrades with the convertible
   option;
 - For shorter workloads in supplement on the reserved capacity, on demand can do the trick. They can be added and
   removed at will but are the most expensive option;
 - For very short workloads lasting less than two hours, Spot instances are the best. The capacity is not guaranteed but
-  their price is very low, since it reserved capacity resold at market rates.
+  their price is very low, since it is unused capacity sold at a discount.
 
 AT Internet owns their own analytics platform. Used by a large number of clients, this solution retrieves metrics from
 end users, whatever device they are using (cross-platform handover). It currently handles not less than six billion
 daily events, enriches them with nearly two hundred functions that open data points about the device or user category.
 The collection, handling and storage of that data is all done by AT Internet and represents a total of six Petabytes,
-which is equivalent to a million Gigabytes! End users have the choice to expose data.
+which is equivalent to six million Gigabytes! End users have the choice to expose data.
 
 Another objective for this data processing chain is data visualization and interactive media. An analytics platform
 would not be complete without these tools. That is why this solution allows teams to analyze journeys, recoveries,
@@ -45,7 +45,7 @@ Each day, the platform receives 6 billion events with more than 200 dimensions, 
 For data visualization purposes, this data is analyzed by one of twenty thousand Apache Spark daily jobs. Such workloads
 being very dense, they require large enough computing capacity, such as memory-optimized r4 and r5, in the 4xlarge
 capacity. The price of Spot instances being very volatile, jobs were often cut off before the end and not easily
-recoverable. AWS proposes a solution for that: instance fleets. You can set your preferences in terms of instance
+recoverable. AWS offers a solution for that: instance fleets. You can set your preferences in terms of instance
 capacity, type and region and choose to opt into the fallback to on demand if your order cannot be completed
 successfully.
 
@@ -57,19 +57,19 @@ the job and uses business rules and statistics to absorb load efficiently. To pa
 with a pool, sourced by [SQS](https://aws.amazon.com/sqs/){:rel="nofollow"} to distribute them. Beware: having too many
 jobs running at the same time may slow down jobs.
 
-In this product, Kubernetes and Kafka ae hosted on EC2. [EKS](https://aws.amazon.com/eks/){:rel="nofollow"} has been
+In this product, Kubernetes and Kafka are hosted on EC2. [EKS](https://aws.amazon.com/eks/){:rel="nofollow"} has been
 planned to replace EC2 Kubernetes clusters in the future.
 
-## Analytics at BetClic
-By [Camille Reverdy](https://twitter.com/camillereverdy){:rel="nofollow"}, Tech Lead & Product Manager @ BetClic
+## Analytics at Betclic
+By [Camille Reverdy](https://twitter.com/camillereverdy){:rel="nofollow"}, Tech Lead & Product Manager @ Betclic
 
 ### Context
 
-Sports betting websites have a very irregular activity throughout the day and the year. Players usually bet mort during
+Sports betting websites have a very irregular activity throughout the day and the year. Players usually bet more during
 events and outside the day. To precisely quantify the business, the needs in Analytics are very specific to the point no
-provider is sufficiently qualitative or famous today. Moreover, third party services are less reliable, produce their
+provider is good or well known enough today. Moreover, third party services are less reliable, produce their
 own interpretation of the results which may lose in meaning and may cost too much. All of these reasons and more let
-BetClic to develop their own solution, which implied the creation of connectors with classic tools: [Kinesis](https://aws.amazon.com/kinesis/){:rel="nofollow"},
+Betclic to develop their own solution, which implied the creation of connectors with classic tools: [Kinesis](https://aws.amazon.com/kinesis/){:rel="nofollow"},
 [Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/){:rel="nofollow"}, [Snowflake](https://www.snowflake.com/){:rel="nofollow"},
 [S3](https://aws.amazon.com/s3/){:rel="nofollow"} and [Tableau](https://www.tableau.com/){:rel="nofollow"}.
 
@@ -86,7 +86,7 @@ retrieval and batch upload to S3. Snowflake then detects the S3 objects and load
 
 This ecosystem is managed, highly available but is subject to slight event loss in the magnitude of 1000 events per
 shards, hence the usage of Kinesis Producer Library. This ecosystem also uses Kotlin, GitHub, [TeamCity](https://www.jetbrains.com/teamcity/){:rel="nofollow"}
-(CI) with [Localstack](https://localstack.cloud/){:rel="nofollow"} (AWS emulation) and [Octopus Deploy](https://octopus.com/){:rel="nofollow"}
+(CI) with [LocalStack](https://localstack.cloud/){:rel="nofollow"} (AWS emulation) and [Octopus Deploy](https://octopus.com/){:rel="nofollow"}
 with [CloudFormation](https://aws.amazon.com/cloudformation/){:rel="nofollow"} for deployments.
 
 Snowflake autoscales, is storage-cheap, on demand and decouples compute and storage. Its storage being cold is what

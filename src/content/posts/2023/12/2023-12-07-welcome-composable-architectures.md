@@ -1,14 +1,14 @@
 ---
 categories: ["meetups/archilocus"]
-title: "Welcome in the era of Composable Architectures"
+title: "Welcome to the era of Composable Architectures"
 ---
 
 By Loic Carbonne, Head of e-commerce tribe @ Theodo  
 
-Phoneblocks was a groundbreaking initiative that promised to create a mobile phone that would put an end to planned
+Phonebloks was a groundbreaking initiative that promised to create a mobile phone that would put an end to planned
 obsolescence due to its modularity and upgradeability. If you wanted to improve your camera or replace your screen, this
-project had you covered! However, after gathering sufficient interest and being adopted by companies like LG and Google
-through Project ARA, physical limitations revealed that with current technology, this phone would be impractical. The
+project had you covered! However, after gathering sufficient interest and being adopted by Google through Project
+Ara, physical limitations revealed that with current technology, this phone would be impractical. The
 truth is, no one wants a 4 centimeter thick phone these days, even if it's modular. Additionally, making it performant
 was simply not feasible.
 
@@ -63,7 +63,7 @@ validated as a fine-tuning solution.
 
 Additional caution should be given about avoiding vendor lock-in by extensively comparing, reading API specifications,
 documentation, events, webhooks and data. Who owns the data and how easy is it to migrate off the service? Is it
-possible to only use and be charged for part of the platform? This is what the [Mach Alliance](https://machalliance.org/){:rel="nofollow"}
+possible to only use and be charged for part of the platform? This is what the [MACH Alliance](https://machalliance.org/){:rel="nofollow"}
 advocates for.
 
 Next comes the technical quality of each component: its maintainability, its performances, its scalability, its rate

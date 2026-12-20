@@ -1,6 +1,6 @@
 ---
 categories: ["meetups/okiwi"]
-title: "The XXIst century will be typed... or will it?"
+title: "The 21st century will be typed... or will it?"
 ---
 
 By [Arnaud Bailly](https://twitter.com/dr_c0d3){:rel="nofollow"}, Developer @ Aleryo  
@@ -8,7 +8,7 @@ By [Arnaud Bailly](https://twitter.com/dr_c0d3){:rel="nofollow"}, Developer @ Al
 [Video \[FR\]](https://www.youtube.com/watch?v=WQYKQK3MB2g){:rel="nofollow"}
 
 ## Introduction
-It has been a few years now that function programming started taking off, out of its theoretical scope. Combined with
+It has been a few years now that functional programming started taking off, out of its theoretical scope. Combined with
 type-oriented programming, it is possible to render incoherent states impossible to reach from the code. Such an
 approach could bring business and development closer.
 
@@ -30,10 +30,10 @@ that is their sum must be a credit of zero specifically. All of this could be re
 system of your program so that it would not even compile if it detects a transaction that is not balanced! This comes
 handy when developing applications that ingest a list of transactions fed by a third party.
 
-Such a system allows to explore business rules in a different fashion. For instance, by adding entries to each other
+Such a system allows you to explore business rules in a different fashion. For instance, by adding entries to each other
 assuming a debit is the opposite of a credit holding the same value, you could end up with two representations of zero:
 a debit of zero or a credit of zero. Without a canonical representation of a neutral element in your set of possible
-values, you might end up with inefficiencies down the road. In this case, to solve this issue, it is necesary to
+values, you might end up with inefficiencies down the road. In this case, to solve this issue, it is necessary to
 consider entries and acts as non trivial elements and a balance as a union between the neutral element and an entry.
 This will include the neutral element for entries in the type system.
 
@@ -48,7 +48,7 @@ other words, when anticipating, take measured steps and ask questions.
 
 ## Explanation
 
-If you are interested by advanced type systems, you might be interested in digging the following foundational topics:
+If you are interested in advanced type systems, you might be interested in digging the following foundational topics:
 - Pure function: always return a result, even if the function reaches an error state;
 - Recursive algebraic data types;
 - Interfaces: expresses a contract to implement;

@@ -1,6 +1,6 @@
 ---
 categories: ["meetups/bdx-io"]
-title: "How much resources do I need?"
+title: "How many resources do I need?"
 ---
 
 By Roman Mazur, Team Lead @ Ubisoft  
@@ -42,7 +42,7 @@ components. The model constrains the data, its validation and the infrastructure
 shapes development is called "Model Driven Development". Here, the application exposes data and metrics to monitoring
 endpoints which informs the initial model in a virtuous model. Fine-tuning takes longer, but the resources at play are
 higher-level too. This is facilitated by the Cloud providers, which often expose metrics through their services. Using
-their feeds can underline errors with the estimates like the face that the OS, common services and pre-installed agents
+their feeds can underline errors with the estimates like the fact that the OS, common services and pre-installed agents
 and software also need a certain amount of compute and memory! This information can be incorporated back into the model.
 
 This approach is not exclusive to CUE; any general language will do.

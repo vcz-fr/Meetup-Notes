@@ -5,7 +5,7 @@ title: "Generative AI in action"
 
 By Laurent Mangin, Test Automation Engineer @ Younup  
 
-ChatGPT 3.5's release has been the point of non-return that led many innovators to apply generative AI to many
+ChatGPT 3.5's release has been the point of no return that led many innovators to apply generative AI to many
 businesses. Discussions rapidly triggered proof of concepts which expanded beyond chat interfaces and integrated
 customer data. How can these experiences be made more secure, trustworthy and relevant?
 
@@ -28,7 +28,7 @@ abbreviated as "_LCEL_", offers primitives that handle operation chaining.
 
 LLMs are stateless by nature. When implementing conversations, the history must be passed to the model so that it can
 reference parts from previous prompts or completions. Furthermore, models update over time and can return unexpected
-outputs. The only reliable solution is to avoid online models and self-host a one such as those from [Mistral](https://mistral.ai/){:rel="nofollow"}.
+outputs. The only reliable solution is to avoid online models and self-host one such as those from [Mistral](https://mistral.ai/){:rel="nofollow"}.
 For instance, GPT-4 required adding workarounds to prompts when it categorically refused following instructions. OpenAI
 since added support for [Function calling](https://platform.openai.com/docs/guides/function-calling){:rel="nofollow"}
 that enforce certain capabilities like generating completions in JSON format.

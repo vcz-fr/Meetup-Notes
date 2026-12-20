@@ -4,7 +4,7 @@ title: "On management (#12)"
 ---
 
 ## No managers at Alan... well yes but not what you're thinking
-By Benoït Prioux, Softare Staff Engineer @ Alan  
+By Benoît Prioux, Software Staff Engineer @ Alan  
 
 Alan has a written-first company culture. Everything gets written down and work is asynchronous by default. This means
 no meetings! Everything is public on Slack and Notion, including compensation per level and company strategy. Each one
@@ -12,7 +12,7 @@ of the 700 current employees has extended ownership and autonomy at work and can
 suits them best. Employees are all encouraged to provide feedback all the time.
 
 Because employees are owners of the subjects they work on, the responsibility in the organization is highly distributed,
-clear and communicated. Eployees are encouraged to ask for help on topics they lack expertise on and when they are
+clear and communicated. Employees are encouraged to ask for help on topics they lack expertise on and when they are
 blocked.
 
 Multiple terms have been developed to designate organizational structures internally:
@@ -27,7 +27,7 @@ strong experience of the company culture and that employee growth would have cau
 were introduced to reduce the load by having both a talent management and a technical role.
 
 Because this role is demanding, communication is still essentially written, tooling is data-based and connected to
-knowledge bases to simplify decision making, meeting transcripts are automated are reviews (including self-reviews) are
+knowledge bases to simplify decision making, meeting transcripts are automated and reviews (including self-reviews) are
 frequent. Basically Deputies experiment with anything that can improve productivity, essentially improving output
 quality for less effort.
 
@@ -45,14 +45,14 @@ tasks. Because it is easy to hold AI wrong, good usage practices are shared inte
 
 Daily meetings are written, but 1 on 1 meetings are done face to face. Plus every six weeks, events are organized in
 physical locations for employees to engage with each other. To encourage working through complex subjects together, mob
-programming sessions where features are delivered adter the session are organized weekly in some teams.
+programming sessions where features are delivered after the session are organized weekly in some teams.
 
 ## Mind the gap: Hours, culture and communication
 By Amélie Benoit, Tech Lead Manager @ Busbud
 
 Organizations like Busbud with international reach tend to grow by acquiring solutions that cater to the specifics of
-local markets ad bring their innovation globally. These cycles of acquisition and integration lead to forming
-internationally diverse teams, but without issues!
+local markets and bring their innovation globally. These cycles of acquisition and integration lead to forming
+internationally diverse teams, but not without issues!
 
 Geographically spread teams often face synchronization and cultural issues. While synchronization issues might somewhat
 be alleviated by an asynchronous and writing-centric organization culture, culture clash is inevitable and will lead to
@@ -63,7 +63,7 @@ situations:
   communicating that the situation was funny for them but the shorthand, which imitates a laugh, was not understood in
   the same way by their US counterparts;
 - Canadian employees are polite, considerate and will tend to thank their colleagues for their work. When a Brazilian
-  employee received "thanks for the good work :)", they were perplexed by the presence of the emoji and though that the
+  employee received "thanks for the good work :)", they were perplexed by the presence of the emoji and thought that the
   message was sarcastic as they are not accustomed to getting thanked for doing their job;
 - French people tend to have a natural tendency to be... frank and direct. Using strong words and expressions like "this
   code is sh\*\*\*y" reads as needlessly offensive and confrontational to other cultures;
@@ -81,18 +81,18 @@ can lift miscommunications. A good read on this: [_La Carte des différences cul
 l'international_](https://www.editions-tredaniel.com/la-carte-des-differences-culturelles-p-9690.html){:rel="nofollow"},
 by Erin Meyer.
 
-Being fully remote does not help with most of the team is located in a wildly different time zone. This is the case
-here, where a French person works with US, Canadian and Brazililan employees. Because the overlap period is slow slim,
+Being fully remote does not help when most of the team is located in a wildly different time zone. This is the case
+here, where a French person works with US, Canadian and Brazilian employees. Because the overlap period is so slim,
 employees on one or the other side may be blocked until the other side works again. In the French side of the Atlantic,
 this could lead to people not disconnecting during the evening or night to continue helping teams across the globe.
 Asynchronous communication does help, but it requires everyone to work asynchronously otherwise this would lead
-information gaps and confusion because some people get the information sooner than others.
+to information gaps and confusion because some people get the information sooner than others.
 
 Another issue with time zones is with multi-level on-call procedures which may trigger at the worst possible time for
-one culture but not the other. An incident occuring during the evening in a panamerican time zone can wake up a European
+one culture but not the other. An incident occurring during the evening in a panamerican time zone can wake up a European
 employee in the middle of the night. Hence the importance of well documented and shared procedures and runbooks.
 
-The remote-first culture also created a new issue: solitude. The low fidelity nature of written and online communication
+The remote-first culture also created a new issue: isolation. The low fidelity nature of written and online communication
 can cause people to feel detached from the work they spend a third of their day on! Meeting up with friends, family,
 interest groups, communities and hobbies is essential to keep this social contact.
 
@@ -107,14 +107,14 @@ popularizing solutions, getting people on productive faster.
 It is quite common to hear about "effectiveness" and AI in close proximity of each other. There is a point to be made
 about that:
 
-- **Effectiveness** is compated to a targeted objective;
+- **Effectiveness** is compared to a targeted objective;
 - **Efficiency** also includes the _means_ to reach the end. It's not about working _harder_ but working _better_.
 
 Effectiveness does not imply efficiency, but efficiency can grow into effectiveness, because working better cuts down
 the overall amount of work. Working less to achieve the same result means you achieve way more in terms of quality and
 quantity in the same amount of time as before!
 
-In some cases, subsituting humans with plain AI also substitutes simple problems with much larger and intractable ones.
+In some cases, substituting humans with plain AI also substitutes simple problems with much larger and intractable ones.
 Instead of applying AI on a problem like jam on a piece of bread, AI can be used as a sidekick, a reviewer, a strategic
 decision facilitator. AI can be used in the path to efficiency rather than effectiveness. We often default to
 technological solutions before deeply understanding the nature of our problems, at the risk of implementing a costly

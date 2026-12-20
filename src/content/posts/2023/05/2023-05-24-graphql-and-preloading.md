@@ -9,8 +9,8 @@ By Antoine Bousquet, Senior Software Engineer @ ManoMano
 
 ### GraphQL
 
-Does this technology need further introduction? An interface, a request language that acts as an equivalent to SQL for
-APIs, developed by Facebook in 2015. Returns the data that has been requested and multiple requests can be pooled
+Does this technology need further introduction? An interface, a query language that acts as an equivalent to SQL for
+APIs, developed by Facebook in 2012 and open-sourced in 2015. Returns the data that has been requested and multiple requests can be pooled
 together in the same HTTP request.
 
 Even though they are often presented as adversaries, REST and GraphQL are quite comparable in the end; none is truly
@@ -55,7 +55,7 @@ v [PHP µS]
   [Data]
 ```
 
-The next step in this transformation is to replace this Javascript adapter with one in PHP to get rid of the
+The next step in this transformation is to replace this JavaScript adapter with one in PHP to get rid of the
 intermediate REST API. [Lighthouse](https://lighthouse-php.com/){:rel="nofollow"} is a Laravel-compatible framework that
 can do that.
 
@@ -69,7 +69,7 @@ v [PHP µS + adapter]
 
 When the PHP microservice is ready, the JS adapter layer can be removed. This will free up valuable resources and
 latency for the end user. This is the last step in the road to federated GraphQL APIs. [graphql-php](https://webonyx.github.io/graphql-php/){:rel="nofollow"}
-is a thin layer aound data access that provides a native unopinionated GraphQL implementation.
+is a thin layer around data access that provides a native unopinionated GraphQL implementation.
 
 ```
 | [Frontend]
@@ -82,7 +82,7 @@ Unfortunately, at the time of writing, no solution natively supports v2 Apollo F
 
 ### How it works
 
-The library is extremely basic but implements GraphQL logic. Error handling and caching are manual. Don not forget to
+The library is extremely basic but implements GraphQL logic. Error handling and caching are manual. Do not forget to
 declare your types and entities; declared entities will be automatically federated. To avoid performance issues, limit
 the number of returned results and be wary of cases where one request in a batch fails: the library may return an error
 for the whole batch!
@@ -92,7 +92,7 @@ for the whole batch!
 Apollo Federation v2 is not yet available but that may change in the future. Maintaining schemas is complex so it is
 advisable to generate GraphQL schemas from the code. Also, renaming a graph causes downtime.
 
-Again, do not forget to cache as much as tou can in the service and using HTTP headers. In a federation context, the
+Again, do not forget to cache as much as you can in the service and using HTTP headers. In a federation context, the
 smallest TTL will be applied. Errors may propagate if one microservice does not return the cache headers. Rolling back
 GraphQL schema changes is very challenging so review everything well and test every federated query!
 
@@ -152,7 +152,7 @@ present as opcodes in every process, ready to be executed! So why are we not hea
 ### Compromises
 
 Because of inheritance, generating opcodes can get tricky and require an additional slow linking step. This is not the
-case with preloading where synctactically validating class signatures takes increasing amounts of time with each version
+case with preloading where syntactically validating class signatures takes increasing amounts of time with each version
 as PHP types get more expressive. Without preloading, these resolutions are done at runtime. If you preload, the
 application crashes during the preloading process if a type issue is detected.
 
@@ -187,7 +187,7 @@ Yes! Do your own benchmark anyway, your mileage may vary.
 
 #### Are there caching rules? How does it decide which file should get ejected when memory is insufficient?
 
-No idea. Many bugs have been discovered with the implementation and all of them have not been fixed. Mainteners wish to
+No idea. Many bugs have been discovered with the implementation and not all of them have been fixed. Maintainers wish to
 get rid of preloading.
 
 #### Should frequently invoked scripts be preloaded?

@@ -18,7 +18,7 @@ You do not need to query for events as your callers will notify you as soon as s
 restrict webhooks calls or to call only the webhooks that matter for you: this system is efficient for automatically
 connecting applications.
 
-Nonetheless, scalability can become a real issue from the caller and the callee sides. The callee might have too many
+Nonetheless, scalability can become a real issue from the caller and the callee sides. The caller might have too many
 requests to send for their own good and webhook might become an inefficient way to communicate whereas callees do not
 have much control over the applications that send requests to their endpoints. For instance, GitHub exposes many events
 so following active repositories through webhooks may cause slowness in your systems. If you have to debug or implement
@@ -47,9 +47,9 @@ be the same.
 Unsurprisingly, use HTTPS. This will secure transport, even if establishing encrypted connections has a cost, which
 should be offloaded from your server anyway. If you use a strict stateless firewall, whitelist the IPs that will respond
 to your webhook requests or the ones that will send you requests depending on your side. However, whitelisting IPs may
-not be possible if your server is opened to the Internet. Sign your requests with a secret shared by the user under the
-form of a public key. Integrity verification is important. In the same domain, authentication and authorization
-techniques can be applied as well to secure your webhooks.
+not be possible if your server is opened to the Internet. Sign your requests with your private key and share its
+related public key for integrity verification. In the same domain, authentication and authorization techniques can be
+applied as well to secure your webhooks.
 
 Since servers must respond as fast as possible, it may be wise to do background processing, asynchronously. For
 instance, for image transformation or document processing and filing, you may receive a download link from your clients,

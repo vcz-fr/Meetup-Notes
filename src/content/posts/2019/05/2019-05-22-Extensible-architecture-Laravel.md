@@ -10,14 +10,14 @@ By [Marty Lamoureux](https://twitter.com/martylamoureux){:rel="nofollow"}, CTO &
 ### Extensibility
 
 DynamicScreen is a company that created an application that allows companies to stream content on screens. Contents can
-exist under different formats: plain text, images, videos, facebook posts, tweets, etc. The underlying code is always
+exist under different formats: plain text, images, videos, Facebook posts, tweets, etc. The underlying code is always
 pretty similar, which calls for a specific architecture.
 
 To avoid maintaining different variants of the same product for each project or each client, the project has been
 subdivided in a core and components. The main objectives of the architecture would be the following:
 
 - Adding features without changing the Core;
-- Addict features for specific projects or clients;
+- Add features for specific projects or clients;
 - Reuse common modules between multiple projects.
 
 The approach of using extensions would allow the Core codebase to remain the same without needing hacks to add features.
@@ -34,7 +34,7 @@ kit. The extension support is responsible for handling and loading extensions wh
 code, interfaces and abstract classes to normalize their implementation and interactions.
 
 ### Implementation
-#### Prequisites
+#### Prerequisites
 
 You will need two elements to implement such a system:
 - A dependency manager and an autoloader;
@@ -78,7 +78,7 @@ help solving conflicts.
 
 Yes. There are four developers on the solution and they have access to all the modules and each environment. Of course,
 not everyone can publish changes to the production environment. Some of the trade-offs of the solution have been made to
-accomodate the development environments.
+accommodate the development environments.
 
 #### How do you test the solution to avoid conflicts between the extensions?
 

@@ -5,9 +5,8 @@ title: "Defensive programming"
 
 ## Good or Bad repository?
 
-By [Arnaud Langlade](https://twitter.com/arnolanglade){:rel="nofollow"}, Developer @ Akeneo / Sylios  
-[AFUP page](https://afup.org/talks/2822-quelle-difference-y-a-t-il-entre-le-bon-et-le-mauvais-repository){:rel="nofollow"}
-- [Slides](https://arnolanglade.gitlab.io/bad-or-good-repository){:rel="nofollow"}
+By [Arnaud Langlade](https://twitter.com/arnolanglade){:rel="nofollow"}, Developer @ Akeneo / Sylius  
+[AFUP page](https://afup.org/talks/2822-quelle-difference-y-a-t-il-entre-le-bon-et-le-mauvais-repository){:rel="nofollow"} - [Slides](https://arnolanglade.gitlab.io/bad-or-good-repository){:rel="nofollow"}
 
 A repository must represent a collection of objects and not an entire project. The base contract of a repository should
 only contain an "add", a "get", a "remove" and a "nextID" function. These functions may throw a `\LogicException`
@@ -21,12 +20,12 @@ structures.
 
 Query functions allow developers to spend less time on ORMs and get more performance by directly querying the database
 with SQL. This practice might introduce vulnerabilities under the form of SQL injections so it is necessary to be very
-careful! Finally, whenever a query function becomes unmantainable, it is recommended to divide it in subfunctions and
+careful! Finally, whenever a query function becomes unmaintainable, it is recommended to divide it in subfunctions and
 helpers.
 
 Tips and tricks:
 
-- `$entityManager->flush($entity)` only flushes `$entity`. `$entityManager->flush()` flushed every pending dirty entity.
+- `$entityManager->flush($entity)` only flushes `$entity`. `$entityManager->flush()` flushes every pending dirty entity.
 - You can use a middleware, under the form of CQRS for instance, to ask for a flush after multiple updates.
 
 ## Defensive programming
@@ -62,6 +61,6 @@ In other words, create a class that will wrap the former one.
 - Block magic methods whenever possible: In PHP, `__clone` can invalidate the singleton pattern and `__sleep` and
   `__wakeup` can become very costly;
 - Avoid traits: they reduce the context and control over the code;
-- KISS: Keep It Simple and Stupid
+- KISS: Keep It Simple, Stupid
 - In case of error, get out as fast as you can: to avoid propagating an unstable state in your system, exit whenever a
   non-recoverable error occurs.

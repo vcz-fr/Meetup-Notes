@@ -41,7 +41,7 @@ and may cause inefficiencies.
 
 ## Offline mode and accounts
 
-Side note: there is a [plugin for VueJS](https://github.com/filrak/vue-offline){:rel="nofollow"} that adds offline
+Side note: there is a [plugin for Vue.js](https://github.com/filrak/vue-offline){:rel="nofollow"} that adds offline
 capabilities to applications. Similarly, adding major OpenID providers is as simple thanks to related modules that link
 them to Firestore PWAs. Such integrations will link accounts to user IDs which can be then used to limit access to a
 Document or a Collection, for instance.

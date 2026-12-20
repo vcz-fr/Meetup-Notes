@@ -23,9 +23,7 @@ Indexing and retrieval is based on scoring documents. There are many ranking fun
 and accuracy of the search such as [BM25](https://en.wikipedia.org/wiki/Okapi_BM25){:rel="nofollow"} —Best Matching 25—,
 but here we will focus on a simple yet functional one. We will need to define the following indicators:
 
-- **Inverse Document Frequency** is the relevance of a term compared to a document base which is basically the inverse of
-  its rarity. It is computed by dividing the total number of documents by the number of documents containing the search
-  term, then applying a log function;
+- **Inverse Document Frequency** is the relevance of a term compared to a document base. It is computed by dividing the total number of documents by the number of documents containing the search term, then applying a log function;
 - **Term Frequency** measures the frequency of a term _within_ a document. It is a ratio between this count and the
   total number of terms in a document;
 - **Coordination Factor** is the number of terms from the query that could be found in the document. If a query contains
@@ -39,8 +37,9 @@ way to influence how the score is computed: analyzers.
 ## Analyzers
 
 Analyzers apply rules and filters to a query such as lowercasing its terms, eliminating filler words and ngram. An ngram
-is a set of subtokens created by applying a sliding substring to each search term which max size is defined by a
-variable `n`. Its opposite is an edgegram which applies a sliding substring which **min** size is `n`. stemmer extract
+is a set of subtokens created by applying a sliding substring to each search term whose max size is defined by a
+variable `n`. A variant is the edge n-gram, anchored at the start of each term, which suits prefix
+matching. stemmer extract
 word roots to avoid conjugated words in queries and stop removes words such as "the" or "of" which may match lots of
 documents.
 
@@ -49,6 +48,7 @@ both in speed and relevance. This choice depends on the data and the culture as,
 be extracted the same in English and in French.
 
 ## Questions and Answers
+
 ### Is it possible to estimate the disk size for a given index and dataset?
 
 No idea, though this looks achievable somehow.
@@ -62,9 +62,9 @@ The reverse index is precomputed, and the index developer chooses the weight ass
 It's either precomputed in the index or done as a filter, although a filter would probably be inefficient. Semantic
 similarity is a complex feature for indexes.
 
-### What are some alternatives to ElasticSearch?
+### What are some alternatives to Elasticsearch?
 
-Alternatives to [ElasticSearch](https://www.elastic.co/elasticsearch){:rel="nofollow"} include [OpenSearch](https://opensearch.org/){:rel="nofollow"},
+Alternatives to [Elasticsearch](https://www.elastic.co/elasticsearch){:rel="nofollow"} include [OpenSearch](https://opensearch.org/){:rel="nofollow"},
 [Meilisearch](https://www.meilisearch.com/){:rel="nofollow"}, [Apache Solr](https://solr.apache.org/){:rel="nofollow"}, [Apache Lucene](https://lucene.apache.org/){:rel="nofollow"}
 and [Fuse.js](https://www.fusejs.io/){:rel="nofollow"}.
 

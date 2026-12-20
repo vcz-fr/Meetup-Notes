@@ -6,7 +6,7 @@ title: "Software craftsmanship: Back to basics"
 By [Frédéric Faure](https://twitter.com/ffaure32/){:rel="nofollow"}, @ Zenika - [Slides](https://www.slideshare.net/ffaure32/okiwi-software-craftsmanship-back-to-basics){:rel="nofollow"}
 
 Some good reads:
-- [The pragmatic Programmer](https://www.oreilly.com/library/view/the-pragmatic-programmer/020161622X/){:rel="nofollow"},
+- [The Pragmatic Programmer](https://www.oreilly.com/library/view/the-pragmatic-programmer/020161622X/){:rel="nofollow"},
   by Andrew Hunt and David Thomas
 - [The Software Craftsman](https://www.oreilly.com/library/view/the-software-craftsman/9780134052625/){:rel="nofollow"},
   by Sandro Mancuso
@@ -15,7 +15,7 @@ Some good reads:
 
 The [Agile Manifesto](https://agilemanifesto.org/){:rel="nofollow"} is at the heart of the Software Craftsmanship
 culture, so much that the names of great programmers co-signed it. The subsequent evolutions of the Agile community,
-like the SCRUM implementation, casted doubt about the effectiveness of Agile in organizations. The co-signers themselves
+like the Scrum implementation, cast doubt on the effectiveness of Agile in organizations. The co-signers themselves
 denounced faulty practices such as Agile Certifications that diverted the ownership of the values from development teams
 to managers.
 
@@ -24,14 +24,14 @@ over Execution". He pointed out that most development teams add value without en
 Soon after, the [Software Craftsmanship Manifesto](http://manifesto.softwarecraftsmanship.org/){:rel="nofollow"} was
 born. Even though it did not take over Agile, its ideas are still present and relevant today.
 
-The founding ideas of Software Craftsmanship are much like the good points of the *[Compagnons_du_Devoir](https://en.wikipedia.org/wiki/Compagnons_du_Devoir){:rel="nofollow"}*:
+The founding ideas of Software Craftsmanship are much like the good points of the *[Compagnons du Devoir](https://en.wikipedia.org/wiki/Compagnons_du_Devoir){:rel="nofollow"}*:
 community, support and learning. To achieve a high quality of work, you need to know the tools you are using, softwares
-and physical. Rather that judging the work of others, you need to consider their ecosystem and position at the time they
+and physical. Rather than judging the work of others, you need to consider their ecosystem and position at the time they
 created it, as the [Prime Directive](http://agileretrospectivewiki.org/index.php?title=The_Prime_Directive){:rel="nofollow"}
 in Agile teaches us.
 
 Most of the ideas of the Agile philosophy were already implemented in [eXtreme Programming](http://www.extremeprogramming.org/){:rel="nofollow"}.
-SCRUM itself has many similarities with XP and organizations tend to naturally use a mix of SCRUM and XP. eXtreme
+Scrum itself has many similarities with XP and organizations tend to naturally use a mix of Scrum and XP. eXtreme
 Programming is often disregarded because of its name, even though "extreme" is only referring to the best practices.
 
 ## The practices of Software craftsmanship
@@ -68,7 +68,7 @@ refactored. Structure your tests with Given-When-Then. A good read: [SourceMakin
 
 **Refactoring**
 
-: "Factor Mercilessly". Always reflect your intentions with your code and minimize duplications. When facing legacy
+: "Refactor Mercilessly". Always reflect your intentions with your code and minimize duplications. When facing legacy
 code, identify the simplest violation, fix it and iterate. Good read: [Working Effectively with Legacy Code](https://www.oreilly.com/library/view/working-effectively-with/0131177052/){:rel="nofollow"},
 by Michael Feathers.  
 In case of dire legacy situations, you can use [Golden Master Testing](https://michaelfeathers.silvrback.com/characterization-testing){:rel="nofollow"},
@@ -103,24 +103,24 @@ through faulty and meaningless testing logic.
 ### Acronyms
 
 You might encounter the following acronyms during your daily tasks. Understand them and use them carefully:
-- **KISS**: Keep It Simple and Stupid. Be minimalistic and do not over-complicate something that should be simple;
+- **KISS**: Keep It Simple, Stupid. Be minimalistic and do not over-complicate something that should be simple;
 - **YAGNI**: You aren't gonna need it. Do not anticipate needs or over-engineer your solutions just for the sake of
   genericity;
 - **SOLID**: Single responsibility, Open–closed, Liskov substitution, Interface segregation, Dependency inversion.
   Decouple your code responsibly. [Kevlin Henney](http://kevlin.eu){:rel="nofollow"} made a talk about [SOLID principles deconstruction](https://www.youtube.com/watch?v=tMW08JkFrBA){:rel="nofollow"};
-- **DDD**: Domain Driven Development. Try to create a common language between the development and the client.
+- **DDD**: Domain-Driven Design. Try to create a common language between the development and the client.
 
 ### Attitude
 
 Here are some key elements that, applied by everyone in a development team, can drive up product quality:
 - **The scout rule**: Leave the code better than when you find it. This applies between any two points in time;
-- **Egoless programming**: Mentioned before in this presentation. Is is a set of points that can be used to live with
+- **Egoless programming**: Mentioned before in this presentation. It is a set of points that can be used to live with
   better peace of mind as a programmer;
 - **Broken window theory**: [An explanation of the theory](https://www.britannica.com/topic/broken-windows-theory){:rel="nofollow"}.
   Applied to software engineering, this theory is the belief that sooner or later, issues left unchecked lead to more
   serious violations of code practices;
 - **The Stone Soup**: Originally a [folk story](https://en.wikipedia.org/wiki/Stone_Soup){:rel="nofollow"}, the Stone
   Soup tells us that we need to share and collaborate at our scale to reach something bigger. We all should behave in
-  exemplar ways, participating to workshop, teaching, sharing knowledge and pulling everyone upwards. Crafts swap is a
+  exemplar ways, participating in workshops, teaching, sharing knowledge and pulling everyone upwards. Crafts swap is a
   good way to apply this on a larger scale: two different companies exchanging team members can teach them new sets of
   practices and the swapped members themselves can bring their own ideas and fresh points of view.

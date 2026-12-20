@@ -8,7 +8,7 @@ By [Horacio Gonzalez](https://twitter.com/lostinbrittany){:rel="nofollow"}, Dev 
 ## Introduction
 
 WASM is a binary portable format serving as a compilation target for many other languages. The result of the compilation
-can be used inside the VMs of modern web browsers and Node.JS. It is fair to say that WASM is a spiritual successor to
+can be used inside the VMs of modern web browsers and Node.js. It is fair to say that WASM is a spiritual successor to
 Java applets, Flash and Silverlight but open source, standard and natively supported by web browsers! In terms of
 performance, WASM is fast, memory-safe, efficient, sandboxed, debuggable and is part of the Web toolkit. Again, WASM
 does not replace the web stack, rather it **completes** it.
@@ -23,7 +23,7 @@ The first versions of JavaScript have been released around 1995. JavaScript was 
 language and needed to be completed by Java applets that were inefficient and did not execute in your browser but rather
 in an add-on system. Then came Flash, with similar drawbacks and more vulnerabilities than we can count.
 
-In 2012, for some reason [Alon Zakai](https://twitter.com/kripken){:rel="nofollow"} decided to create a tool to compile
+In 2010, for some reason [Alon Zakai](https://twitter.com/kripken){:rel="nofollow"} decided to create a tool to compile
 C to JavaScript using Clang and LLVM and called it [Emscripten](https://emscripten.org/){:rel="nofollow"}. [LLVM](https://llvm.org/){:rel="nofollow"}
 is a compiler framework and toolkit that helps with cross-language code compilation. Thanks to LLVM, Emscripten
 unknowingly opened JavaScript to many, many other languages than just C and C++!
@@ -56,11 +56,11 @@ Writing WebAssembly code follows this process:
 WebAssembly typically relies on a stack memory and its functions always return what is at the top of the stack at the
 end of their execution. There is only one specification but the implementation is up to the browser vendor, which might
 very well decide not to use a stack as the driver data structure. If you are on a Windows installation, it is
-recommended you use the Linux subsystem for Windows to develop with the toolkit.
+recommended you use the Windows Subsystem for Linux to develop with the toolkit.
 
 The technology is fit for workloads requiring computations that cannot be efficiently done in plain JavaScript. At the
 same time, this implies that something as simple as a Hello world cannot be as easily achieved in WASM, as it will
-require to compile and ship the standard libraries of the origin language, which is all but efficient.
+require to compile and ship the standard libraries of the origin language, which is anything but efficient.
 
 Manually wrapping WebAssembly scripts with JavaScript requires some asynchronous operations: fetching it, retrieving an
 ArrayBuffer from the response, instantiating a WebAssembly interface from the ArrayBuffer and retrieving and exposing
@@ -75,7 +75,7 @@ WASM has its own package manager, [WAPM](https://wapm.io/){:rel="nofollow"}, whe
 that will complement your applications and allow you to iterate much faster on your development. With [Wasmer](https://wasmer.io/){:rel="nofollow"},
 the technology gets out of the browser and can reach your OS! Using both of these ideas, you can create applications
 that will rely on standard packages that you can even compile yourself to create rich and performant applications. [Squoosh](https://squoosh.app/){:rel="nofollow"},
-the image compressor, is a perfect example of that, since it embarks several image compression algorithms in a single
+the image compressor, is a perfect example of that, since it bundles several image compression algorithms in a single
 **web** application and is very performant.
 
 WASM eliminates JavaScript's bottlenecks. It is way easier to optimize as each JavaScript engine has its own way to
@@ -89,7 +89,7 @@ as mentioned earlier.
 ## The future
 
 Although the present form of WebAssembly is very promising, its future shines brighter. The current multi-threading
-capabilities of the technology are seen as a hack based on shared workers. Soon, this mechanism will be a first-class
+capabilities of the technology are seen as a hack based on Web Workers and SharedArrayBuffer. Soon, this mechanism will be a first-class
 citizen, along with SIMD, or _Single Instruction, Multiple Data_, which is a way to highly parallelize similar
 operations using the features of current generation hardware. Speaking of hardware, there is an ongoing effort to
 standardize access to system interfaces with [WASI](https://wasi.dev/), which gives access to sockets, file systems,

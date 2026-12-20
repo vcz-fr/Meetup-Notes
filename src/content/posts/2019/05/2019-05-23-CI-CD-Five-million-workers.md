@@ -19,7 +19,7 @@ applications for instance, some teams were using GitLab while others were using 
 with `git pull`. An effort has been maid to standardize the CI/CD process.
 
 By March of 2015, the first results are in: PRs are requested by email, the integration with Atlassian creates it in
-Stash, starts a CI/CD with Bamboo. This set of tools being integration into the Atlassian Suite, this allowed for a fast
+Stash, starts a CI/CD with Bamboo. This set of tools being integrated into the Atlassian Suite, this allowed for a fast
 integration with tight access controls. This setup was good, with separate environments and automated changelogs but it
 was limited in terms of scalability, team autonomy, API completeness, had no CLI and no isolation between environments!
 
@@ -36,7 +36,7 @@ need to account for more diverse needs such as:
   execution, permissions, notifications and templating;
 - Extensibility by integrating with an existing ecosystem and additional plugins;
 - Scalability by reserving the right resources at the right time. The solution has to aim for minimal wait, minimal
-  waste and customazibility of the environment from the OS to the technology;
+  waste and customizability of the environment from the OS to the technology;
 - Autonomy; the teams should be able to create and manage projects, related resources and permissions within the new
   tool;
 - High Availability, a REST API, a CLI, self-hostability, reusability, etc.
@@ -46,7 +46,7 @@ No tool available at the time could match all of these needs. OVH chose to devel
 ### Continuous Delivery Service
 
 [100% open source](https://github.com/ovh/cds){:rel="nofollow"}, developed in Go and Angular. Derives from the needs of
-OVH and CI/CD's litterature. It reached the point where CDS currently deploys CDS!
+OVH and CI/CD's literature. It reached the point where CDS currently deploys CDS!
 
 **Flexibility**
 
@@ -60,8 +60,8 @@ production deployments if it is the last day of the week or the last hour of the
 **Scalability**
 
 : A "hatchery" has been developed in Go. This component, which needs an API token and access to the API, listens for
-events and responds by generating workers and environments from the jobs prequisites. Hatcheries are compatible with
-numerous execution environments: Kubernetes, Local, OpenStack, VSphere and many more.
+events and responds by generating workers and environments from the jobs prerequisites. Hatcheries are compatible with
+numerous execution environments: Kubernetes, Local, OpenStack, vSphere and many more.
 
 CDS handled a total of 5.7 million workers in 2018. This represented 12k containers per day or 3k VMs. Currently, it is
 running more than 3k workflows in approximately 250 projects and has gathered more than 700 users. The project also
@@ -94,7 +94,7 @@ preference.
 
 ### The Pikcio way
 
-Pikcio being a privacy-conscious company, they went with GitLab because it is open source, can be self-hosted and is
+Pikcio being a privacy-conscious company, they went with GitLab because it is open source, can be self-hosted and
 works towards privacy. On top of that, it eases organization, DevOps workflows, documentation and publication.
 
 Some guidelines have been set while using the tool: achieve fast productivity and autonomy, define a development and
@@ -106,7 +106,7 @@ Integration and High-level testing reproduces use cases, API calls, CLI commands
 with tools like [Newman](https://github.com/postmanlabs/newman){:rel="nofollow"} and [Venom](https://github.com/ovh/venom){:rel="nofollow"}.
 Write documentation, build and publish it from GitLab with [Slate](https://github.com/lord/slate){:rel="nofollow"} or [Sphinx](http://www.sphinx-doc.org/en/stable/){:rel="nofollow"}.
 
-For your deployments, orchestrrate your applications and the infrastructure running them. Always think about managed
+For your deployments, orchestrate your applications and the infrastructure running them. Always think about managed
 solutions, they are often more cost-efficient, scalable and resilient than running everything by yourself. Also use
 templates for your deployments: with [Helm](https://helm.sh/){:rel="nofollow"}, you can redeploy services on Kubernetes without
 reinventing the wheel every time. You can also learn how to use hooks to automate database migrations and pre-post
@@ -133,7 +133,7 @@ resources like meteorology, materials science, finances, nuclear science, etc.
 Even though computations on a cluster went from one microprocessor to thousands of nodes over the years, the code
 running on these units never knows that its computations are scattered across multiple machines thanks to technologies
 like low-latency networks and protocols (InfiniBand, Omni-Path Architecture, Bull eXascale Interconnect, which can reach
-microsecond latencies!). Similarly, to spend more time computing, it necessary to sometimes store billions of files, at
+microsecond latencies!). Similarly, to spend more time computing, it is necessary to sometimes store billions of files, at
 times reaching an Exabyte (1000 Petabytes or 1M Terabytes) and operate on them at speeds ranging from 100GBps to 1TBps.
 
 Currently, the most powerful supercomputer on Earth listed on [Top500](https://www.top500.org/){:rel="nofollow"}, the
@@ -162,11 +162,11 @@ jobs to the cloud if the queue does not allow them to run soon enough. You could
 
 ### Offers
 
-Offers for HPC workloads are plentiful today even though each cloud vendor has not joined yet.
+Offers for HPC workloads are plentiful today even though not every cloud vendor has joined yet.
 
 **Azure**
 
-: A convincing solution with 1k+ nodes, multi PB storage, InfiniBand and partenered with Cray since May 17th of 2019.
+: A convincing solution with 1k+ nodes, multi PB storage, InfiniBand and partnered with Cray since October 2017.
 
 **AWS**
 

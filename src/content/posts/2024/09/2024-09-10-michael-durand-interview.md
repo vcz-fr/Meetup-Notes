@@ -18,7 +18,7 @@ Hiring look-alikes is not necessarily a bad prospect as it facilitates informati
 ### His story with the United States
 
 To create something, go to San Francisco. He didn't prepare much but was very enthusiastic about this. Product culture
-was not as developed in France as it was in the US at the time. The United States are a big country: 5 time zones, a
+was not as developed in France as it was in the US at the time. The United States are a big country: 6 time zones, a
 team that is spread out, no remote, phone meetings. Michael did not get to see most of his colleagues.
 
 In his first startup, he was promoted from Junior to VP during his first month because he presented an initiative
@@ -26,7 +26,7 @@ through a plan to the CEO. That company had some challenges ahead:
 
 - Three isolated sub-organizations;
 - None of which talk to the CEO;
-- Many cultures, nationalities and accents to compose with;
+- Many cultures, nationalities and accents to deal with;
 - The history of the company.
 
 After a while, the necessity of the role transformed into a passion. This took determination, effective prioritization
@@ -108,7 +108,7 @@ more relative: from the end customer standpoint, a feature or a platform update 
 value from the former but not necessarily from the latter. Pursue client value even with internal innovations: does it
 make the service more available, performant, stable?
 
-Each innovation takes some time to getting used to. For instance, Kubernetes is a paradigm shift for devops and dev
+Each innovation takes some time to getting used to. For instance, Kubernetes is a paradigm shift for DevOps and dev
 teams, such that evangelists are essential to reduce the effort.
 
 ## Tips and tricks

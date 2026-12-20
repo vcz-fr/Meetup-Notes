@@ -8,8 +8,8 @@ By [Maxence Guyonvarho](https://twitter.com/mgv_dev){:rel="nofollow"}, Fullstack
 ## Introduction
 
 [TypeScript](https://www.typescriptlang.org/){:rel="nofollow"} dates back to 2012 and has been created by Microsoft.
-This technology is mature and production-ready today. [NestJS](https://nestjs.com/){:rel="nofollow"} actually predates
-TypeScript since its first version has been released in 2007.
+This technology is mature and production-ready today. [NestJS](https://nestjs.com/){:rel="nofollow"} was first
+released in 2017.
 
 NestJS is a web application framework supporting [Express](https://expressjs.com/){:rel="nofollow"} and [Fastify](https://www.fastify.io/){:rel="nofollow"}
 out of the box. Monorepo and micro-service ready and with an active community, new packages enhance the experience
@@ -53,9 +53,9 @@ decorator.
 As for other features, it packs GZip compression thanks to Express, supports WebSockets, [Bull](https://github.com/OptimalBits/bull){:rel="nofollow"}
 queues, scheduled tasks / cronjobs and [Compodoc](https://compodoc.app/){:rel="nofollow"}.
 
-If you are interested by NestJS, the [Enterprise website](https://enterprise.nestjs.com/){:rel="nofollow"} mentions an
+If you are interested in NestJS, the [Enterprise website](https://enterprise.nestjs.com/){:rel="nofollow"} mentions an
 official support team. It is also possible to ask questions on the official [Discord server](https://discordapp.com/invite/G7Qnnhy){:rel="nofollow"},
-[GitHub project](https://github.com/nestjs/nest){:rel="nofollow"} or on [StackOverflow](https://stackoverflow.com/questions/tagged/nestjs){:rel="nofollow"}.
+[GitHub project](https://github.com/nestjs/nest){:rel="nofollow"} or on [Stack Overflow](https://stackoverflow.com/questions/tagged/nestjs){:rel="nofollow"}.
 
 ## Questions and Answers session
 
@@ -67,7 +67,7 @@ Absolutely! It comes with its own logger but it can be replaced with the more po
 
 This framework is a good fit for the following uses:
 
-- An API that collects and processes data retrieved from Youtube and sends them to [Amazon Aurora](https://aws.amazon.com/fr/rds/aurora/){:rel="nofollow"};
+- An API that collects and processes data retrieved from YouTube and sends them to [Amazon Aurora](https://aws.amazon.com/fr/rds/aurora/){:rel="nofollow"};
 - Single Sign-On;
 - Video broadcast and scheduling backend.
 

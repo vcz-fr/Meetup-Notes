@@ -26,7 +26,7 @@ code that hold responsibility for a business domain.
 
 ## Underlying technologies
 
-Micro-frontends is a pattern. How would we build an application that dynamically identifes and downloads its modules?
+Micro-frontends is a pattern. How would we build an application that dynamically identifies and downloads its modules?
 There are a few options:
 
 **iframes**: It feels wrong but it works! `<iframe>`s create a browsing context which can be manipulated through the
@@ -39,13 +39,13 @@ option is recent and not yet mature but functional and well-maintained.
 
 **Piral**: [Piral.io](https://www.piral.io/){:rel="nofollow"} chose a marketplace approach for their "pilets", their
 components which you can retrieve at will. This solution did not reach general availability yet, the documentation is
-lacking and developing applications wth Piral is not that simple.
+lacking and developing applications with Piral is not that simple.
 
 **Web components**: This is a [standard](https://developer.mozilla.org/en-US/docs/Web/Web_Components){:rel="nofollow"}
 supported by all the major web browsers relying on [custom HTML elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements){:rel="nofollow"}
 and the capabilities of [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM){:rel="nofollow"}.
-You can expect no JS or CSS side effect and isolation from the rest of the Web context thanks to Shadow DOM in exchange
-for a performance hit. Web components is a decent solution for small and simple components, though.
+You can expect no CSS side effect and DOM isolation from the rest of the page thanks to Shadow DOM in exchange
+for a performance hit; JavaScript still shares the global scope. Web components is a decent solution for small and simple components, though.
 
 **Single-SPA**: [Single-SPA](https://single-spa.js.org/){:rel="nofollow"} is the most mature solution of the group,
 which perfectly handles the sub-applications. The _shell application_ is written with it, it loads the sub-applications
@@ -79,10 +79,10 @@ making the experience incoherent if not properly maintained.
 
 ## On Angular
 
-Angular natively supports Module Federation thanks to [a schematic](https://www.npmjs.com/package/@angular-architects/module-federation){:rel="nofollow"}.
-This solution is quite easy to setup and is officially supported.
+Angular supports Module Federation thanks to [a community schematic](https://www.npmjs.com/package/@angular-architects/module-federation){:rel="nofollow"}.
+This solution is quite easy to setup.
 
-[ng-dynamic-component](https://www.npmjs.com/package/ng-dynamic-component){:rel="nofollow"} adds synctatic sugar to
+[ng-dynamic-component](https://www.npmjs.com/package/ng-dynamic-component){:rel="nofollow"} adds syntactic sugar to
 simplify dynamic component loading.
 
 To note if you wish to use Module Federation with Angular:
@@ -94,7 +94,7 @@ To note if you wish to use Module Federation with Angular:
   application call an initialization method exposed by the components;
 - Passing state is difficult. You can circumvent this by using the module URL, add server-side logic, LocalStorage,
   etc.;
-- Configuring thr router becomes more difficult, especially "/";
+- Configuring the router becomes more difficult, especially "/";
 - Public assets can collide between components. Webpack exposes options to customize the assets path;
 - Components URLs change between the dev server where they are served on "/" and the published version where they are
   served on "/component-name".
@@ -114,7 +114,7 @@ into account before blindly committing:
   increases exponentially with the diversity of your frontend ecosystem. To contain that, use libs to accelerate
   development and "force" the usage of a given framework.
 
-Everyone does not **need** micro-frontends. Companies who reached a sufficient level of mastery with their frontend
+Not everyone **needs** micro-frontends. Companies who reached a sufficient level of mastery with their frontend
 technologies might not even need them at all.
 
 ## Questions and Answers
@@ -126,7 +126,7 @@ Yes. What counts is the presence of a shell application that dynamically loads c
 
 Yes, for the same reason.
 
-### Is is really desirable for teams to independently deliver updates for their components?
+### Is it really desirable for teams to independently deliver updates for their components?
 
 This depends on organizational constraints. Some companies favor accelerating delivery while others want to ensure
 everything works before committing to a release.
@@ -158,7 +158,7 @@ projects but you might soon get stuck with an unmaintainable mess ripe for a rew
 
 ### This resembles backend micro-services. Is there an equivalent to event buses, separation of concerns, etc.?
 
-Due to the way frontend technologies work, events buses cannot be easily replicated. `<iframe>`s possess [a rudimentary API](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage){:rel="nofollow"}
+Due to the way frontend technologies work, event buses cannot be easily replicated. `<iframe>`s possess [a rudimentary API](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage){:rel="nofollow"}
 to communicate with their parent process. When using Module Federation, you could refactor libraries such as RxJS and
 reuse their instances across your components.
 

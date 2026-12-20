@@ -60,7 +60,7 @@ app. As soon as there are Lazy Loaded components, each one is packed with an ind
 required dependencies for the component. That is why the same dependency may appear multiple times in the same
 application.
 
-Fortunately, Angular offers a syntax allowing to fine-tune the loading behavior of a module: the static functions [forRoot](https://angular.io/api/router/RouterModule#forRoot){:rel="nofollow"}
+Fortunately, Angular offers a syntax allowing you to fine-tune the loading behavior of a module: the static functions [forRoot](https://angular.io/api/router/RouterModule#forRoot){:rel="nofollow"}
 and [forChild](https://angular.io/api/router/RouterModule#forChild){:rel="nofollow"}, which both return [ModuleWithProviders](https://angular.io/api/core/ModuleWithProviders){:rel="nofollow"}.
 
 ## Better practices
@@ -81,10 +81,10 @@ final user, as unused network and computational capacity will be employed to dow
 other words, the experience should not be altered significantly and the application will feel snappier. To make this
 change, in the [ExtraOptions](https://angular.io/api/router/ExtraOptions#preloadingStrategy){:rel="nofollow"} of the
 forRoot static function, you must set the preloading strategy to [PreloadAllModules](https://angular.io/api/router/PreloadAllModules){:rel="nofollow"}
-instead of [NoPreload](https://angular.io/api/router/NoPreloading){:rel="nofollow"}, which is the default.
+instead of [NoPreloading](https://angular.io/api/router/NoPreloading){:rel="nofollow"}, which is the default.
 
 ```js
-RouteModule.forRoot(ROUTES, {preloadingStrategy: PreloadAllModules})
+RouterModule.forRoot(ROUTES, {preloadingStrategy: PreloadAllModules})
 ```
 
 ## Going further

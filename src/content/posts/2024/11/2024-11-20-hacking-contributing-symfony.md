@@ -14,8 +14,8 @@ and adding support would require significantly more engineering effort than avoi
 ## Symfony
 
 The Symfony Serializer Component can serialize PHP objects to diverse data types such as XML, JSON and CSV. The
-XMLEncoder class forced adding CDATA sections when some string contained "&lt;", "&gt;" or "&". This is embarrassing
-given the requirement. This is problem as URL query parameters often contain "&" characters to denote the passing of
+XmlEncoder class forced adding CDATA sections when some string contained "&lt;", "&gt;" or "&". This is embarrassing
+given the requirement. This is a problem as URL query parameters often contain "&" characters to denote the passing of
 more than one of them.
 
 No decoration is possible: that method is private. Here are some alternatives:
@@ -39,7 +39,7 @@ read them, request that you are taking the fix, implement it and submit a Pull R
 The implementation is where it starts to get interesting: you will need to be comfortable forking the project and
 working from a dedicated branch in your fork. Commit your changes to that branch, add tests and documentation, submit
 the Pull Request and then wait for the review. This first experience will introduce you to the contribution workflow and
-good code hygiene. Indeed, tests are a good habit. If you with to learn more about the Symfony community, visit the
+good code hygiene. Indeed, tests are a good habit. If you wish to learn more about the Symfony community, visit the
 following page: [https://symfony.com/community](https://symfony.com/community){:rel="nofollow"}.
 
 Once the Pull Request has been reviewed and accepted, expect an email stating the contribution has been merged to the
@@ -52,18 +52,18 @@ Contributions lead to other contributions: in the case of the `preg_match` invoc
 support for custom regular expression patterns to cover even more scenarios.
 
 ## Questions and Answers
-### How many lines of code are there in the XMLEncoder?
+### How many lines of code are there in the XmlEncoder?
 
 About 500 lines of terrible code written by many people over the years, generating some sort of incoherent lasagna code.
 
 ### What is a good example of deep rework in Symfony?
 
-The JSONEncoder class has seen significant performance improvements, internal cache use, has been rewritten from scratch
+The JsonEncoder class has seen significant performance improvements, internal cache use, has been rewritten from scratch
 and has been the occasion of several talks but is still officially in the talks because of how massively this class is
 being used and how impactful this change can be. Merging this code scares maintainers who will then need to assume
 responsibility.
 
-Even if contributions like these do not get merged, then can lead to reworks that steer the framework in the right
+Even if contributions like these do not get merged, they can lead to reworks that steer the framework in the right
 direction.
 
 ### Are there other alternatives rather than contributing?

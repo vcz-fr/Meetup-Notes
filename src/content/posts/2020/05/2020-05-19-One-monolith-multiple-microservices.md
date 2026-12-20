@@ -12,7 +12,7 @@ What is the best way to design a project in order to avoid it becoming a monolit
 issues? An answer to that question should never neglect the needs that motivated the project in the first place nor the
 ones related such as security or performance.
 
-A multi-domain application which components have different needs can benefit from a microservice approach. Microservices
+A multi-domain application whose components have different needs can benefit from a microservice approach. Microservices
 might not represent the perfect solution though; communication between components and dependencies are among the most
 difficult elements to manage. Moreover, if we cannot design monolithic applications, can we expect to be able to design
 microservices?
@@ -33,7 +33,7 @@ The major issue with classic monoliths is their complexity. The larger the codeb
 code and features. Complexity can be divided into three categories:
 
 - Essential: Related to the problem to solve, the need;
-- Necessary: Related the solution to the problem;
+- Necessary: Related to the solution to the problem;
 - Accidental: Accumulated during the project.
 
 Accidental complexity is the most concerning of all three, since it is due to shortcuts taken to produce features

@@ -19,7 +19,7 @@ for expensive operations. These are resource-intensive, slow or incurring costs 
 Redis can persist data:
 
 - Redis DB (RDB) does so periodically;
-- Append On File (AOF) does so after each transaction (depending on the configured strategy).
+- Append Only File (AOF) does so after each transaction (depending on the configured strategy).
 
 RDB is faster and more compact but can lead to data loss between backups while AOF requires more work and storage. A
 good strategy is somewhere in the middle: keep regular save points and the transaction log to calculate the delta on
@@ -56,7 +56,7 @@ contains a collection of key-value pairs.
 Internally, Redis optimizes data storage using a variant of [Radix Trees](https://en.wikipedia.org/wiki/Radix_tree){:rel="nofollow"}.
 It relies on the structure of key identifiers to best compress data. This makes index building much faster and lookups
 benefit from better performance as well, all of which scales with the workload. Due to the implementation of Radix Trees
-in Redis, shorter keys are queried faster because they can faster to find.
+in Redis, shorter keys are queried faster because they are faster to find.
 
 ## Questions and Answers
 
@@ -67,6 +67,6 @@ when architecting your service: Redis is ultimately a fronting layer to an expen
 
 ### What are the consequences of the license change on Redis's future?
 
-The code is open core, but the license requires the service not to be repackaged and resold by a third party. This could
-go the way of ElasticSearch which was forked to OpenSearch when its license changed. There are Redis competitors that
+The code is source-available, but the license requires the service not to be repackaged and resold by a third party. This could
+go the way of Elasticsearch which was forked to OpenSearch when its license changed. There are Redis competitors that
 could claim this space, such as [Garnet](https://microsoft.github.io/garnet/){:rel="nofollow"}.

@@ -15,18 +15,18 @@ of managing network configuration is very different today than it was then.
 
 It is possible to identify four acts in the evolution of networks:
 
-1. [vLans](https://en.wikipedia.org/wiki/Virtual_LAN){:rel="nofollow"}, [Spanning-Trees](https://fr.wikipedia.org/wiki/Spanning_Tree_Protocol){:rel="nofollow"}
+1. [VLANs](https://en.wikipedia.org/wiki/Virtual_LAN){:rel="nofollow"}, [Spanning-Trees](https://fr.wikipedia.org/wiki/Spanning_Tree_Protocol){:rel="nofollow"}
    and Static routing;
 2. Dynamic routing, [WANs](https://en.wikipedia.org/wiki/Wide_area_network){:rel="nofollow"} and Backbones;
-3. [MultiProtocol-BGP](https://en.wikipedia.org/wiki/Multiprotocol_BGP){:rel="nofollow"}, [vXLan](https://en.wikipedia.org/wiki/Virtual_Extensible_LAN){:rel="nofollow"},
+3. [MultiProtocol-BGP](https://en.wikipedia.org/wiki/Multiprotocol_BGP){:rel="nofollow"}, [VXLAN](https://en.wikipedia.org/wiki/Virtual_Extensible_LAN){:rel="nofollow"},
    [Software Defined Networking](https://en.wikipedia.org/wiki/Software-defined_networking){:rel="nofollow"},
    Controllers;
-4. Cloud, REST and Python on-board, [NetConf](https://en.wikipedia.org/wiki/NETCONF){:rel="nofollow"}, [Yang](https://en.wikipedia.org/wiki/YANG){:rel="nofollow"},
+4. Cloud, REST and Python on-board, [NETCONF](https://en.wikipedia.org/wiki/NETCONF){:rel="nofollow"}, [Yang](https://en.wikipedia.org/wiki/YANG){:rel="nofollow"},
    [NFV](https://en.wikipedia.org/wiki/Network_function_virtualization){:rel="nofollow"}.
 
 ### Evolution of network consumption
 
-Changing habits with the superior layers of the [OSI Model](https://en.wikipedia.org/wiki/OSI_model){:rel="nofollow"}
+Changing habits with the upper layers of the [OSI Model](https://en.wikipedia.org/wiki/OSI_model){:rel="nofollow"}
 requires improving the lowest layers. At the lowest layer of this model, we find the following skills:
 
 - Infrastructure;
@@ -49,7 +49,7 @@ automation.
 
 #### The culture of fear in change
 
-Changes in network are infrequent, consequent and complex. Therefore, they are considered risky and fail from time to
+Changes in network are infrequent, substantial and complex. Therefore, they are considered risky and fail from time to
 time. So much that it is common to regard errors as inevitable, which makes changes less frequent and more complex, etc.
 
 Changes should be frequent, simple; usual, tested and verified. Atomic changes should reduce the occurrence and gravity
@@ -97,14 +97,14 @@ Design.
 Spawning an entire fleet of network appliances is impossible today. Some of the tools are billed by the node and when
 your network reaches a large enough scale end-to-end testing becomes unwise.
 
-## Static website deployment using GitLabCI and Hugo
+## Static website deployment using GitLab CI and Hugo
 
 By Michael Bonfils, Backend developer @ OpenIO  
 [Slides](https://murlock.gitlab.io/meetup-bordeaux-february-2020-slides/){:rel="nofollow"}
 
 ### Presentation
 
-Wordpress is the typical example of a heavy CMS that can easily break. On the other hand, [Hugo](https://gohugo.io/){:rel="nofollow"}
+WordPress is the typical example of a heavy CMS that can easily break. On the other hand, [Hugo](https://gohugo.io/){:rel="nofollow"}
 is a static website generator. It is less feature-rich but the fact that it uses Go makes it lightweight and portable.
 By default, Hugo is delivered with no theme and natively supports Markdown syntax.
 
@@ -121,18 +121,18 @@ is possible to configure the Pages domain for the repository through the setting
 `your_username.gitlab.io/project_name`. In any case, be careful about [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS){:rel="nofollow"}
 when you deploy your website, as this can prevent loading external resources.
 
-You may add plugins to extend Hugo's features.
+You may add modules and themes to extend Hugo's features.
 
 ### Testing a website before its deployment
 
 When you are ready to deploy your website, on your staging environment:
 
-- Validate the `.gitlab-ci.yml` using a Yaml linter and GitLab's own CI Linter;
+- Validate the `.gitlab-ci.yml` using a YAML linter and GitLab's own CI Linter;
 - Protect sensitive branches to hide sensitive variables and restrict access;
-- Use an Docker image that compiles and uploads your website.
+- Use a Docker image that compiles and uploads your website.
 
 ### Questions and Answers session
 
-#### Is there a limitation on runner minutes for hosted runners?
+#### Is there a limitation on runner minutes for self-hosted runners?
 
 No, there is not. Additionally, you can host your runners on Kubernetes, on premise, etc.

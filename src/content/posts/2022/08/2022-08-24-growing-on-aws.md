@@ -36,7 +36,7 @@ following:
 - See: monitoring, tracking, reporting;
 - Save: opportunities.
 
-For each of these elements, the AWS catalog of services proposes solutions that are waiting to be discovered by the
+For each of these elements, the AWS catalog of services offers solutions that are waiting to be discovered by the
 organizations.
 
 ### Scenarios and common improvements
@@ -103,7 +103,7 @@ While Reserved and Savings Plans are based on commitments, their dynamics are di
 Cloud provider reserves actual capacity for your workloads in their data center. When you commit based on spend, your
 Cloud providers can make better financial projections. The second option does not reserve compute capacity! With
 Reserved instances, you are encouraged to use your computing capacity to the fullest. With Savings Plan, you are
-encouraged to spend your commitment, as unused spend commitment will not be refunded or transferred to the next month!
+encouraged to spend your commitment, as unused spend commitment will not be refunded or carry over!
 
 #### Elasticity
 
@@ -146,7 +146,7 @@ account.
 
 #### Self-managed vs provider-managed
 
-Most cloud providers propose services allowing their users to achieve the same goals with different levels of care and
+Most cloud providers offer services allowing their users to achieve the same goals with different levels of care and
 operations. The more a service is provider-managed, the more its cost model is usage-based rather than purely
 capacity-based.
 
@@ -252,7 +252,7 @@ policy enforcement to enable or disable features, prevent insecure configuration
 tagging policies. Note that AWS uses usage data to improve their AI services and that you may opt-out at the individual
 Account or Organization level via [AI services opt-out policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html){:rel="nofollow"}.
 If you tend to provision similar services, don't forget [AWS Service Catalog](https://aws.amazon.com/servicecatalog/){:rel="nofollow"}.
-And [Services Quotas](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html){:rel="nofollow"}, to
+And [Service Quotas](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html){:rel="nofollow"}, to
 centrally manage your Account quotas.
 
 A final note will be made on integration: stick to your favorite tech stack! Organizing your Cloud is an epic journey
@@ -274,10 +274,10 @@ GovCloud, which gets features later and therefore is late on new best practices.
 you have requirements conflicting with the use of the service.
 
 Again, AWS Control Tower is a great candidate to get started with Landing Zones. Once this capability is sufficiently
-developed and your organization wants to dive deeper that what the service offers, it may be time to roll your own rules
+developed and your organization wants to dive deeper than what the service offers, it may be time to roll your own rules
 or system.
 
 #### What is the best way to get started with AWS Control Tower?
 
 [Customizations for AWS Control Tower](https://aws.amazon.com/solutions/implementations/customizations-for-aws-control-tower/){:rel="nofollow"}.
-It takes the effort teams would otherwise spend rolling their Infrastructure as Code for Landing Zones.
+It saves teams the effort they would otherwise spend rolling their Infrastructure as Code for Landing Zones.

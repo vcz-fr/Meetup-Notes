@@ -10,7 +10,7 @@ By Meidi Airouche, Software & Cloud Architect @ OnePoint
 This story begins in a start-up that chose to develop feature over feature to exist in a crowded market, hiring people
 without ever wondering how their systems would behave. In this chaos, there was a glimmer of hope, a team that chose
 different: event-driven architecture. Just to be clear, a start-up becomes a scale-up whenever it reaches a certain hire
-threshold and then a unicorn when it has the means to finance itself. Unicorns are not necessary profitable; they're a
+threshold and then a unicorn when its valuation reaches one billion dollars. Unicorns are not necessarily profitable; they're a
 combination of a vision and human and financial means to realize it.
 
 The specific team develops a low-code platform that is then configured by less technical personnel. The organization is
@@ -39,11 +39,11 @@ can we guarantee it? And logging, responses, error handling, tracing? This is al
 events. Fortunately, Cloud event services can provide more advanced ways to filter and deliver events to the right
 services.
 
-Enters Service buses. These are the intelligent form of a mailing list that handles more of the delivery logic and
+Enter Service buses. These are the intelligent form of a mailing list that handles more of the delivery logic and
 avoids duplicating messages left and right. While it solves the scalability issue somewhat, it does not affect the other
 issues such as distributed transactions. The user must be informed of the end of their processing without having to
 incessantly poll the server! The other side of the coin: programming such applications is different. It requires
-paradigm shift is called "Reactive Programming", where events and data streams dictate the behavior and state of the
+a paradigm shift called "Reactive Programming", where events and data streams dictate the behavior and state of the
 application. Reactive Programming requires dealing with data transmission challenges: how to guarantee data consistency
 at scale? This is difficult even for skilled teams with proven technologies and practices.
 
@@ -62,7 +62,7 @@ with the Outbox pattern to automate compensation event handling. The resulting a
 
 - A service sends an event to the Event store;
 - The Event store propagates the event to a Service bus;
-- The Service bus propagates the event to services that wish handle that specific event;
+- The Service bus propagates the event to services that wish to handle that specific event;
 - The services handle the event and update the Event store;
 - As a result, the Event store generates new events, whether of success or compensation type.
 

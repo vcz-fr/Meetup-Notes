@@ -10,7 +10,7 @@ By Marie-Lucie Anfray, Manager @ Daveo
 
 Environmental topics are usually misrepresented or quick to be classified as greenwashing, yet our planet is still
 sinking into a climate crisis. The climate events get worse over time: it is time to act above and beyond what is
-suggested by regulation to avoid resource starvation. The IT sector must change its habits too. How can efficiently we
+suggested by regulation to avoid resource starvation. The IT sector must change its habits too. How can we efficiently
 reduce the emissions of our Cloud projects?
 
 Enters the notion of Sustainable Cloud. It's not difficult finding studies supporting that using the public Cloud can
@@ -33,8 +33,8 @@ Who is concerned by these guidelines? In a way everyone: investors, employees, c
 Regulation always gets more stringent over time:
 
 - Grenelle 2 required Greenhouse gas emissions self-estimates;
-- DEEE added audits and an action plan;
-- DE CSRD requires measuring the emissions and setting objectives.
+- EED added audits and an action plan;
+- CSRD requires measuring the emissions and setting objectives.
 
 ## How do we proceed?
 
@@ -43,7 +43,7 @@ is estimated that 77% of compute resources are over-provisioned. Leaving aside t
 money savings to be made there. And Cloud service providers innovate to better use their resources and pack more
 workloads into their datacenters. By 2025, sustainability may become the first decision pillar for IT purchases.
 
-Keep in mind that Cloud calculators are not perfect: they usually take scope 1 and 2 emissions into account, never scope
+Keep in mind that Cloud calculators are not perfect: they usually take scope 1 and 2 emissions into account, rarely scope
 3 emissions. As a reminder:
 
 - Scope 1: Direct emissions;

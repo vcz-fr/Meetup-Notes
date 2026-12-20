@@ -27,8 +27,7 @@ API and a MySQL database. The new architecture will be cloud-native and based on
 
 **Region**
 
-: A separate and independent geographical zone hosting one or multiple Availability Zones distant from each other by
-tens or hundreds of miles.
+: A separate and independent geographical zone hosting one or multiple Availability Zones distant from each other by tens of miles.
 
 **Availability Zone**
 
@@ -53,7 +52,7 @@ the network in the right conditions:
 - For public subnets, make sure that there is an Internet Gateway attached to the VPC and that the routing table of the
   subnets forwards network to it;
 - Resources hosted in private subnets may not receive requests from the Internet though they may be able to request
-  content if private subnets contain a NAT Gateway which is the equivalent of a home router appliance. This pattern may
+  content if private subnets route through a NAT Gateway which is the equivalent of a home router appliance. This pattern may
   be used for downloading updates, for instance.
 
 By default, AWS creates a VPC with public subnets. When there is a need for a more secure cloud architecture, this VPC
@@ -96,7 +95,7 @@ these instances to be able to connect to the database, only to the authorized po
 An [Amazon Machine Image](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html){:rel="nofollow"} or _AMI_
 generally contains the OS that would boot on an EC2. It is possible to pre-package additional software and application
 code in an AMI so that the instance would setup way faster, which will help with scaling. For elements that require
-configuration such as retrieving the latest version of a service or code, it possible to pass scripts that would execute
+configuration such as retrieving the latest version of a service or code, it is possible to pass scripts that would execute
 during the instance setup steps. This script is referred to as User-data.
 
 An EC2 may also use AWS services on its own. For instance, it could listen on a queue provided by [Amazon Simple Queue
@@ -116,7 +115,7 @@ traffic to solve availability and elasticity issues.
 On AWS, there are three types of [Load Balancers](https://aws.amazon.com/elasticloadbalancing/){:rel="nofollow"}:
 
 - Classic, now deprecated but very basic and simple to use;
-- Network, a very performant low level (Layer 3) load balancer;
+- Network, a very performant low level (Layer 4) load balancer;
 - Application, a new generation, performant load balancer that comes with lots of added features.
 
 Load Balancers require endpoints to load balance traffic onto. Those may be instances that may be created manually or
@@ -131,7 +130,7 @@ your load balancer.
 
 Additional AWS services may interact with your load balancer such as a [Web Application Firewall](https://aws.amazon.com/waf/){:rel="nofollow"}
 or a [request accelerator](https://aws.amazon.com/global-accelerator/){:rel="nofollow"} using the global AWS Content
-Delivery Network. Load balancer rules can also be configured to routed based on the request data, use weights, etc.
+Delivery Network. Load balancer rules can also be configured to route based on the request data, use weights, etc.
 
 Load balancers also ping the applications to remove instances whenever they become unhealthy. This health check can be
 configured but not disabled.

@@ -7,7 +7,7 @@ title: "Confident Learning & RAG"
 By Mouran Inan, Senior Data Scientist @ Betclic
 
 The most important concept in Data Science is "Garbage in, garbage out". The quality of the output **cannot** be better
-than the quality of input. Why are inputs not always as qualitative? Human error, ambiguity, data corruption and so on.
+than the quality of input. Why are inputs not always as good? Human error, ambiguity, data corruption and so on.
 
 ### Confident Learning
 
@@ -30,9 +30,9 @@ and test sets. If an error is reported, immediately check the test set in priori
 the evaluations. Also use the confusion matrix to identify if data is correctly labeled.
 
 ### Questions and Answers
-#### What is light GBM?
+#### What is LightGBM?
 
-GBM stands for Gradient-Boosting Machine. LightGBM or LGBM is a machine leaning framework mostly used for ranking and
+GBM stands for Gradient-Boosting Machine. LightGBM or LGBM is a machine learning framework mostly used for ranking and
 classification tasks. It has been finetuned for Kaggle competitions, is performant and works on sets. Its performance
 makes it well-suited for quick prototyping and also production workloads.
 
@@ -51,14 +51,14 @@ By Vincent Van Steenbergen, Senior R&D engineer and Founder @ ThinkDeep
 RAG stands for Retrieval Augmented Generation. By extension of this reasoning line, a RAG pipeline can be split up into
 two parts: the retrieval and the generation. In this context, "retrieval" means fetching knowledge which is located in a
 knowledge base consisting of CSV, vector data and so on. Data gets usually indexed in a vector DB from which vectors get
-retrieved depending on what the user requests before being sent to the LLM. What follow are some techniques to improve
+retrieved depending on what the user requests before being sent to the LLM. What follows are some techniques to improve
 RAG pipelines.
 
 In terms of approaches, we distinguish three classes:
 
 - Naive: putting inputs and related chunks in an LLM and seeing what comes out;
 - Modular, where retrieval and generation are two steps developed independently;
-- Advanced, that stems from the modular class and uses techniques like reranking, auto-merging and advanced filtering.
+- Advanced, that stems from the naive class and uses techniques like reranking, auto-merging and advanced filtering.
 
 We also distinguish four steps in a modular pipeline: pre-retrieval / indexation, retrieval, post-retrieval and
 generation. We will explore techniques for each of these steps.
@@ -96,7 +96,7 @@ context to a prompt from its constituting elements.
 #### Generation
 
 - Chain of Thought with agents executing each step;
-- Auto-reflexion, which is based on the similarity with a vector db;
+- Self-reflection, which is based on the similarity with a vector db;
 - Fine-tuning with or without an adapter;
 - Validating the relevance of a response using a verification LLM. Store non-relevant response to improve the model in
   the future.
@@ -104,7 +104,7 @@ context to a prompt from its constituting elements.
 ### Conclusion
 
 Frameworks already offer most of these techniques therefore the problem is not so technological but rather what is the
-data like, how much do you have and how qualitative it is. It is about semantics and truthful knowledge. With graph
+data like, how much do you have and how good it is. It is about semantics and truthful knowledge. With graph
 databases, knowledge becomes a living organism and outputs can be validated. Vector databases allow for source citations
 while graph databases store the reasoning!
 
@@ -112,7 +112,7 @@ Last but not least, how can these complex pipelines be tested? If they are indee
 independently. To play with the approach, try [Kotaemon](https://github.com/Cinnamon/kotaemon){:rel="nofollow"}.
 
 ### Questions and Answers
-#### Are there others ways to benchmark these pipelines? Are there limits?
+#### Are there other ways to benchmark these pipelines? Are there limits?
 
 End-to-end tests are the next best thing. Limits are actually hard to identify: where are hallucinations coming from?
 From bad configuration, bad chunk retrieval or, most frequently, bad data? In the latter case, no part will particularly

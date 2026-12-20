@@ -18,7 +18,7 @@ architected, how customers are acquired, converted, kept happy, grow revenue. De
 cognitive biases and how to make landing pages just right. Quick wins that demonstrate the various impacts of graphical
 design can convince of its importance.
 
-Second comes _Data_. Indeed, rather that receiving information from data analysts and reflecting them visually, why
+Second comes _Data_. Indeed, rather than receiving information from data analysts and reflecting them visually, why
 can't designers trace the information back to the source, learn to read it even if just basically and to contextualize
 it? This requires learning about new tools such as [Mixpanel](https://mixpanel.com){:rel="nofollow"}.
 
@@ -28,7 +28,7 @@ tone and insights to the right teams.
 
 ### Questions and Answers
 
-#### Where should intuition fit in Data, when the inputs are of insifficient quality?
+#### Where should intuition fit in Data, when the inputs are of insufficient quality?
 
 Data scientists will tell you that the quality of the output is limited by the quality of the input. Contributing to the
 quality and quantity of input data is the first thing that you should do.
@@ -45,7 +45,7 @@ They could only use what was present at the time. Now, research and data are at 
 Research definitely takes time, though.
 
 The Design team must always prove their insights verify the collected data. Over time, this improves the personas and
-makes them valuable to other teams such as matketing.
+makes them valuable to other teams such as marketing.
 
 #### Is the design team's situation ever indefinitely acquired?
 
@@ -64,14 +64,14 @@ is: Slack, Notion, Miro, Confluence, Mixpanel, Dovetail, Airtable, Figma and so 
 Each tenet applies as much to dev teams as to between any two teams in your organization. This one has got to be the
 most critical. Understanding each other means having shared context and making sure that each shared context is as close
 to the truth and identical as possible. Thereafter, each interpretation will yield more consistent and better integrated
-results, which ultimately strenghten the final product, positively impacting user experience.
+results, which ultimately strengthen the final product, positively impacting user experience.
 
 Among the most common practices, you will find the following:
 
 - **Align on objectives** across hierarchies, skills and business units. You may use visual boards to agree on
   responsibilities, risks, objectives and so on;
 - **Share constraints** so that everyone can agree on structural decisions, then document the results and enable
-  everyone to ask questions by setting up different channels such as "business hours" events, Slack channels or a
+  everyone to ask questions by setting up different channels such as "office hours" events, Slack channels or a
   hotline;
 - **Grant resources unconditionally**. You may want to gate UI design tooling to just UI designers, but that may be a
   mistake; training curious POs and developers to UI and UX ideas can benefit everyone. Use visual boards like Slack
@@ -79,14 +79,14 @@ Among the most common practices, you will find the following:
 
 ### Communication
 
-There's no secret: communication is at the same time critical and hard. Too much and the message gets lots under layers
+There's no secret: communication is at the same time critical and hard. Too much and the message gets lost under layers
 of unnecessary verbiage. Too little and nobody can tell what you are doing and where you are headed. Each individual,
 team and organization is different, therefore this point is not about tooling but about how to make communication
 effective cross-organizationally.
 
 - **Communicate regularly**: whether by text or by open meetings, make sure each scope, project and initiative has regular
   occurrences where other people in the organization can collect information about your progress. You may also segment
-  your communicatiobn by project phase (discovery, delivery) if your work is highly parallel and phase-dependent;
+  your communication by project phase (discovery, delivery) if your work is highly parallel and phase-dependent;
 - **Communicate asynchronously** because not everybody can be on the same page at the same time. Prefer written and
   visual communication that can be picked up or resumed at any time. This will also benefit teams scattered across time
   zones. Create dedicated channels per project, scope, theme, feature and clean messages up regularly by archiving them.
@@ -100,12 +100,12 @@ If your company produces software, knowing how it is produced and how to integra
 valuable. It turns out that doing so without increasing the complexity of the work is not necessarily difficult, only
 unconventional _at best_.
 
-- **Invite developers to the user research phase**. They don't need to participate to interviews but they could,
+- **Invite developers to the user research phase**. They don't need to participate in interviews but they could,
   otherwise they can be granted access to debriefings, private livestreams or replays. If you plan on inviting
-  developers then make sure to inform then early enough to avoid disrupting their production flow;
+  developers then make sure to inform them early enough to avoid disrupting their production flow;
 - **Join established rituals**. If the engineering team conducts regular load test sessions, designers can use this
   opportunity to discover user experience pain points;
-- **Share positive feedbacks**, not just tasks, bugs and critiques. If the development team helps you achieve your
+- **Share positive feedback**, not just tasks, bugs and critiques. If the development team helps you achieve your
   goals, let them know that they did good and encourage them!
 
 ### Remember we are all humans
@@ -130,7 +130,7 @@ alternative.
 #### What did you get from developers following user research invitations?
 
 It turns out the feedback from developers was positive! Following the session livestreams, developers understood
-designers decisions better and adhered more and closer to the intent of their tasks. They also grew more curious, which
+designers' decisions better and adhered more and closer to the intent of their tasks. They also grew more curious, which
 unlocked new ways of interacting and growing with the team.
 
 #### How much time does it take to implement these practices?
@@ -147,9 +147,9 @@ Anyone with enough initiative, really. Bottom-up implementations don't succeed i
 By Chloé Mackie, Chief Product Officer @ ExplorationX  
 
 For any organization, staying still is a risk that leads to its slow and painful death. Everything changes and
-everything must follow the change or at times lead the way: technoloigical progress, disruption, user needs, the market.
+everything must follow the change or at times lead the way: technological progress, disruption, user needs, the market.
 We talk a lot about Artificial Intelligence nowadays. Learning how it can contribute to internal and customer success is
-a great deal when it comes to competitivity. This requires sharing a vision and commiting the means to achieve it or, to
+a great deal when it comes to competitiveness. This requires sharing a vision and committing the means to achieve it or, to
 put it differently, **a strategy**.
 
 First, let's define what a strategy **is not**:
@@ -169,7 +169,7 @@ A good strategy involves six pillars:
 1. An audience and a target, basically defining the who and their context;
 2. User pain points, their problems and what is being solved exactly;
 3. The value proposition of the product;
-4. Differenciation versus the rest of the market and positioning;
+4. Differentiation versus the rest of the market and positioning;
 5. User reach, as even the best product does not magically reach its target;
 6. A solid business model to become profitable before the investments run out.
 
@@ -188,7 +188,7 @@ Understanding the problems, needs and objectives well is the keystone.
 
 ### Questions and Answers
 
-#### We see a lot of AI integration into products. Is is really that much of a differentiator?
+#### We see a lot of AI integration into products. Is it really that much of a differentiator?
 
 AI is a tool, not a response! The user must always be in control and the AI integration must be here to assist and
 accelerate the user in whatever they wish to accomplish with your product. AI by itself has no value and is not a

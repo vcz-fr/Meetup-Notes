@@ -12,7 +12,7 @@ smaller company grew from nothing and avoided silos during its formative years.
 
 ### Necessary context
 
-The history of the company starts in 2022 with 8 people and an MVP delivered in 8 intense months of work. There a strong
+The history of the company starts in 2022 with 8 people and an MVP delivered in 8 intense months of work. There was a strong
 cohesion between development and product teams, probably thanks to the rush. One year later, the team doubled in size
 and the product was being sold to customers. The first negative comments ensued: sales did not understand the product
 roadmap, designers received features before they were fully fleshed out and there were quality issues here and there.
@@ -35,7 +35,7 @@ them emerged multiple decisions such as:
 3. **Everything is meant to change, eventually.** Everybody can challenge the status quo of the product **and** the
    organization through feedback sessions and by peering. Designers and product owners work together on features to
    ensure they understand them fully, then designers challenge each other on designs, submit them to developers which
-   evaluate their feasibility and finally submit the completed feature to salesand marketing teams.
+   evaluate their feasibility and finally submit the completed feature to sales and marketing teams.
 
 In this organization, the quality is a shared concern and there are many ways to push it like moving to a written
 culture. The current culture, built around change management, welcomes the contributions of every individual and values
@@ -62,22 +62,22 @@ to a diverse audience. Here are some tools that will help you in that regard:
 
 1. Silence  
 Used gracefully, it makes speeches more impactful. People love stories and suspense. Add some breaks, let your words
-breathe and use it for emphase. Silence alone is not enough; use it with purpose. This is often the topic of manager
+breathe and use it for emphasis. Silence alone is not enough; use it with purpose. This is often the topic of manager
 training sessions, as silence is also a tool to get answers from others and to articulate one's thoughts.
 
 2. Stylistic devices  
 French has a wide collection of them, all fairly studied in literature classes. Use them at your advantage to sprinkle
-additional meaning to your discourse. You may use **hyperbole** to convey enthusiasm or exageration and **anaphora** to
+additional meaning to your discourse. You may use **hyperbole** to convey enthusiasm or exaggeration and **anaphora** to
 insist on a common link between multiple notions.
 
 3. Body language  
-The body speaks as well. To capture attention from the audience, use your sight. Try to imagine a discussion partner
-whose eyes are drifting: are you still in a dialogue? Your sight maintains the attention of the audience and your
+The body speaks as well. To capture attention from the audience, use your gaze. Try to imagine a discussion partner
+whose eyes are drifting: are you still in a dialogue? Your gaze maintains the attention of the audience and your
 intention.
 
 Your arms and hands serve the coherence and harmony of your speech. Their posture and movements punctuate and add
 intention to your words. Try positioning your hands between your waist and your shoulders then form a triangle with your
-fingers, or point your index finger when talking in a rythm, or close your fists. Each position adds a different
+fingers, or point your index finger when talking in a rhythm, or close your fists. Each position adds a different
 meaning.
 
 The tools above were all used in the iconic _"I have a dream"_ speech by Martin Luther King. It's all about training.
@@ -98,9 +98,9 @@ The tools above were all used in the iconic _"I have a dream"_ speech by Martin 
 The trigger was the frustration of not speaking like the other Devoxx 2015 speakers. Since then, Geoffrey has been
 learning and practicing public speaking.
 
-#### What are some goot recommendations for the sight?
+#### What are some good recommendations for eye contact?
 
-The recommendations vary depending the size of the audience, though it is generally recommended not to focus too much on
+The recommendations vary depending on the size of the audience, though it is generally recommended not to focus too much on
 the same point. Deviating from the audience for a brief moment is okay. Then there are strategies, like scanning in the
 shape of an "L" or a "W".
 
@@ -108,14 +108,14 @@ shape of an "L" or a "W".
 By Pierre Segalen, Mobile & Web Maker @ XII (twelve)
 
 In 2015, in the "mobility" team of a large French e-commerce actor, a revolution was stirring. At the time, the team was
-small, comprised of one tech person, and two business and product owners, plus a tech lead / scrum master. The ecosystem
-was a monolithic ASP .NET service with native Android and iOS apps that were showing age, developed externally and with
+small, comprised of one tech person, and two business and product owners, plus a tech lead / Scrum master. The ecosystem
+was a monolithic ASP.NET service with native Android and iOS apps that were showing age, developed externally and with
 an API that was left to rot for three years. The situation was dire and things weren't moving fast. Let's see, month
 after month, how this team undertook a transformation that was not meant to be and changed their company for the better,
 durably.
 
 In June of the same year, seeing the evolution of the market, something changed: six tech people, four business people,
-an ambitious roadmap, yat still an API that left a lot to be desired and complexity with maintaining the existing
+an ambitious roadmap, yet still an API that left a lot to be desired and complexity with maintaining the existing
 software legacy.
 
 Then disaster struck in July: deep budget cuts. 45M€ had to be saved in six months and this meant freeing no less than
@@ -132,11 +132,11 @@ October 2015, and the tasks came back. Also with them a presentation of the API 
 75% complete in just 90 days. The architects could not believe it and criticized the design decisions, even though the
 feedback was overwhelmingly positive and the project validated!
 
-In December 2015, the release of [React Native](https://reactnative.dev/){:rel="nofollow"} shook the tech world! 
+In March 2015, the release of [React Native](https://reactnative.dev/){:rel="nofollow"} shook the tech world! 
 Internally, it led to slides and meetings with the CIO. Risks were analyzed, insider information from the React Native
 team, return on investment and alternatives were considered. The truly convincing slide was the one that dived into
 three scenarios: no app redesign, separate native apps and React Native. Plus one more thing: introduce React on the web
-to unity the tech stack and create bridges across web and mobile teams. This sold it.
+to unify the tech stack and create bridges across web and mobile teams. This sold it.
 
 February 2016 saw the start of this effort. In the end, the old API and apps were decommissioned in a year. This change
 has endured the wrinkles of time.
@@ -151,7 +151,7 @@ their products. There was an opportunity, we learned to seize it by being bold a
 #### What was the "return on investment" argument?
 
 The points were taken from everything that was available to the development team. First and foremost, the app stores
-with their notes and comments, the bugs, spinners, general slowness and ever increasing time to add new features. These
+with their ratings and comments, the bugs, spinners, general slowness and ever increasing time to add new features. These
 flaws were common knowledge.
 
 Everything could have been redeveloped from scratch, in native app form. The ROI argument was the only option because
@@ -160,6 +160,6 @@ devices.
 
 #### Did you have any prior experience with big migrations?
 
-A few yes, but none that required ths much practice or support. Migrating is not about a skill but rather a mindset of
+A few yes, but none that required this much practice or support. Migrating is not about a skill but rather a mindset of
 questioning oneself. The code alone cannot embody the context or migration opportunity, there must be business aspects
 to justify a migration.

@@ -22,8 +22,8 @@ Monorepos are a development strategy which consists in hosting the code of sever
 This strategy brings notable advantages:
 
 - Eases refactoring by removing the complexity of moving code between repositories;
-- Allows non-retrocompatible modifications;
-- Atomic commits than span across projects are possible;
+- Allows non-backward-compatible modifications;
+- Atomic commits that span across projects are possible;
 - Dependencies and configuration management can be unified and centralized;
 - The code for project libraries is available, waiting to be compiled;
 - No necessity for code freezes when rolling out updates;
@@ -33,7 +33,7 @@ This strategy brings notable advantages:
 ## Nx
 
 [Nx](https://nx.dev/){:rel="nofollow"} is a collection of extensible tools for managing monorepos. It supports an ever
-increasing list of projects and frameworks such as Angular, React, NodeJS, WebComponents, NestJS, NextJS as ExpressJS.
+increasing list of projects and frameworks such as Angular, React, Node.js, WebComponents, NestJS, Next.js as ExpressJS.
 The integration of these projects is maintained by ex-Googlers from the Angular team, under the lead of [Nrwl](https://nrwl.io/){:rel="nofollow"}.
 
 Based on [Angular Schematics](https://angular.io/guide/schematics){:rel="nofollow"}, which has been released with
@@ -41,7 +41,7 @@ Angular 6 -[Release announcement](https://blog.angular.io/version-6-of-angular-n
 Nx can perform complex instructions on a set of files.
 
 This tool comes with two interfaces: a CLI and the Nx console. Both make it possible to consult the project dependency
-graph, that is a representation of the relationships between the components in the project. This graph can be computer
+graph, that is a representation of the relationships between the components in the project. This graph can be computed
 for the whole project or for the components that would be affected by a changeset. This drastically reduces lint, build
 and test times and is more effective the more the project is divided into components. The power of dependency graphs is
 also key to the parallel execution of project-scoped commands.
@@ -49,7 +49,7 @@ also key to the parallel execution of project-scoped commands.
 To get even faster, Nx caches some computations to avoid re-executing large workloads. This concept has also been taken
 to the Cloud with [Nx Cloud](https://nx.app/){:rel="nofollow"}. This solution made for teams and CI environments
 increments on the idea of caching large computations: the output of a command should be deterministic based on the code
-and the dependencies of a project. As such, NxCloud keeps a record of both so that is multiple developers or a CI system
+and the dependencies of a project. As such, NxCloud keeps a record of both so that if multiple developers or a CI system
 execute the same command with the same inputs, the command is run only once.
 
 Nx does not just stop at global structure and commands: it also provides tags for dependencies. These tags can help

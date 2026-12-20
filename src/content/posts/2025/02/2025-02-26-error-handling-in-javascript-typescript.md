@@ -17,7 +17,7 @@ user experiences. This common definition works well but comes with limitations:
 - An expired basket: neither one of them, but it leaves a bad taste;
 - The product is out of stock: a happy path, but the user may not be happy about it.
 
-The intepretation of what constitutes a happy or a sad path is very personal and context-dependent, outside of
+The interpretation of what constitutes a happy or a sad path is very personal and context-dependent, outside of
 universally clear cut scenarios. In these scenarios, the user has no agency to counter undesirable effects: the sad path
 is necessarily non-actionable.
 
@@ -59,7 +59,7 @@ consequences depending on where it triggered. The more an error is predictable, 
 const error = new Error(message, options);
 ```
 
-If you have ever seen this code, this is the classical way to instanciate a throwable error. This Error object can
+If you have ever seen this code, this is the classical way to instantiate a throwable error. This Error object can
 encapsulate the error and its context. Using it bare is however not recommended: you should `extend` Error to create
 custom error classes for your apps. This enables you to implement side effects within those classes. Proceed with
 caution though, as implementing side effects within error-handling code can also cause errors which will invoke
@@ -84,8 +84,8 @@ signature that it may throw an exception. This issue has been identified and dis
 and it cannot be implemented because of a limitation with the language. We are thus stuck with JSDoc to document
 exceptions for the foreseeable future.
 
-Exceptions are standard within JavaScript and interrupt the program flow as expected. Hovewer, they cannot have a type
-and are not suited for non-collectable errors such as form validation issues. This makes them suited for critical errors
+Exceptions are standard within JavaScript and interrupt the program flow as expected. However, they cannot have a type
+and are not suited for collectable errors such as form validation issues. This makes them suitable for critical errors
 and code consumed by third parties.
 
 Rust has two options for proper error handling as described [here](https://doc.rust-lang.org/std/macro.panic.html){:rel="nofollow"}:
@@ -103,14 +103,14 @@ Success<T> = { ok: true, value: T }
 Fail = { ok: false, error: Error }
 ```
 
-This pattern can be incrementing by adding functions to convert any function return to a `Result` instance. Such a
+This pattern can be extended by adding functions to convert any function return to a `Result` instance. Such a
 function would implement a `try {} catch {}` block with basic error handling. While more errors become collectable,
 throwing exceptions does not interrupt flow anymore. If this pattern looks interesting, check out [NeverThrow](https://github.com/supermacro/neverthrow){:rel="nofollow"}.
 
 Let's conclude with a slight mention of functional programming, which is based on principles of predictability and
 immutability. Functional programming is a mind-bending field that may be unsuited for Junior Software Engineers, but it
 does have implementations in JavaScript such as [fp-ts](https://gcanti.github.io/fp-ts/){:rel="nofollow"}, [ramda](https://ramdajs.com){:rel="nofollow"}
-and [Sanctuary](https://sanctuary.js.org){:rel="nofollow"}. This pattern yields a differnt error handling implementation
+and [Sanctuary](https://sanctuary.js.org){:rel="nofollow"}. This pattern yields a different error handling implementation
 based on chained calls and return matching.
 
 Functional programming has a steep learning curve but supports interrupting the flow **and** handling collectable

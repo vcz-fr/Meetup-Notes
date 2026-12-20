@@ -53,12 +53,12 @@ modules that connect Squash with [Jenkins](https://www.jenkins.io/){:rel="nofoll
 ### Parallel run
 
 Tests can be run in parallel with Squash and Cypress. In fact, they both learn how to balance the load to execute the
-tests faster over type.
+tests faster over time.
 
 It is possible to get started even faster with [Cypress Test Runners and Dashboard](https://www.cypress.io/features){:rel="nofollow"},
 however the free plan is barely sufficient for a small active development team. Alternatives include [Sorry Cypress](https://sorry-cypress.dev/){:rel="nofollow"}
-which is Free, Open Source and can executed in a Docker environment or using [Azure](https://azure.microsoft.com){:rel="nofollow"},
-Jenkins and [Orchestrator](https://www.npmjs.com/package/orchestrator){:rel="nofollow"} to reach similar results, not
+which is Free, Open Source and can be executed in a Docker environment or using [Azure](https://azure.microsoft.com){:rel="nofollow"},
+Jenkins and [Orchestrator](https://opentestfactory.org/){:rel="nofollow"} to reach similar results, not
 without difficulty.
 
 ### Squash
@@ -78,8 +78,8 @@ and executes the related test case. This browser has the ability to step by step
 the application behaves with each change. If the code is edited under the hood during the execution of a test case, the
 session is automatically refreshed.
 
-Cypress works on many major browsers such as Google Chome or Brave. To support Safari, you would need an additional
-automation framework such as [PlayWright](https://playwright.dev/){:rel="nofollow"}.
+Cypress works on many major browsers such as Google Chrome or Brave. To support Safari, you would need an additional
+automation framework such as [Playwright](https://playwright.dev/){:rel="nofollow"}.
 
 Cypress supports mocks, stubs (data replacement using fixtures) and network issues simulation.
 
@@ -89,7 +89,7 @@ Squash centralizes common requirements expressed in Jira, test plans and campaig
 campaigns can be run manually or automatically. A run can be scoped by feature, application domain, etc.
 
 ## Questions and Answers
-### Does Squash captures videos and screenshots from test executions?
+### Does Squash capture videos and screenshots from test executions?
 
 By default, it does take screenshots and videos when a test generates an error. This behavior can be configured with
 some code.
@@ -106,7 +106,7 @@ ecosystem. Note however that there is no way to generate Selenium-like tests.
 
 ### Are mobile browsers supported?
 
-No, only deskop browsers are supported at the moment.
+No, only desktop browsers are supported at the moment.
 
 ### Is it possible to run multiplatform tests without copy-pasting code?
 

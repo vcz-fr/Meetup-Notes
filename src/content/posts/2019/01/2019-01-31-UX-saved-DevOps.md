@@ -88,7 +88,7 @@ plans in order to relieve pressure. It is efficient and pretty easy to organize,
 every concerned person present. Nevertheless, the solutions may not be ideal and the collaboration between developers
 and the Operational team is not that easy, since both teams have very different objectives.
 
-### Path Three: Six Thinking Hats
+### Part Three: Six Thinking Hats
 
 UX is also about extracting needs and developing user engagement. Sometimes, when the situation is too complex, it is
 preferable to take it apart and analyze it thoroughly, under multiple angles. There is an exercise for that called the
@@ -106,7 +106,7 @@ The resulting debates are very constructive though the strict rules need a stron
 Many, many ideas and visions are exposed during this exercise but in the end, there must be someone or some group that
 makes the final decision.
 
-Sometimes, a decision may require some thinking but not a "Six Tinking Hats" level process. If you often need to ask
+Sometimes, a decision may require some thinking but not a "Six Thinking Hats" level process. If you often need to ask
 yourself "What would X do?", then Personas might be what you are looking for. A Persona is a fictional profile
 representing a target audience. This profile can be used to extract the reaction of a member of that target audience
 through the history of the profile. Personas are often your end users, the ones that use applications. How would you

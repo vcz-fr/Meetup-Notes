@@ -38,12 +38,12 @@ achieve that:
 
 If your dataset is to be shared between multiple containers, this makes it a reason to share it. In Kubernetes, you may
 do this with [hostPath volumes](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath){:rel="nofollow"}. On
-startup, verify if the data exist and is valid: free for corruption, fully downloaded, fully verified with a checksum
+startup, verify if the data exists and is valid: free of corruption, fully downloaded, fully verified with a checksum
 when possible. If concurrent downloads can happen, implement a basic check such as a file that indicates that a download
 is in progress and let each download write to a different path that you will swap with the correct one after validating
 the results.
 
-If your datasets are needed in whole groups of nodes, set up [DeamonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/){:rel="nofollow"}
+If your datasets are needed in whole groups of nodes, set up [DaemonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/){:rel="nofollow"}
 to ensure an "init" pod is getting started in every node.
 
 Finally, be careful about the all-in-one image. It simplifies CI/CD pipelines and other processes at the cost of
@@ -75,7 +75,7 @@ options:
 1. Use [BusyBox](https://www.busybox.net/){:rel="nofollow"} or Nixery to inject tools in a container copied from your
    computer with `docker cp` or `kubectl cp`. Careful: `kubectl cp` needs `tar` to be present in the target container.
    There is a way around it: add a volume with the tools you need. Create an Init Container from a Nixery image and
-   copies `/nix/copy` and `/bin` to the volume.
+   copy `/nix/store` and `/bin` to the volume.
 
 The promise of compressing layers with [UPX](https://upx.github.io/){:rel="nofollow"} may look enticing, but it is
 advised not to do it! This considerably increases the time it takes to start up images and retrieve tools and does not
@@ -108,7 +108,7 @@ leaving them in the Dockerfile? The answer may be surprising, but the latter is 
 Dockerfile as-is enables the engine to better use the caching abilities. Invoking the script may be better if the script
 is already versioned and relatively complex so that it would be a shame to duplicate it.
 
-Should the Dockerfile repeats, the story would be different. In the chance you need to build an image with the same
+Should the Dockerfile repeat, the story would be different. In the chance you need to build an image with the same
 steps repeated many times, you may create a script that you load in a helper stage, then you may copy the results from
 this stage in your final image. This is better explained by a demonstration such as [this Dockerfile](https://github.com/jpetazzo/shpod/blob/main/Dockerfile){:rel="nofollow"}.
 

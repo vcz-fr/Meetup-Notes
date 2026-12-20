@@ -16,8 +16,8 @@ and videos! Its free tier gives a large head start to individuals and small busi
 ## Working with images
 
 A few months ago, Google released [Butteraugli](https://github.com/google/butteraugli){:rel="nofollow"}. This tool
-analyzes the structural similarity of images in order, for example, to choose the absolute best quality when compressing
-an image. The structural similirarity is a number that relates to how close two images look like for our psychovisual
+analyzes the psychovisual similarity of images in order, for example, to choose the absolute best quality when compressing
+an image. The structural similarity is a number that relates to how close two images look like for our psychovisual
 systems.
 
 Always use tools to compress images, at least in a lossless fashion. If unsure, compress at 85% for JPEGs. You can also
@@ -38,7 +38,7 @@ emulating this feature with JS.
 
 Another way to optimize image loading would be to send a placeholder image. You can be creative with placeholders:
 pixelated, blurry, monochrome, etc. The goal is to serve an image that will eventually be replaced by the higher
-resolution one without the initial one not looking too out of place.
+resolution one without the initial one looking too out of place.
 
 About progressive JPEGs: the community is split on this topic. Implement them if your user experience can be improved,
 otherwise stick to placeholders or any other cleaner alternative to present loading content to your users.
@@ -49,11 +49,11 @@ Unless you are creating a streaming platform and the user consented to watching 
 automatically nor load or preload it on the user behalf! Videos are the heaviest content to be served on the web and
 account for the vast majority of its traffic. If your video has a purely presentational aim then use GIFs instead.
 
-14% of videos do not start or the user simply abandoned. This alone represents nearly 800 millions of hours of lost
+14% of videos do not start or the user simply abandoned. This alone represents nearly 800 million hours of lost
 watch time! If your user **wants** to watch your video, then sure, preload it. Also serve just the right size: do not
 serve 4K if your user only supports 720p, for instance. Be careful about integrations and third party contents and
 choose a sensible bitrate.
 
 The recommended way to select the bitrate is the Goldilocks one: start with the highest, then the lowest, then the
-median one. Ther browser will start displaying the video in HD and automatically adjust depending on the network quality
+median one. The browser will start displaying the video in HD and automatically adjust depending on the network quality
 of service. To find the best initial quality, experiment with your available bitrates.
