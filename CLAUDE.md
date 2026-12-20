@@ -77,10 +77,11 @@ were kept identical to the Jekyll site.
 - **Markdown cache:** Astro caches rendered Markdown. After changing `src/lib/nofollow.mjs`, delete `.astro` and
   `node_modules/.astro` before building.
 - **Search:** `search.astro` imports `src/pages/_search.js`, which imports the vendored `_fuse.min.js`; Vite bundles
-  both. Fuse is deliberately not an npm dependency. Upgrade by copying `dist/fuse.min.mjs` from the npm package over
-  `_fuse.min.js`. `content.json`, which it reads, is shaped like the Jekyll version, as is `stats.json`; keep both
-  shapes stable. `_search.js` injects `content` with `innerHTML`, so `content` keeps HTML entities encoded, as
-  Jekyll's `strip_html` did: never decode them there.
+  both. Fuse is deliberately not an npm dependency. Upgrade by copying `dist/fuse.basic.min.mjs` from the npm package
+  over `_fuse.min.js`; the basic build has no extended search or logical queries (use `dist/fuse.min.mjs` if needed).
+  `content.json`, which it reads, is shaped like the Jekyll version, as is `stats.json`; keep both shapes stable.
+  `_search.js` injects `content` with `innerHTML`, so `content` keeps HTML entities encoded, as Jekyll's `strip_html`
+  did: never decode them there. Titles and group names are raw text: `_search.js` escapes them.
 - **Content-Security-Policy** (`public/_headers`): same-origin resources only, plus inline styles.
   An external image, an inline script or an embed is blocked until the policy allows it. `astro preview` ignores
   `_headers`: test the policy on a Pages preview deploy.

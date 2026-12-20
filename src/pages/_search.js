@@ -14,6 +14,9 @@ import Fuse from './_fuse.min.js';
     const resultsContainer = document.getElementById('search-results');
     const statusIndicator = document.getElementById('search-status');
 
+    // Titles and group names are raw text in content.json; `content` is already entity-encoded.
+    const escapeHtml = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
     // Fuzzy search stuff
     let fuseInstance = null;
     let categoryLookup = {};
@@ -128,7 +131,7 @@ import Fuse from './_fuse.min.js';
             if (doc.categories && doc.categories.length > 0) {
                 const tags = doc.categories.map(catId => {
                     const catInfo = categoryLookup[catId];
-                    return catInfo ? `<a href="${catInfo.url}" class="category-tag">${catInfo.name}</a>` : '';
+                    return catInfo ? `<a href="${escapeHtml(catInfo.url)}" class="category-tag">${escapeHtml(catInfo.name)}</a>` : '';
                 }).join('');
                 if (tags) tagsHtml = `<div class="tags">${tags}</div>`;
             }
@@ -139,7 +142,7 @@ import Fuse from './_fuse.min.js';
 
             return `
         <div class="result-item">
-          <h3><a href="${doc.url}">${doc.title}</a></h3>
+          <h3><a href="${escapeHtml(doc.url)}">${escapeHtml(doc.title)}</a></h3>
           <span class="meta">${dateStr}</span>
           <p class="excerpt">${excerpt}</p>
           ${tagsHtml}

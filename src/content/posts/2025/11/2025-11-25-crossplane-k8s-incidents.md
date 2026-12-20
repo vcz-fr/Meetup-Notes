@@ -99,6 +99,8 @@ As an obligatory reminder, Kubernetes is a containerized workload orchestrator t
 created with Docker: empowering devs to extend their scope to the underlying infrastructure. Kubernetes connects apps
 with underlying hardware and adds features thanks to this integration and its ecosystem maturity.
 
+### The 5 ways
+
 #### Healthchecks, Liveness, Readiness
 
 In any base resource, Kubernetes has mechanisms for apps to report their health under different angles:
