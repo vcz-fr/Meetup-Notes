@@ -14,4 +14,6 @@ export default defineConfig({
     }),
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
+  // Vite drops every comment when minifying: keep legal ones (/*! … */, @license) for bundled licence notices.
+  vite: { build: { rolldownOptions: { output: { comments: { legal: true } } } } },
 });

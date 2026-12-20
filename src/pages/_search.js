@@ -1,4 +1,5 @@
-import Fuse from './fuse.min.js';
+/*! Fuse.js, (c) Kiro Risk, Apache License 2.0: https://github.com/krisk/Fuse */
+import Fuse from './_fuse.min.js';
 
 (function () {
     // Configuration

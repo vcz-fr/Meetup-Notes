@@ -12,7 +12,7 @@ after the presentation.
 
 ## On Software Craftsmanship
 
-Software Craftsmanship is a philosophy set on the principle of continuous improvement applied to IT. Refer to the [Software Craftsmanship introduction](/meetups/okiwi/2019/03/19/Software-craftsmanship-back-to-basics.html) for an in-depth explanation of that philosophy.
+Software Craftsmanship is a philosophy set on the principle of continuous improvement applied to IT. Refer to the [Software Craftsmanship introduction](/meetups/okiwi/2019/03/19/Software-craftsmanship-back-to-basics) for an in-depth explanation of that philosophy.
 
 One of the key concepts of Software Craftsmanship is the community. This concept evolved drastically for developers
 during the last ten years with a shift from mostly online sharing to Groups such as [Okiwi](https://okiwi.org/){:rel="nofollow"},

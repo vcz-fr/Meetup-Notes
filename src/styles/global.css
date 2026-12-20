@@ -47,7 +47,6 @@ body {
   line-height: 1.65;
   color: var(--fg);
   background: var(--bg);
-  text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
 }
 

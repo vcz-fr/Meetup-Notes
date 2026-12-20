@@ -4,11 +4,13 @@ import { WORDS_PER_MINUTE } from './site';
 export interface Post {
   entry: CollectionEntry<'posts'>;
   date: Date;
-  /** Jekyll `date` permalink: /:categories/:year/:month/:day/:title.html */
+  /** Jekyll `date` permalink without `.html` (Cloudflare redirects /x.html to /x): /:categories/:year/:month/:day/:title */
   url: string;
-  /** `url` without leading slash and `.html`, used as the route param. */
+  /** `url` without leading slash, used as the route param. */
   path: string;
   categories: string[];
+  /** Rendered body without tags, entities still encoded (Jekyll's strip_html): safe to inject as HTML. */
+  stripped: string;
   /** Rendered body as plain text. */
   text: string;
   words: number;
@@ -23,42 +25,43 @@ function toPost(entry: CollectionEntry<'posts'>): Post {
   const categories = entry.data.categories;
   const categoryPath = [...new Set(categories.map((c) => c.toLowerCase()))].join('/');
   const path = `${categoryPath}/${year}/${month}/${day}/${slug}`;
-  const text = htmlToText(entry.rendered?.html ?? '');
+  const stripped = stripHtml(entry.rendered?.html ?? '');
+  const text = decodeEntities(stripped);
   return {
     entry,
     date: new Date(Date.UTC(+year, +month - 1, +day)),
-    url: `/${path}.html`,
+    url: `/${path}`,
     path,
     categories,
+    stripped,
     text,
     words: text ? text.split(' ').length : 0,
   };
 }
 
-let cache: Promise<Post[]> | undefined;
-
 /** All posts, newest first (Jekyll order: date, then path, descending). */
-export function getPosts(): Promise<Post[]> {
-  cache ??= getCollection('posts').then((entries) =>
-    entries.map(toPost).sort((a, b) => b.date.getTime() - a.date.getTime() || (a.entry.id < b.entry.id ? 1 : -1)),
-  );
-  return cache;
+export async function getPosts(): Promise<Post[]> {
+  return (await getCollection('posts'))
+    .map(toPost)
+    .sort((a, b) => b.date.getTime() - a.date.getTime() || (a.entry.id < b.entry.id ? 1 : -1));
 }
+
+/** Jekyll's strip_html + normalize_whitespace: tags go, entities stay. */
+const stripHtml = (html: string) =>
+  html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
-export function htmlToText(html: string): string {
-  return html
-    .replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, '')
-    .replace(/<[^>]+>/g, '') // strip_html semantics: no separator
-    .replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e: string) =>
-      e[0] === '#'
-        ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1))
-        : (ENTITIES[e] ?? m),
-    )
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const decodeEntities = (s: string) =>
+  s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e: string) =>
+    e[0] === '#'
+      ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1))
+      : (ENTITIES[e] ?? m),
+  );
 
 export const readingTime = (words: number) => Math.ceil(words / WORDS_PER_MINUTE);
 

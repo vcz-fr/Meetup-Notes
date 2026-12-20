@@ -12,7 +12,7 @@ const groups = (await getCollection('groups')).sort((a, b) => a.id.localeCompare
       {
         groups.map((group) => (
           <li>
-            <a href={`/meetups/${group.id}.html`}>{group.data['human-name']}</a>
+            <a href={`/meetups/${group.id}`}>{group.data['human-name']}</a>
           </li>
         ))
       }

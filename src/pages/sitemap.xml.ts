@@ -16,8 +16,8 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: { loc: string; lastmod?: string }[] = [
     { loc: '/' },
     { loc: '/meetups/' },
-    { loc: '/search.html' },
-    ...groups.map((group) => ({ loc: `/meetups/${group.id}.html` })),
+    { loc: '/search' },
+    ...groups.map((group) => ({ loc: `/meetups/${group.id}` })),
     ...posts.map((post) => ({ loc: post.url, lastmod: xmlDate(post.date) })),
     ...pdfs.map((loc) => ({ loc })),
   ];

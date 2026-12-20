@@ -10,11 +10,13 @@ import Base from '../layouts/Base.astro';
       <input type="search" id="search-input" placeholder="Type to start searching..." autocomplete="off" />
       <span id="search-status" class="status-indicator" aria-live="polite"></span>
     </div>
-    <div id="search-results" class="results-container" aria-live="polite"></div>
+    <div id="search-results" class="results-container"></div>
   </div>
 </Base>
 
-<script is:inline type="module" src="/assets/js/search.js"></script>
+<script>
+  import './_search.js';
+</script>
 
 <style is:global>
   .search-wrapper {

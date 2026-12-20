@@ -41,35 +41,44 @@ were kept identical to the Jekyll site.
 | `src/lib/kramdown-ial.mjs` | Sätteri mdast plugin for kramdown's `{:rel="nofollow"}` after links and images |
 | `src/layouts/Base.astro` | The only layout: `<head>` (SEO, canonical, feed link, JSON-LD), header |
 | `src/pages/` | Home (renders `README.md`), `[...post].astro`, `meetups/`, `search.astro`, `404.astro` |
+| `src/pages/_<name>.js` | A page's scripts, next to it and bundled by Vite: `_search.js` and the vendored `_fuse.min.js` |
 | `src/pages/*.ts` | `feed.xml` (Atom), `content.json` (search index), `stats.json`, `sitemap.xml` |
 | `src/components/Toc*.astro` | Table of contents nested from the rendered headings |
 | `src/styles/global.css` | All site CSS, plus Shiki's dark-theme switch |
-| `public/assets/js/` | `search.js` and vendored Fuse.js, served as-is |
 | `public/assets/global/`, `public/assets/slides/` | Post images and slide files, linked from posts by absolute path |
 
 ## Pitfalls
 
-- **URLs are frozen.** A post's URL is `/<categories>/<yyyy>/<mm>/<dd>/<slug>.html`, built from its filename and
+- **`.gitignore` is deny-all with an allowlist.** A new file type or root file is silently ignored until it is
+  allowlisted. Check with `git check-ignore --no-index -v <path>`.
+- **Scripts next to pages need a `_` prefix:** Astro turns any other `.js`/`.ts` file in `src/pages/` into an
+  endpoint.
+- **URLs are frozen.** A post's URL is `/<categories>/<yyyy>/<mm>/<dd>/<slug>`, built from its filename and
   `categories`. Renaming a file or changing its categories changes the URL, and there are no redirects.
-  `build.format: 'preserve'` produces the Jekyll file layout (`meetups/index.html`, `meetups/<group>.html`).
-  Cloudflare redirects `/page.html` to `/page`.
+  `build.format: 'preserve'` produces the Jekyll file layout (`<slug>.html`, `meetups/index.html`,
+  `meetups/<group>.html`). Cloudflare serves `/page.html` at `/page` and redirects the former, so canonical links,
+  the sitemap, feed links and internal links all use the extensionless URL; Jekyll's `.html` links keep working
+  through that redirect.
 - **Feed ids:** Atom entry ids are the post URL without `.html`, as jekyll-feed made them. Changing them makes feed
   readers show every entry as unread again.
 - **kramdown leftovers in posts:**
   - `{:rel="nofollow"}` is handled by `src/lib/kramdown-ial.mjs`. Links without it get no `nofollow`, on purpose.
   - Definition lists (`: definition`) are enabled in `astro.config.mjs`.
   - Liquid does not run: link other posts by root-relative URL, not `{% post_url %}`.
-- **Astro 7's Markdown processor is Sätteri,** not unified: remark/rehype plugins don't apply, plugins use Sätteri's
-  `defineMdastPlugin` / `defineHastPlugin` API.
+- **Astro 7's Markdown processor is Sätteri,** not unified: remark/rehype plugins don't apply. A Sätteri plugin is a
+  plain object, `{ name, <nodeType>(node, ctx) }`; `defineMdastPlugin` only adds types and isn't worth the dependency.
 - **CommonMark is stricter than kramdown:** a sub-list under `1.` needs 3 spaces of indent, tables need a `|---|` row,
   a line starting with `2019.` becomes a list, and switching between `-` and `*` starts a new list.
 - **Heading ids** (github-slugger) matched kramdown's on every existing post. External deep links depend on them.
 - **Markdown cache:** Astro caches rendered Markdown. After changing `src/lib/kramdown-ial.mjs`, delete `.astro` and
   `node_modules/.astro` before building.
-- **Search:** `public/assets/js/search.js` loads as a module, not bundled, and imports the vendored
-  `public/assets/js/fuse.min.js`. Fuse is deliberately not an npm dependency. Since 7.5.0 Fuse ships no UMD build:
-  upgrade by copying `dist/fuse.min.mjs` from the npm package over `fuse.min.js`. `content.json`, which it reads, is
-  shaped like the Jekyll version, as is `stats.json`; keep both shapes stable.
+- **Search:** `search.astro` imports `src/pages/_search.js`, which imports the vendored `_fuse.min.js`; Vite bundles
+  both. Fuse is deliberately not an npm dependency. Upgrade by copying `dist/fuse.min.mjs` from the npm package over
+  `_fuse.min.js`. `content.json`, which it reads, is shaped like the Jekyll version, as is `stats.json`; keep both
+  shapes stable. `_search.js` injects `content` with `innerHTML`, so `content` keeps HTML entities encoded, as
+  Jekyll's `strip_html` did: never decode them there.
+- **Licence notices:** Vite's minifier drops every comment, including Fuse's own `/** … */` banner. `astro.config.mjs`
+  keeps legal comments, so `_search.js` carries Fuse's notice as a `/*! … */` comment; keep it when editing.
 - **Node:** `mise.toml` pins 22.23.4, the default Node of Cloudflare's build image v3. Cloudflare doesn't read
   `mise.toml` (only `.nvmrc`, `.node-version` or `NODE_VERSION`), so production follows v3's rolling default. Astro 7
   needs Node 22.23.4 or later: there is no headroom.

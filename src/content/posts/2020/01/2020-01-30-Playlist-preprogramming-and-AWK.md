@@ -70,7 +70,7 @@ like adding then removing a song are simplified in the backend.
 
 They are retrieved from the user browser. Dates are automatically stored as UTC.  
 
-Also read: [Back to Basics: Never lose time with Dates again](/meetups/bdx-js/2019/04/11/Never-lose-time-dates.html)
+Also read: [Back to Basics: Never lose time with Dates again](/meetups/bdx-js/2019/04/11/Never-lose-time-dates)
 
 #### How does validation works?
 

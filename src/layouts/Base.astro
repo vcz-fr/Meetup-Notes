@@ -12,7 +12,8 @@ interface Props {
 
 const { title, description = SITE.description, published } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} | ${SITE.description}`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Cloudflare serves /x.html at /x (and redirects the former): canonicalise the extensionless URL.
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': published ? 'BlogPosting' : 'WebPage',
@@ -51,7 +52,7 @@ const jsonLd = {
     <header class="site-header">
       <a class="site-title" href="/">{SITE.title}</a>
       <nav aria-label="Site">
-        <a href="/search.html">Search</a>
+        <a href="/search">Search</a>
       </nav>
     </header>
     <main id="main">

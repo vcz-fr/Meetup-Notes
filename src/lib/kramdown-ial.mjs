@@ -1,6 +1,5 @@
-import { defineMdastPlugin } from 'satteri';
-
 // Kramdown inline attribute lists trailing a link/image, e.g. [x](url){:rel="nofollow"}.
+// A Sätteri mdast plugin: a plain `{ name, <nodeType>(node, ctx) }` object.
 // Smart punctuation may already have curled the quotes, hence ["“”].
 const IAL = /^\{:((?:\s*(?:[\w-]+=["“”][^"“”]*["“”]|\.[\w-]+|#[\w-]+))+)\s*\}/;
 const ATTR = /([\w-]+)=["“”]([^"“”]*)["“”]|\.([\w-]+)|#([\w-]+)/g;
@@ -26,8 +25,8 @@ function applyIal(node, ctx) {
   else ctx.removeNode(next);
 }
 
-export const kramdownIal = defineMdastPlugin({
+export const kramdownIal = {
   name: 'kramdown-ial',
   link: applyIal,
   image: applyIal,
-});
+};
