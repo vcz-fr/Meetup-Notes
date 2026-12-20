@@ -5,7 +5,7 @@ title: "SOLIDify your React applications"
 
 By Marc Etourneau, Frontend Developer @ Ippon  
 
-[SOLID](https://en.wikipedia.org/wiki/SOLID){:rel="nofollow"} was first and foremost designed with application
+[SOLID](https://en.wikipedia.org/wiki/SOLID) was first and foremost designed with application
 development and Object-Oriented Programming in mind. JavaScript does not perfectly fit that model and some liberties
 have been taken. Also, we remind that functional React components is a component implemented as a function. It implements state, side effects —also known as "effects"— and rendering.
 

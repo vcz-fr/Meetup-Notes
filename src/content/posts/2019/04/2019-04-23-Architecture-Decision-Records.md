@@ -5,22 +5,22 @@ title: "Architecture Decision Records"
 
 ## Google News
 
-* During the Google Next 2019 event, new projects have been announced: [Anthos](https://cloud.google.com/anthos/){:rel="nofollow"},
-  [Cloud Run](https://cloud.google.com/run/){:rel="nofollow"} Beta with upcoming support for [Cloud SQL](https://cloud.google.com/sql/){:rel="nofollow"}.
+* During the Google Next 2019 event, new projects have been announced: [Anthos](https://cloud.google.com/anthos/),
+  [Cloud Run](https://cloud.google.com/run/) Beta with upcoming support for [Cloud SQL](https://cloud.google.com/sql/).
     * Anthos can manage private, hybrid and multi-cloud solutions. In addition, Anthos Migrate can help companies
       bring their applications to the Cloud.
     * Cloud Run allows deploying containers that will be managed automatically like serverless applications.
     * Cloud SQL is Google Cloud Platform's managed relational database service. It currently supports MySQL and
       PostgreSQL.
-* Devfest: no Devfest for Bordeaux yet but do not miss out on the [Devfest Lille](https://devfest.gdglille.org/){:rel="nofollow"}
-  on June 14th, [Devfest Toulouse](https://2019.devfesttoulouse.fr/){:rel="nofollow"} on October 3rd and [Devfest Nantes](https://devfest.gdgnantes.com/){:rel="nofollow"}
+* Devfest: no Devfest for Bordeaux yet but do not miss out on the [Devfest Lille](https://devfest.gdglille.org/)
+  on June 14th, [Devfest Toulouse](https://2019.devfesttoulouse.fr/) on October 3rd and [Devfest Nantes](https://devfest.gdgnantes.com/)
   on October 21st and 22nd;
-* GDG Bordeaux now has a website: [https://gdgbordeaux.fr/](https://gdgbordeaux.fr/){:rel="nofollow"}.
+* GDG Bordeaux now has a website: [https://gdgbordeaux.fr/](https://gdgbordeaux.fr/).
 
 ## Architecture Decision Records: A documentation that evolves with you
 
-By [Olivier Revial](https://twitter.com/pommeDouze){:rel="nofollow"}, Lead developer @ Stack Labs  
-[Video \[FR\]](https://www.youtube.com/watch?v=0CkihCLf_4A){:rel="nofollow"}
+By [Olivier Revial](https://twitter.com/pommeDouze), Lead developer @ Stack Labs  
+[Video \[FR\]](https://www.youtube.com/watch?v=0CkihCLf_4A)
 
 ### Different shades of documentation
 

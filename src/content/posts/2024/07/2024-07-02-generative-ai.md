@@ -16,24 +16,24 @@ _model_ is the black box and has been trained with a set of documents better des
 subdivided into _tokens_ where a token represents about one word. The model uses the tokens of the prompt to generate a
 relevant completion.
 
-Today, LLMs can be invoked in a programmatic way thanks to frameworks such as [LangChain](https://www.langchain.com/langchain){:rel="nofollow"}.
+Today, LLMs can be invoked in a programmatic way thanks to frameworks such as [LangChain](https://www.langchain.com/langchain).
 Initially targeted for Python developers, LangChain has been ported to other ecosystems including JavaScript. Its
 generic interface to LLMs supports module chaining and more than 100 integrations. The ecosystem is relatively new and
 unstable, but it grows fast like its community of more than 2000 contributors. The same goes for its documentation and
 its vision and opinion on how software should interact with LLMs.
 
 The major strength of LangChain is that development teams get to keep the same code while being able to change the model
-running under the hood, plus being able to natively connect to vector databases and more. For complex cases, [LangChain Expression Language](https://python.langchain.com/v0.2/docs/concepts/#langchain-expression-language-lcel){:rel="nofollow"},
+running under the hood, plus being able to natively connect to vector databases and more. For complex cases, [LangChain Expression Language](https://python.langchain.com/v0.2/docs/concepts/#langchain-expression-language-lcel),
 abbreviated as "_LCEL_", offers primitives that handle operation chaining.
 
 LLMs are stateless by nature. When implementing conversations, the history must be passed to the model so that it can
 reference parts from previous prompts or completions. Furthermore, models update over time and can return unexpected
-outputs. The only reliable solution is to avoid online models and self-host one such as those from [Mistral](https://mistral.ai/){:rel="nofollow"}.
+outputs. The only reliable solution is to avoid online models and self-host one such as those from [Mistral](https://mistral.ai/).
 For instance, GPT-4 required adding workarounds to prompts when it categorically refused following instructions. OpenAI
-since added support for [Function calling](https://platform.openai.com/docs/guides/function-calling){:rel="nofollow"}
+since added support for [Function calling](https://platform.openai.com/docs/guides/function-calling)
 that enforce certain capabilities like generating completions in JSON format.
 
-> Emerging companies such as [Dust](https://dust.tt/){:rel="nofollow"} provide services that could better be described
+> Emerging companies such as [Dust](https://dust.tt/) provide services that could better be described
 > as "additional teammates".
 
 The major limitation of a chatbot is its medium: the chat window limited in input and output size. Consumption-based
@@ -65,7 +65,7 @@ discovery is serendipitous. As such, RAG is technically akin to dynamic prompt e
 
 Complex systems can behave poorly with scale: somewhere, a system must logically isolate all requests to avoid one
 retrieval to poison the concurrent others. Queuing retrieval and generation for multiple users can be a solution today.
-Scale and sharding are both achievable with solutions such as [Qdrant](https://qdrant.tech/){:rel="nofollow"}. With such
+Scale and sharding are both achievable with solutions such as [Qdrant](https://qdrant.tech/). With such
 solutions, the system is not limited by the amount of documents because the document base is adjusted to the current
 user and each user works on their own copy of the base.
 
@@ -78,7 +78,7 @@ LLMs can invoke _agents_, which are small programs which can use tools to gather
 realm of the LLM. These actions can be executing code, Web search, document retrieval, dynamic prompts and so on.
 
 A recent development concerns knowledge graphs: an entity network that connects data points with relationships. Entities
-and relation have properties attached. Knowledge graphs can be implemented in RAGs for better performance. [GPT Researcher](https://gptr.dev/){:rel="nofollow"}
+and relation have properties attached. Knowledge graphs can be implemented in RAGs for better performance. [GPT Researcher](https://gptr.dev/)
 is a good implementation of the concept and dynamically orchestrates a set of LLMs each coming with its own
 capabilities.
 

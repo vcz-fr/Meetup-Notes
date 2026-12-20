@@ -5,14 +5,14 @@ title: "AWS feedback from AT Internet and Betclic"
 
 ## AT Internet feedback
 By Samuel Renassia, Solution Architect @ Gekko  
-By [David Boyrie](https://twitter.com/dboyrie){:rel="nofollow"}, R&D Manager @ AT Internet  
+By [David Boyrie](https://twitter.com/dboyrie), R&D Manager @ AT Internet  
 By Fedor Myznikov, Lead Developer @ AT Internet
 
 ### Offerings
 
-AWS provides many offerings for data science: [EMR](https://aws.amazon.com/emr/){:rel="nofollow"}, [Glue](https://aws.amazon.com/glue/){:rel="nofollow"},
-[Athena](https://aws.amazon.com/athena/){:rel="nofollow"}, [Redshift](https://aws.amazon.com/redshift/){:rel="nofollow"},
-[DynamoDB](https://aws.amazon.com/dynamodb/){:rel="nofollow"} or [S3](https://aws.amazon.com/s3/){:rel="nofollow"}. When
+AWS provides many offerings for data science: [EMR](https://aws.amazon.com/emr/), [Glue](https://aws.amazon.com/glue/),
+[Athena](https://aws.amazon.com/athena/), [Redshift](https://aws.amazon.com/redshift/),
+[DynamoDB](https://aws.amazon.com/dynamodb/) or [S3](https://aws.amazon.com/s3/). When
 you create an EMR cluster, AWS will guide you through the choice of its size in terms of number of instances and
 capacity and its application layer (Hadoop, Spark, etc.). AWS will also allow you to create and start jobs automatically
 from data retrieved from S3.
@@ -53,15 +53,15 @@ Data can be very heterogeneous and require specific processing methods. Unfortun
 time, which makes it non scalable. Moreover, auto-scaling is disabled and auto-scaling manually is very impractical and
 slow. A solution for this would be to parallelize jobs and orchestrate them thanks to a job manager connected to the EMR
 API. When the system receives a new job, the manager evaluates its size, the availability of a cluster that could host
-the job and uses business rules and statistics to absorb load efficiently. To parallelize jobs, you can use the [Akka framework](https://akka.io/){:rel="nofollow"}
-with a pool, sourced by [SQS](https://aws.amazon.com/sqs/){:rel="nofollow"} to distribute them. Beware: having too many
+the job and uses business rules and statistics to absorb load efficiently. To parallelize jobs, you can use the [Akka framework](https://akka.io/)
+with a pool, sourced by [SQS](https://aws.amazon.com/sqs/) to distribute them. Beware: having too many
 jobs running at the same time may slow down jobs.
 
-In this product, Kubernetes and Kafka are hosted on EC2. [EKS](https://aws.amazon.com/eks/){:rel="nofollow"} has been
+In this product, Kubernetes and Kafka are hosted on EC2. [EKS](https://aws.amazon.com/eks/) has been
 planned to replace EC2 Kubernetes clusters in the future.
 
 ## Analytics at Betclic
-By [Camille Reverdy](https://twitter.com/camillereverdy){:rel="nofollow"}, Tech Lead & Product Manager @ Betclic
+By [Camille Reverdy](https://twitter.com/camillereverdy), Tech Lead & Product Manager @ Betclic
 
 ### Context
 
@@ -69,25 +69,25 @@ Sports betting websites have a very irregular activity throughout the day and th
 events and outside the day. To precisely quantify the business, the needs in Analytics are very specific to the point no
 provider is good or well known enough today. Moreover, third party services are less reliable, produce their
 own interpretation of the results which may lose in meaning and may cost too much. All of these reasons and more let
-Betclic to develop their own solution, which implied the creation of connectors with classic tools: [Kinesis](https://aws.amazon.com/kinesis/){:rel="nofollow"},
-[Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/){:rel="nofollow"}, [Snowflake](https://www.snowflake.com/){:rel="nofollow"},
-[S3](https://aws.amazon.com/s3/){:rel="nofollow"} and [Tableau](https://www.tableau.com/){:rel="nofollow"}.
+Betclic to develop their own solution, which implied the creation of connectors with classic tools: [Kinesis](https://aws.amazon.com/kinesis/),
+[Kinesis Data Firehose](https://aws.amazon.com/kinesis/data-firehose/), [Snowflake](https://www.snowflake.com/),
+[S3](https://aws.amazon.com/s3/) and [Tableau](https://www.tableau.com/).
 
 ### Tracking plan
 
 Versioned, browsable, code-first. Testable, debuggable in real time.
 
-[Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/){:rel="nofollow"} has been a tool of choice as it manages
-EC2s as a replacement for [Fargate](https://aws.amazon.com/fargate/){:rel="nofollow"}, not available in the Paris region
-yet. Used in tandem with [Kinesis Producer Library](https://github.com/awslabs/amazon-kinesis-producer){:rel="nofollow"},
+[Elastic Beanstalk](https://aws.amazon.com/elasticbeanstalk/) has been a tool of choice as it manages
+EC2s as a replacement for [Fargate](https://aws.amazon.com/fargate/), not available in the Paris region
+yet. Used in tandem with [Kinesis Producer Library](https://github.com/awslabs/amazon-kinesis-producer),
 both will aggregate load and split it in a nicer way. Kinesis is employed like a managed Kafka but with subpar scaling
 capabilities, though it can become very cheap depending on the submitted workload. Firehose is in charge of event
 retrieval and batch upload to S3. Snowflake then detects the S3 objects and loads their contents.
 
 This ecosystem is managed, highly available but is subject to slight event loss in the magnitude of 1000 events per
-shards, hence the usage of Kinesis Producer Library. This ecosystem also uses Kotlin, GitHub, [TeamCity](https://www.jetbrains.com/teamcity/){:rel="nofollow"}
-(CI) with [LocalStack](https://localstack.cloud/){:rel="nofollow"} (AWS emulation) and [Octopus Deploy](https://octopus.com/){:rel="nofollow"}
-with [CloudFormation](https://aws.amazon.com/cloudformation/){:rel="nofollow"} for deployments.
+shards, hence the usage of Kinesis Producer Library. This ecosystem also uses Kotlin, GitHub, [TeamCity](https://www.jetbrains.com/teamcity/)
+(CI) with [LocalStack](https://localstack.cloud/) (AWS emulation) and [Octopus Deploy](https://octopus.com/)
+with [CloudFormation](https://aws.amazon.com/cloudformation/) for deployments.
 
 Snowflake autoscales, is storage-cheap, on demand and decouples compute and storage. Its storage being cold is what
 makes the solution inexpensive. It ingests structured and semi-structured JSON and can recursively flatten the format if

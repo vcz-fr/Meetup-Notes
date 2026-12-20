@@ -3,8 +3,8 @@ categories: ["meetups/gdg-bdx"]
 title: "Building a realtime Progressive Web Application with Firebase"
 ---
 
-By [Mathilde Lemée](https://twitter.com/mathildelemee){:rel="nofollow"}, Co-founder & CTO @ Jolimoi  
-By [Loïc Vaillé](https://twitter.com/hydrog3n){:rel="nofollow"}, Full stack developer @ Jolimoi
+By [Mathilde Lemée](https://twitter.com/mathildelemee), Co-founder & CTO @ Jolimoi  
+By [Loïc Vaillé](https://twitter.com/hydrog3n), Full stack developer @ Jolimoi
 
 ## On Progressive Web Applications
 
@@ -13,13 +13,13 @@ underlying technology is independent from the mobile application stores, uses we
 light on space and resources. PWAs are real web applications, it is not a hybrid concept. While the concept has been
 around for a while, Google coined the term and advocated for its support on mobile platforms.
 
-Any site can become a PWA with a [Service worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API){:rel="nofollow"}
-and a [Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest){:rel="nofollow"}. This technology brings
+Any site can become a PWA with a [Service worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
+and a [Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest). This technology brings
 multiple advantages: offline modes, similarity to mobile applications, ease of development, push notifications, etc.
 
 ## Firebase
 
-[Firebase](https://firebase.google.com/){:rel="nofollow"} is a realtime database service that looks similar to a giant
+[Firebase](https://firebase.google.com/) is a realtime database service that looks similar to a giant
 JSON file. It has been acquired by Google and specialized for many purposes: application crash reports, Machine
 Learning, Website hosting, etc. Firebase comes bundled with a Command Line Interface that gets teams started faster with
 `firebase init` and to deploy faster with `firebase deploy`.
@@ -33,15 +33,15 @@ To create a Document, you can follow either of these steps:
 - Create a Collection, create a Document with data;
 - Create a Collection, create an empty Document, create a Collection, etc.
 
-With the API, it is possible to watch for changes using [`onSnapshot`](https://firebase.google.com/docs/firestore/query-data/listen){:rel="nofollow"}.
+With the API, it is possible to watch for changes using [`onSnapshot`](https://firebase.google.com/docs/firestore/query-data/listen).
 This could be used to add Publish / Subscribe features by specifically requesting recently modified Documents in a
-Collection. Moreover, Firebase supports [ACID transactions](https://en.wikipedia.org/wiki/ACID){:rel="nofollow"},
+Collection. Moreover, Firebase supports [ACID transactions](https://en.wikipedia.org/wiki/ACID),
 SQL-like requests and Indexes. It is not recommended to use WHERE in realtime applications as the syntax is not powerful
 and may cause inefficiencies.
 
 ## Offline mode and accounts
 
-Side note: there is a [plugin for Vue.js](https://github.com/filrak/vue-offline){:rel="nofollow"} that adds offline
+Side note: there is a [plugin for Vue.js](https://github.com/filrak/vue-offline) that adds offline
 capabilities to applications. Similarly, adding major OpenID providers is as simple thanks to related modules that link
 them to Firestore PWAs. Such integrations will link accounts to user IDs which can be then used to limit access to a
 Document or a Collection, for instance.

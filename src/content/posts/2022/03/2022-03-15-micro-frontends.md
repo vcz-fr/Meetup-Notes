@@ -33,21 +33,21 @@ There are a few options:
 `target` attribute of `<a>`. The drawbacks: this isolation can make the user experience incoherent, the shell and the
 components cannot easily communicate and the solution is heavy and unwieldy.
 
-**Module Federation**: Released with [Webpack 5](https://webpack.js.org/blog/2020-10-10-webpack-5-release/){:rel="nofollow"}.
+**Module Federation**: Released with [Webpack 5](https://webpack.js.org/blog/2020-10-10-webpack-5-release/).
 This requires all the components to be packaged with Webpack. In return, the components can be dynamically loaded. This
 option is recent and not yet mature but functional and well-maintained.
 
-**Piral**: [Piral.io](https://www.piral.io/){:rel="nofollow"} chose a marketplace approach for their "pilets", their
+**Piral**: [Piral.io](https://www.piral.io/) chose a marketplace approach for their "pilets", their
 components which you can retrieve at will. This solution did not reach general availability yet, the documentation is
 lacking and developing applications with Piral is not that simple.
 
-**Web components**: This is a [standard](https://developer.mozilla.org/en-US/docs/Web/Web_Components){:rel="nofollow"}
-supported by all the major web browsers relying on [custom HTML elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements){:rel="nofollow"}
-and the capabilities of [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM){:rel="nofollow"}.
+**Web components**: This is a [standard](https://developer.mozilla.org/en-US/docs/Web/Web_Components)
+supported by all the major web browsers relying on [custom HTML elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements)
+and the capabilities of [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM).
 You can expect no CSS side effect and DOM isolation from the rest of the page thanks to Shadow DOM in exchange
 for a performance hit; JavaScript still shares the global scope. Web components is a decent solution for small and simple components, though.
 
-**Single-SPA**: [Single-SPA](https://single-spa.js.org/){:rel="nofollow"} is the most mature solution of the group,
+**Single-SPA**: [Single-SPA](https://single-spa.js.org/) is the most mature solution of the group,
 which perfectly handles the sub-applications. The _shell application_ is written with it, it loads the sub-applications
 JS bundles and routes requests to the correct sub-application. Single-SPA also handles mounting and unmounting. This
 solution is very opinionated: framework support is ultimately decided by the maintainers, adapters are developed which
@@ -59,12 +59,12 @@ same framework or multiple frameworks.
 This section focuses on Single-SPA even though most of the explored ideas are as applicable to other micro-frontend
 solutions.
 
-**Authentication** is usually handled through [JWT](https://jwt.io/introduction){:rel="nofollow"} stored in HTTP-only
+**Authentication** is usually handled through [JWT](https://jwt.io/introduction) stored in HTTP-only
 cookies or LocalStorage nowadays. There are two camps in this battle and both have their upsides and downsides.
 
-**Global variables** like the ones created by libraries such as [jQuery](https://jquery.com/){:rel="nofollow"} should be
-avoided! If they are necessary, refactor them with [Webpack Externals](https://webpack.js.org/configuration/externals/){:rel="nofollow"},
-[single-spa-leaked-globals](https://single-spa.js.org/docs/ecosystem-leaked-globals/){:rel="nofollow"} or document them
+**Global variables** like the ones created by libraries such as [jQuery](https://jquery.com/) should be
+avoided! If they are necessary, refactor them with [Webpack Externals](https://webpack.js.org/configuration/externals/),
+[single-spa-leaked-globals](https://single-spa.js.org/docs/ecosystem-leaked-globals/) or document them
 thoroughly and be certain that your peers know about them.
 
 **Passing state** from the shell application to sub-applications can be done directly. It is recommended to agree on a
@@ -79,17 +79,17 @@ making the experience incoherent if not properly maintained.
 
 ## On Angular
 
-Angular supports Module Federation thanks to [a community schematic](https://www.npmjs.com/package/@angular-architects/module-federation){:rel="nofollow"}.
+Angular supports Module Federation thanks to [a community schematic](https://www.npmjs.com/package/@angular-architects/module-federation).
 This solution is quite easy to setup.
 
-[ng-dynamic-component](https://www.npmjs.com/package/ng-dynamic-component){:rel="nofollow"} adds syntactic sugar to
+[ng-dynamic-component](https://www.npmjs.com/package/ng-dynamic-component) adds syntactic sugar to
 simplify dynamic component loading.
 
 To note if you wish to use Module Federation with Angular:
 - Use similar Angular versions. Even though breaking changes are infrequent nowadays, using similar versions reduces
   risks of breakage;
 - Share singleton services across your components to save on loading, unloading and package size;
-- [APP_INITIALIZER](https://angular.io/api/core/APP_INITIALIZER){:rel="nofollow"} cannot be used anymore. You have to
+- [APP_INITIALIZER](https://angular.io/api/core/APP_INITIALIZER) cannot be used anymore. You have to
   implement your own module initializer if components need this feature. You could implement this by having the shell
   application call an initialization method exposed by the components;
 - Passing state is difficult. You can circumvent this by using the module URL, add server-side logic, LocalStorage,
@@ -150,7 +150,7 @@ components.
 
 ### What about Astro?
 
-[Astro.build](https://astro.build/){:rel="nofollow"} is a fairly recent response to the trend that works as a static
+[Astro.build](https://astro.build/) is a fairly recent response to the trend that works as a static
 site generator for JavaScript frameworks. Not quite a micro frontend, though.
 
 There are other technologies that come packed with a CI/CD, a CDN, etc. Be careful: they may be a good choice for small
@@ -158,15 +158,15 @@ projects but you might soon get stuck with an unmaintainable mess ripe for a rew
 
 ### This resembles backend micro-services. Is there an equivalent to event buses, separation of concerns, etc.?
 
-Due to the way frontend technologies work, event buses cannot be easily replicated. `<iframe>`s possess [a rudimentary API](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage){:rel="nofollow"}
+Due to the way frontend technologies work, event buses cannot be easily replicated. `<iframe>`s possess [a rudimentary API](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)
 to communicate with their parent process. When using Module Federation, you could refactor libraries such as RxJS and
 reuse their instances across your components.
 
 ### How would you manage CORS and CSP?
 
-[Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS){:rel="nofollow"} should not be
+[Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) should not be
 an issue if all files are served from the same domain. Otherwise add the required headers on the HTTP responses serving
 your bundles.
 
-However, [Content Security Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP){:rel="nofollow"} will
+However, [Content Security Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) will
 require additional research to ensure the right contents are loaded from the given locations in the correct way.

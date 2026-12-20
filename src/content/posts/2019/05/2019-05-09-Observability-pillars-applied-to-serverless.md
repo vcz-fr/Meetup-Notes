@@ -3,10 +3,10 @@ categories: ["meetups/aws-bdx"]
 title: "Observability pillars applied to serverless"
 ---
 
-By [Steve Houël](https://twitter.com/SteveHouel){:rel="nofollow"}, Cloud architect & Global Tech Leader @ Ippon
-Technologies - [Personal website](https://www.steve-houel.com/){:rel="nofollow"}  
-By [Pierre Baillet](https://twitter.com/octplane){:rel="nofollow"} SRE, R&D engineer @ Datadog - [Personal website](https://oct.zoy.org/){:rel="nofollow"}  
-[Slides](https://www.slideshare.net/SteveHouel/observability-pillars-applied-to-serverless){:rel="nofollow"}
+By [Steve Houël](https://twitter.com/SteveHouel), Cloud architect & Global Tech Leader @ Ippon
+Technologies - [Personal website](https://www.steve-houel.com/)  
+By [Pierre Baillet](https://twitter.com/octplane) SRE, R&D engineer @ Datadog - [Personal website](https://oct.zoy.org/)  
+[Slides](https://www.slideshare.net/SteveHouel/observability-pillars-applied-to-serverless)
 
 ## A history of Observability
 
@@ -62,16 +62,16 @@ specialized third party tools.
 
 ## Datadog with AWS
 
-[Datadog](https://www.datadoghq.com/){:rel="nofollow"} is a SaaS product that provides services such as infrastructure
+[Datadog](https://www.datadoghq.com/) is a SaaS product that provides services such as infrastructure
 monitoring, application and business metrics, distributed tracing, log management and search, dashboards and alerts. It
-provides many integrations, contributes to [open source](https://github.com/datadog){:rel="nofollow"} and claims to be
+provides many integrations, contributes to [open source](https://github.com/datadog) and claims to be
 infinitely scalable!
 
 To integrate it agent-less in AWS, you will need to create a role and cross-account actions to read data and a function
 that will stream your logs.
 
 Cloud functions are natively handled by Datadog in a provider agnostic way. With flame graphs, you can get a
-cross-service stack trace! With no serverless Datadog agent, you will have to rely on [AWS X-Ray](https://aws.amazon.com/xray/){:rel="nofollow"}
+cross-service stack trace! With no serverless Datadog agent, you will have to rely on [AWS X-Ray](https://aws.amazon.com/xray/)
 to integrate with your setup.
 
 The log explorer parses, formats and completely indexes your logs in full text allowing you to formulate complex
@@ -91,15 +91,15 @@ know what happens on your platform.
 
 ### How to effectively version endpoints in serverless?
 
-[Amazon API Gateway](https://aws.amazon.com/api-gateway/){:rel="nofollow"} ships a canary release system. AWS Lambda
-offers alias shifting pre-packaged with [AWS CodeDeploy](https://aws.amazon.com/codedeploy/){:rel="nofollow"}.
+[Amazon API Gateway](https://aws.amazon.com/api-gateway/) ships a canary release system. AWS Lambda
+offers alias shifting pre-packaged with [AWS CodeDeploy](https://aws.amazon.com/codedeploy/).
 
 The origin of "canary": coal miners explored mines with a canary acting as a scout. Canaries are very sensitive to toxic gases
 and would show distress or die before the miners were harmed, thus alerting them to leave.
 
 ### How to implement new connectors with Datadog?
 
-You can use the Datadog wrapper and service for the StatsD protocol, [DogStatsD](https://docs.datadoghq.com/developers/dogstatsd/){:rel="nofollow"}
+You can use the Datadog wrapper and service for the StatsD protocol, [DogStatsD](https://docs.datadoghq.com/developers/dogstatsd/)
 and the agent most suited for your technology.
 
 ### How is Datadog monitoring its services?

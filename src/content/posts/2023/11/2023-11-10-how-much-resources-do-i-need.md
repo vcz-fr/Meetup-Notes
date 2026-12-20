@@ -22,7 +22,7 @@ application, how can we ensure the data format is being followed?
 
 ## Cue CUE
 
-[CUE](https://cuelang.org/){:rel="nofollow"} is a constraints definition and data language. Our use cases can be
+[CUE](https://cuelang.org/) is a constraints definition and data language. Our use cases can be
 described in terms of schema and constraints. What can we do with such a language? We could model the expected load of
 the service and the system capabilities to provide! Let's try.
 

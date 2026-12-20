@@ -66,7 +66,7 @@ Infrastructure as Code tool and providers and given a versioned configuration, d
 infrastructure in spirit. Differences can be due to external factors.
 
 Security is under-appreciated until the unavoidable incident happens. Securing systems is hard as the security of any
-system is as strong as its weakest link. Development teams must be trained at least to the [OWASP Top Ten](https://owasp.org/www-project-top-ten/){:rel="nofollow"},
+system is as strong as its weakest link. Development teams must be trained at least to the [OWASP Top Ten](https://owasp.org/www-project-top-ten/),
 security frameworks, Static Application Security Testing or _SAST_ and Least Privilege Access must be taken into account
 as early as design phases of development activities and Defense in Depth and Security Monitoring must be part of any
 operations toolbox. Security is not the matter of the Information Security team: these practices are an integral part of
@@ -87,7 +87,7 @@ enough as we want to correlate data.
 
 Measuring is not just for systems: the efficiency of a development team can be measured thanks to DORA metrics. DORA
 stands for "DevOps Research and Assessment". This research group, led by Google, has reported about DevOps practices
-adoption across industries over the years. We recommend their [self-assessment](https://dora.dev/quickcheck/){:rel="nofollow"}
+adoption across industries over the years. We recommend their [self-assessment](https://dora.dev/quickcheck/)
 to any organization interested in developing their DevOps practices.
 
 Service levels are a way to measure the real-world impact of software. There are three kinds:
@@ -109,7 +109,7 @@ you own it".
 
 Steering an organization is like steering a boat: everyone must be on the same page. This is why organizational
 objectives must be shared across the organization, top-down. Organization aspects play a large role into the efficiency
-of development teams, which is why [DevOps Topologies](https://web.devopstopologies.com/){:rel="nofollow"} shares common
+of development teams, which is why [DevOps Topologies](https://web.devopstopologies.com/) shares common
 anti-patterns and patterns of software organizations.
 
 ## Tooling
@@ -117,13 +117,13 @@ anti-patterns and patterns of software organizations.
 The following is a list of recommended tools that implement some of the elements presented here. These tools may not be
 perfectly suited to your organization yet they can provide significant value where they lack.
 
-Culture: [Backstage](https://backstage.io/){:rel="nofollow"}
+Culture: [Backstage](https://backstage.io/)
 
-Automation: [Terraform](https://www.terraform.io/){:rel="nofollow"}, [Trivy](https://trivy.dev/){:rel="nofollow"}, [Flux](https://fluxcd.io/){:rel="nofollow"},
-[Argo CD](https://argoproj.github.io/cd/){:rel="nofollow"}, [Kyverno](https://kyverno.io/){:rel="nofollow"}, [Falco](https://falco.org/){:rel="nofollow"}
+Automation: [Terraform](https://www.terraform.io/), [Trivy](https://trivy.dev/), [Flux](https://fluxcd.io/),
+[Argo CD](https://argoproj.github.io/cd/), [Kyverno](https://kyverno.io/), [Falco](https://falco.org/)
 
-Measurement: [Grafana](https://grafana.com/){:rel="nofollow"} (with [Loki](https://grafana.com/oss/loki/){:rel="nofollow"},
-[Tempo](https://grafana.com/oss/tempo/){:rel="nofollow"} and so on), [GitLab Value Stream Analytics](https://about.gitlab.com/stages-devops-lifecycle/value-stream-analytics/){:rel="nofollow"},
-[Faros](https://www.faros.ai/){:rel="nofollow"}
+Measurement: [Grafana](https://grafana.com/) (with [Loki](https://grafana.com/oss/loki/),
+[Tempo](https://grafana.com/oss/tempo/) and so on), [GitLab Value Stream Analytics](https://about.gitlab.com/stages-devops-lifecycle/value-stream-analytics/),
+[Faros](https://www.faros.ai/)
 
-To learn more, you may read [the Whitepaper](https://automation.ippon.tech/asset/74:livreblancdevops2022pdf){:rel="nofollow"} ([archive link](https://archive.is/3Ih8m){:rel="nofollow"}) about the topic of this meetup.
+To learn more, you may read [the Whitepaper](https://automation.ippon.tech/asset/74:livreblancdevops2022pdf) ([archive link](https://archive.is/3Ih8m)) about the topic of this meetup.

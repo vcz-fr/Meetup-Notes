@@ -19,7 +19,7 @@ the bill.
 ### Cost optimization
 
 The correct way to proceed is to optimize costs, but what does that mean in this context? We agree on this definition:
-delivering value at the _lowest_ price point. The [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/){:rel="nofollow"}
+delivering value at the _lowest_ price point. The [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)
 gives some hints as to what to look for in a cost-optimized architecture:
 
 - Practice Cloud Financial Management: ensure that your organization gets the most out of its services;
@@ -111,7 +111,7 @@ Always use Auto Scaling! Architect your applications so that they can grow and s
 experience. Also note that EC2 Auto Scaling and AWS AutoScaling are two different services for different uses, so choose
 wisely your architecture before going in.
 
-If your workloads are predictable in capacity, you may use [Instance Scheduler on AWS](https://aws.amazon.com/solutions/implementations/instance-scheduler-on-aws/){:rel="nofollow"},
+If your workloads are predictable in capacity, you may use [Instance Scheduler on AWS](https://aws.amazon.com/solutions/implementations/instance-scheduler-on-aws/),
 which is a solution built by AWS to create start and stop schedules for your EC2 instances.
 
 #### Lambda functions
@@ -130,16 +130,16 @@ Lambda Runtimes may contain more than just the bare standard libraries. For inst
 of the AWS SDK, you may use this version during development and avoid packaging this dependency in your production
 builds.
 
-Finally, you can validate your hypotheses with [AWS Lambda Power Tuning](https://docs.aws.amazon.com/lambda/latest/operatorguide/profile-functions.html){:rel="nofollow"},
+Finally, you can validate your hypotheses with [AWS Lambda Power Tuning](https://docs.aws.amazon.com/lambda/latest/operatorguide/profile-functions.html),
 which is a solution built by AWS to optimize Lambda function configurations.
 
 #### Automated advisors
 
-[AWS Compute Optimizer](https://aws.amazon.com/compute-optimizer/){:rel="nofollow"} analyses compute resource
+[AWS Compute Optimizer](https://aws.amazon.com/compute-optimizer/) analyses compute resource
 consumption to recommend cost optimization actions. Its insights are gathered from workloads running on AWS based on a
 Machine Learning model trained and managed by AWS.
 
-[AWS Trusted Advisor](https://aws.amazon.com/premiumsupport/technology/trusted-advisor/){:rel="nofollow"} on the other
+[AWS Trusted Advisor](https://aws.amazon.com/premiumsupport/technology/trusted-advisor/) on the other
 end has a broader analysis scope, recommending actions improving your stance on Cost optimization, Security, Fault
 tolerance, etc. The amount of insights you will get out of this service depends on the AWS Support level for your
 account.
@@ -169,20 +169,20 @@ the storage class or type depending on the need still applies.
 
 #### Forecasting
 
-[AWS Pricing Calculator](https://calculator.aws/){:rel="nofollow"} is ideal for the planning phase of a Cloud project,
+[AWS Pricing Calculator](https://calculator.aws/) is ideal for the planning phase of a Cloud project,
 where it will give rough estimates of the cost of operation.
 
-[AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/){:rel="nofollow"} is the Swiss knife
+[AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) is the Swiss knife
 of cost reporting and dashboarding and it supports forecasting too. Use this to dive into your costs and optimize your spending.
 
-[AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/){:rel="nofollow"} is for setting budgets and
+[AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/) is for setting budgets and
 getting notified on spend anomalies before they reach critical levels.
 
 ### Next steps
 
 Once the recommendations presented here are applied, you are sufficiently mature to try your hand at refining your AWS
 Account architecture, tagging strategy, Cost Explorer usage, budgets and alerts. Use the notions you have learned to
-their fullest and regularly self-assess using [Well-Architected Tool](https://aws.amazon.com/well-architected-tool/){:rel="nofollow"}
+their fullest and regularly self-assess using [Well-Architected Tool](https://aws.amazon.com/well-architected-tool/)
 to ensure you are always ahead of things.
 
 When you are truly out of recommendations to apply to your Cloud, contact AWS for further guidance.
@@ -221,7 +221,7 @@ some key elements need to be clear:
 
 ### The elements of a Landing Zone
 
-In terms of Account management, [AWS Control Tower](https://aws.amazon.com/controltower/){:rel="nofollow"} is the
+In terms of Account management, [AWS Control Tower](https://aws.amazon.com/controltower/) is the
 recommendation. It is not sufficient by itself but it will get their users far enough while following best practices.
 Note that it is advisable to get networking right and extendable as early as possible as it is painful to migrate going
 forward.
@@ -230,18 +230,18 @@ Workloads spanning multiple departments or entities will pose issues. A common w
 around the pace of change: things that change less often should be traversed first like the application environment.
 Your mileage may vary.
 
-Access management is a solved issue as long as you possess an up-to-date company directory: [AWS IAM Identity Center (Successor to AWS Single Sign-On)](https://aws.amazon.com/iam/identity-center/){:rel="nofollow"}
+Access management is a solved issue as long as you possess an up-to-date company directory: [AWS IAM Identity Center (Successor to AWS Single Sign-On)](https://aws.amazon.com/iam/identity-center/)
 can manage Account and application access and integrates with your current identity provider.
 
 Security is a key element that stays under the radar until too late. Here, there are multiple levels to address:
 
-- [AWS Config](https://aws.amazon.com/config/){:rel="nofollow"} for compliance and remediations, which should be
+- [AWS Config](https://aws.amazon.com/config/) for compliance and remediations, which should be
   configured with AWS Control Tower;
-- [Amazon GuardDuty](https://aws.amazon.com/guardduty/){:rel="nofollow"} which analyses threats, DNS logs, AWS API calls
+- [Amazon GuardDuty](https://aws.amazon.com/guardduty/) which analyses threats, DNS logs, AWS API calls
   and so on for suspicious activity;
-- [AWS Security Hub](https://aws.amazon.com/security-hub/){:rel="nofollow"} which is the turnkey solution to enable
+- [AWS Security Hub](https://aws.amazon.com/security-hub/) which is the turnkey solution to enable
   and consolidate security service findings, compliance, etc. AWS Config and Amazon GuardDuty are two of those services;
-- [IAM Access Analyzer](https://aws.amazon.com/iam/features/analyze-access/){:rel="nofollow"} and the others can help an
+- [IAM Access Analyzer](https://aws.amazon.com/iam/features/analyze-access/) and the others can help an
   organization customize or improve its baseline over time.
 
 Another complex point not to get wrong is networking. Depending on the number of VPCs and appliances to connect, you may
@@ -250,9 +250,9 @@ lean toward Peerings if your architecture is simple or Transit Gateway after it 
 With change comes uncertainty. This part will take time to refine and many mistakes will be made: governance. That is
 policy enforcement to enable or disable features, prevent insecure configurations, centralize backup management, and
 tagging policies. Note that AWS uses usage data to improve their AI services and that you may opt-out at the individual
-Account or Organization level via [AI services opt-out policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html){:rel="nofollow"}.
-If you tend to provision similar services, don't forget [AWS Service Catalog](https://aws.amazon.com/servicecatalog/){:rel="nofollow"}.
-And [Service Quotas](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html){:rel="nofollow"}, to
+Account or Organization level via [AI services opt-out policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html).
+If you tend to provision similar services, don't forget [AWS Service Catalog](https://aws.amazon.com/servicecatalog/).
+And [Service Quotas](https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html), to
 centrally manage your Account quotas.
 
 A final note will be made on integration: stick to your favorite tech stack! Organizing your Cloud is an epic journey
@@ -265,7 +265,7 @@ that may last for months or even years. Manageability is paramount.
 - Security services;
 - Networking and DNS, for large organizations;
 - SSO;
-- IP access management through [Amazon VPC IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html){:rel="nofollow"}
+- IP access management through [Amazon VPC IPAM](https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html)
   which is expensive or a compatible third party option.
 
 #### When would AWS Control Tower not be recommended?
@@ -279,5 +279,5 @@ or system.
 
 #### What is the best way to get started with AWS Control Tower?
 
-[Customizations for AWS Control Tower](https://aws.amazon.com/solutions/implementations/customizations-for-aws-control-tower/){:rel="nofollow"}.
+[Customizations for AWS Control Tower](https://aws.amazon.com/solutions/implementations/customizations-for-aws-control-tower/).
 It saves teams the effort they would otherwise spend rolling their Infrastructure as Code for Landing Zones.

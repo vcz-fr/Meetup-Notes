@@ -5,9 +5,9 @@ title: "Threat modeling for developers & Kubernetes"
 
 ## Threat modeling for developers
 By Jonathan Marcil, Application Security Specialist  
-[Slides](https://docs.google.com/presentation/d/1AMlkmPII6ZA9AYOOvUCcgRTwvJYItL4flrSijQX5VKQ/present){:rel="nofollow"}
+[Slides](https://docs.google.com/presentation/d/1AMlkmPII6ZA9AYOOvUCcgRTwvJYItL4flrSijQX5VKQ/present)
 
-Threat Modeling has a [Manifesto](https://www.threatmodelingmanifesto.org/){:rel="nofollow"} and a [Capabilities catalog](https://www.threatmodelingmanifesto.org/capabilities/){:rel="nofollow"}
+Threat Modeling has a [Manifesto](https://www.threatmodelingmanifesto.org/) and a [Capabilities catalog](https://www.threatmodelingmanifesto.org/capabilities/)
 written by 15 people with diverse backgrounds. Why did it deserve so much attention? What is it? As stated on the
 Manifesto:
 
@@ -55,7 +55,7 @@ infrastructure as code and GitOps capabilities. It is complex machinery, not sui
 capabilities are truly desired and beneficial.
 
 Today, Kubernetes clusters are an active part of security research as they represent a growing attack vector. Chief among
-them those hosted by Cloud providers which share some critical flaws as with Operation [Scarleteel](https://sysdig.com/blog/cloud-breach-terraform-data-theft/){:rel="nofollow"}
+them those hosted by Cloud providers which share some critical flaws as with Operation [Scarleteel](https://sysdig.com/blog/cloud-breach-terraform-data-theft/)
 or the more than 80k attacks per month. Attacks on Kubernetes resource get more sophisticated over time, though defense
 actions do not seem to progress at the same rate.
 
@@ -65,7 +65,7 @@ avenues for attack vectors when just **one** app gets compromised. This is in re
 ease of use: Kubernetes leaned toward the latter.
 
 From the outside, the Kubernetes API Server is publicly exposed, sometimes unauthenticated. Sometimes kubelets and
-components are exposed as well. [Shodan](https://www.shodan.io/search?query=kubernetes){:rel="nofollow"} reveals those
+components are exposed as well. [Shodan](https://www.shodan.io/search?query=kubernetes) reveals those
 clusters when it scans them. From the inside, the attack surface explodes: app vulnerabilities, server-side request
 forgeries, command injection, finding anything to compromise an app is easy. As such, we want to reduce the potential
 for a compromised app to damage the whole system after escalating and accessing critical Cloud services.
@@ -82,14 +82,14 @@ What can we do? Defense in depth is a defense method that applies protections at
 - Keeping Kubernetes, OSes and nodes up to date;
 - Logging orchestrator events, metrics and logs and analyzing them for anomalies;
 - Preferring allowlists to blacklists:
-- Using stripped down distributions like [RKE2](https://docs.rke2.io/){:rel="nofollow"} by Rancher or applying CIS
+- Using stripped down distributions like [RKE2](https://docs.rke2.io/) by Rancher or applying CIS
   benchmarks for effective hardening;
 - Keeping the OS, libraries and kernel up to date;
-- Implementing [Pod Security Admissions](https://kubernetes.io/docs/concepts/security/pod-security-admission/){:rel="nofollow"};
-- Use [Role Based Access Control](https://kubernetes.io/docs/reference/access-authn-authz/rbac/){:rel="nofollow"}
+- Implementing [Pod Security Admissions](https://kubernetes.io/docs/concepts/security/pod-security-admission/);
+- Use [Role Based Access Control](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
   Authorization in Least Privilege: only set permissions that are going to be useful;
-- Set up [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/){:rel="nofollow"},
-  encryption, mTLS, a service mesh like [Linkerd](https://linkerd.io/){:rel="nofollow"} and [Istio](https://istio.io/){:rel="nofollow"};
+- Set up [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/),
+  encryption, mTLS, a service mesh like [Linkerd](https://linkerd.io/) and [Istio](https://istio.io/);
 - Set up network filtering;
 - Run tests, not just synthetic ones;
 - Secure apps, Helm Charts, Manifests and avoid ClusterRoles;
@@ -99,13 +99,13 @@ What can we do? Defense in depth is a defense method that applies protections at
 
 There are tools to help secure Kubernetes clusters and prevent threats to some degrees.
 
-- [kube-bench](https://github.com/aquasecurity/kube-bench){:rel="nofollow"} by AquaSecurity for compliance and adherence
+- [kube-bench](https://github.com/aquasecurity/kube-bench) by AquaSecurity for compliance and adherence
   to CIS benchmarks;
-- [kubiscan](https://github.com/cyberark/KubiScan){:rel="nofollow"} by CyberArk and [kubectl-who-can](https://github.com/aquasecurity/kubectl-who-can){:rel="nofollow"}
+- [kubiscan](https://github.com/cyberark/KubiScan) by CyberArk and [kubectl-who-can](https://github.com/aquasecurity/kubectl-who-can)
   by AquaSecurity for RBAC auditing;
-- [kubescape](https://kubescape.io/){:rel="nofollow"}, currently led by the CNCF, scans for security misconfigurations,
+- [kubescape](https://kubescape.io/), currently led by the CNCF, scans for security misconfigurations,
   known vulnerabilities, etc.;
-- [Kyverno](https://kyverno.io/){:rel="nofollow"} is a policy engine for Kubernetes.
+- [Kyverno](https://kyverno.io/) is a policy engine for Kubernetes.
 
 There are many layers to watch for in Kubernetes, which requires for a defense in depth approach, with audits, tooling,
 security operations and knowledge about the API Server.

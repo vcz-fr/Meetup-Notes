@@ -3,9 +3,9 @@ categories: ["meetups/bdx-js"]
 title: "Back to Basics: Never lose time with Dates again"
 ---
 
-By [Frédéric Camblor](https://twitter.com/fcamblor){:rel="nofollow"}, Web developer @ 4SH  
-[Slides](https://www.slideshare.net/fcamblor/back-to-basics-ne-perdez-plus-votre-temps-avec-les-dates-bordeaux-js-edition){:rel="nofollow"} -
-[Bibliography](https://github.com/fcamblor/talk-back-to-basics-datetime/blob/master/src/notes/sources.adoc){:rel="nofollow"}
+By [Frédéric Camblor](https://twitter.com/fcamblor), Web developer @ 4SH  
+[Slides](https://www.slideshare.net/fcamblor/back-to-basics-ne-perdez-plus-votre-temps-avec-les-dates-bordeaux-js-edition) -
+[Bibliography](https://github.com/fcamblor/talk-back-to-basics-datetime/blob/master/src/notes/sources.adoc)
 
 The aim of this presentation is to avoid the classic traps set by time and date handling in software development.
 
@@ -77,16 +77,16 @@ a time zone and vice-versa: a time zone can have different offset throughout its
 a time zone offset can apply to multiple time zones.
 
 Time zone offsets vary from -12:00 to +14:00. This means that there are locations in the world where a time zone change
-can lead to a full day skip. This symbolic line is called the [International Date Line](https://www.timeanddate.com/time/dateline.html){:rel="nofollow"}.
+can lead to a full day skip. This symbolic line is called the [International Date Line](https://www.timeanddate.com/time/dateline.html).
 
 In order to track the time zone offset linked to each time zone, systems use Time zone databases. These databases
 contain an exhaustive list of the time zone offset changes for each time zone and track the latest changes. Changes
 happen very often, at the rate of roughly ten per year. Being up to date with these databases can be very crucial for
-critical systems. There are two main providers for such databases : Microsoft and the [IANA](https://www.iana.org/time-zones){:rel="nofollow"}.
-The IANA Time zone database repository is [publicly available](https://github.com/eggert/tz){:rel="nofollow"}.
+critical systems. There are two main providers for such databases : Microsoft and the [IANA](https://www.iana.org/time-zones).
+The IANA Time zone database repository is [publicly available](https://github.com/eggert/tz).
 
-Java natively ships with the new Time zone databases with each new JDK and provides a tool to update them: the [TZUpdater](https://www.oracle.com/technetwork/java/javase/downloads/tzupdater-download-513681.html){:rel="nofollow"}.
-As for JavaScript, you will have to handle them manually or with a [specialized package](https://www.npmjs.com/package/geo-tz){:rel="nofollow"}.
+Java natively ships with the new Time zone databases with each new JDK and provides a tool to update them: the [TZUpdater](https://www.oracle.com/technetwork/java/javase/downloads/tzupdater-download-513681.html).
+As for JavaScript, you will have to handle them manually or with a [specialized package](https://www.npmjs.com/package/geo-tz).
 
 Time zone databases are very geopolitical and change on a regular basis and sometimes unpredictably. For instance, since
 2012 DSTs or Daylight Saving Times are suspended in Morocco during the Ramadan. This makes date and time projections in
@@ -113,7 +113,7 @@ the previous section, there can be more than two shifts per year.
 Leap years do not happen every four years; if the year can be divided by 100, the year is non leap unless the year can
 be divided by 400. 2000 was a leap year, 2100 will not be.
 
-The 29th of December 2011, the Samoa Islands decided to cross the [International Date Line](https://www.timeanddate.com/time/dateline.html){:rel="nofollow"}.
+The 29th of December 2011, the Samoa Islands decided to cross the [International Date Line](https://www.timeanddate.com/time/dateline.html).
 Because of that full day skip, the 30th of December 2011 does not exist in the Samoa Islands!
 
 The implementation of the Date object in JavaScript is chaotic and inconsistent across browsers. Dates before Epoch are

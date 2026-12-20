@@ -7,7 +7,7 @@ By Jonathan Barbin, Senior PHP Engineer @ ekino
 
 ## About Redis
 
-[Redis](https://redis.io/){:rel="nofollow"} is the most popular in-memory data structure storage solution. It supports
+[Redis](https://redis.io/) is the most popular in-memory data structure storage solution. It supports
 many data structure types, simplifies disaster recovery, transactional workloads and even has a built-in Lua engine!
 Relational database management systems implement similar features, but can they do it in-memory?
 
@@ -30,7 +30,7 @@ command consists of a verb and one or more arguments and transactions can contai
 
 ## Data structures
 
-This is not an exhaustive list. There are lots of data structures in Redis. We encourage you to explore [its commands](https://redis.io/docs/latest/commands/){:rel="nofollow"}
+This is not an exhaustive list. There are lots of data structures in Redis. We encourage you to explore [its commands](https://redis.io/docs/latest/commands/)
 in search of inspiration for your next big thing.
 
 - Strings: The staple of key-value databases. It contains a string. You can store a serialized object smaller than 512MB
@@ -44,7 +44,7 @@ in search of inspiration for your next big thing.
 
 ## Redis Streams
 
-[Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/){:rel="nofollow"} is technically a queuing
+[Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) is technically a queuing
 service. Messages appended to a Stream can be consumed at other end. Streams are append-only and messages do not accept
 updates once appended. Each message is given a unique identifier consisting of a timestamp and an internal counter. This
 is useful for real-time workloads.
@@ -53,7 +53,7 @@ The unique identifier is customizable, although we do not advise doing so unless
 Messages are sorted lexicographically using this unique identifier. Each Streams message follows the Hash data type: it
 contains a collection of key-value pairs.
 
-Internally, Redis optimizes data storage using a variant of [Radix Trees](https://en.wikipedia.org/wiki/Radix_tree){:rel="nofollow"}.
+Internally, Redis optimizes data storage using a variant of [Radix Trees](https://en.wikipedia.org/wiki/Radix_tree).
 It relies on the structure of key identifiers to best compress data. This makes index building much faster and lookups
 benefit from better performance as well, all of which scales with the workload. Due to the implementation of Radix Trees
 in Redis, shorter keys are queried faster because they are faster to find.
@@ -69,4 +69,4 @@ when architecting your service: Redis is ultimately a fronting layer to an expen
 
 The code is source-available, but the license requires the service not to be repackaged and resold by a third party. This could
 go the way of Elasticsearch which was forked to OpenSearch when its license changed. There are Redis competitors that
-could claim this space, such as [Garnet](https://microsoft.github.io/garnet/){:rel="nofollow"}.
+could claim this space, such as [Garnet](https://microsoft.github.io/garnet/).

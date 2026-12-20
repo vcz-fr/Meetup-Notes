@@ -3,8 +3,8 @@ categories: ["meetups/afup-bdx"]
 title: "One monolith, multiple microservices"
 ---
 
-By [Julien Vitte](https://twitter.com/pitchart){:rel="nofollow"}, Tech Lead @ Inside Group  
-[Slides](https://pitchart.github.io/modular-monolith-vs-microservices){:rel="nofollow"}
+By [Julien Vitte](https://twitter.com/pitchart), Tech Lead @ Inside Group  
+[Slides](https://pitchart.github.io/modular-monolith-vs-microservices)
 
 ## Introduction
 
@@ -20,7 +20,7 @@ microservices?
 ## Modular monolith
 
 ![The different classes of application architectures](/assets/global/2020-05-19_One-monolith-multiple-microservices/monolith-vs-microservices.jpg)  
-The different classes of application architectures, credits: [Simon Brown](https://www.youtube.com/watch?v=5OjqD-ow8GE){:rel="nofollow"}
+The different classes of application architectures, credits: [Simon Brown](https://www.youtube.com/watch?v=5OjqD-ow8GE)
 
 Any project can be classified in one of the following categories:
 
@@ -43,7 +43,7 @@ complexity", developers should be concerned about its quantity in a project.
 Another element that goes hand in hand with complexity is the coupling between the different modules of an application,
 which scales superlinearly -faster than linearly- with the number of components.
 
-All of this led Simon Brown to define [The C4 model for visualizing software architecture](https://c4model.com/){:rel="nofollow"}.
+All of this led Simon Brown to define [The C4 model for visualizing software architecture](https://c4model.com/).
 This model proposes to divide a project into four levels of detail:
 
 1. Context: the ecosystem surrounding the project;
@@ -87,7 +87,7 @@ abstract class MicroServiceKernel extends Kernel
 // Code example extracted from the meetup slides
 ```
 
-If you wish to make communication more efficient between your modular monolith components, you could use the [Symfony Messenger Component](https://symfony.com/doc/current/components/messenger.html){:rel="nofollow"}
+If you wish to make communication more efficient between your modular monolith components, you could use the [Symfony Messenger Component](https://symfony.com/doc/current/components/messenger.html)
 and its message queues to specify which applications are allowed to send and receive messages to which application.
 
 ## DDD
@@ -101,15 +101,15 @@ contexts. For instance, a postal address can be changed on a user profile or in 
 ## Tests
 
 ![A pipeline execution on a modular monolith PHP application](/assets/global/2020-05-19_One-monolith-multiple-microservices/pipeline.png)  
-A pipeline execution on a modular monolith PHP application, credits: [Meetup slides](https://pitchart.github.io/modular-monolith-vs-microservices/#/6){:rel="nofollow"}
+A pipeline execution on a modular monolith PHP application, credits: [Meetup slides](https://pitchart.github.io/modular-monolith-vs-microservices/#/6)
 
 The modular monolith approach allows developers to scale their CI/CD chain: each Container -see paragraph on the C4 model
 above- can be isolated, tested, built and deployed in parallel.
 
-It is even possible to run Architecture tests with tools like [j6s/phparch](https://github.com/j6s/phparch){:rel="nofollow"}.
+It is even possible to run Architecture tests with tools like [j6s/phparch](https://github.com/j6s/phparch).
 These tests define and validate a software architecture by enforcing design rules thanks to inclusive and exclusive
 dependency definitions. In other words, it becomes possible to state which category of components should be called or
-not called by which. The definition of the rules uses a [fluent API](https://en.wikipedia.org/wiki/Fluent_interface){:rel="nofollow"}
+not called by which. The definition of the rules uses a [fluent API](https://en.wikipedia.org/wiki/Fluent_interface)
 in j6s/phparch to make them easier to write and read back.
 
 ## Questions and Answers

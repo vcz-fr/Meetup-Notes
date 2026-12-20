@@ -3,9 +3,9 @@ categories: ["meetups/bdx-io"]
 title: "Webhooks: Not as trivial as it may seem"
 ---
 
-By [Guillaume Laforge](https://twitter.com/glaforge){:rel="nofollow"}, Developer advocate @ Google  
-[Video \[FR\]](https://www.youtube.com/watch?v=DRf7-dmhNHA){:rel="nofollow"} - [Slides](https://speakerdeck.com/glaforge/implementing-webhooks-not-as-trivial-as-it-may-seem){:rel="nofollow"} -
-[Blog post](https://glaforge.appspot.com/article/implementing-webhooks-not-as-trivial-as-it-may-seem){:rel="nofollow"}
+By [Guillaume Laforge](https://twitter.com/glaforge), Developer advocate @ Google  
+[Video \[FR\]](https://www.youtube.com/watch?v=DRf7-dmhNHA) - [Slides](https://speakerdeck.com/glaforge/implementing-webhooks-not-as-trivial-as-it-may-seem) -
+[Blog post](https://glaforge.appspot.com/article/implementing-webhooks-not-as-trivial-as-it-may-seem)
 
 ## Webhooks
 
@@ -22,7 +22,7 @@ Nonetheless, scalability can become a real issue from the caller and the callee 
 requests to send for their own good and webhook might become an inefficient way to communicate whereas callees do not
 have much control over the applications that send requests to their endpoints. For instance, GitHub exposes many events
 so following active repositories through webhooks may cause slowness in your systems. If you have to debug or implement
-webhooks based systems, you can use [RequestBin](https://requestbin.net/){:rel="nofollow"} by [Pipedream](https://pipedream.com/){:rel="nofollow"}
+webhooks based systems, you can use [RequestBin](https://requestbin.net/) by [Pipedream](https://pipedream.com/)
 to create temporary endpoints that will receive your event contents.
 
 ## Implementation

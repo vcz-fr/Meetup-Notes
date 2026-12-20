@@ -3,11 +3,11 @@ categories: ["meetups/okiwi"]
 title: "You know nothing about Software Quality, Jon Snow, CTO at WhiteWalkerConsulting"
 ---
 
-By [Arthur Magne](https://twitter.com/ArthurMagne){:rel="nofollow"}, CTO and Co-founder @ ProMyze  
+By [Arthur Magne](https://twitter.com/ArthurMagne), CTO and Co-founder @ ProMyze  
 [Slides (PDF, 3.2 MB)](/assets/slides/2019-04-16_You-know-nothing-software-quality/slides.pdf) - [Slides (PPTX, 21 MB)](/assets/slides/2019-04-16_You-know-nothing-software-quality/slides.pptx) -
-[Video \[FR\]](https://www.youtube.com/watch?v=oWjU6HupA4k){:rel="nofollow"}
+[Video \[FR\]](https://www.youtube.com/watch?v=oWjU6HupA4k)
 
-Special thanks to the speaker [Arthur Magne](https://twitter.com/ArthurMagne){:rel="nofollow"} who provided the slides
+Special thanks to the speaker [Arthur Magne](https://twitter.com/ArthurMagne) who provided the slides
 after the presentation.
 
 ## On Software Craftsmanship
@@ -15,8 +15,8 @@ after the presentation.
 Software Craftsmanship is a philosophy set on the principle of continuous improvement applied to IT. Refer to the [Software Craftsmanship introduction](/meetups/okiwi/2019/03/19/Software-craftsmanship-back-to-basics) for an in-depth explanation of that philosophy.
 
 One of the key concepts of Software Craftsmanship is the community. This concept evolved drastically for developers
-during the last ten years with a shift from mostly online sharing to Groups such as [Okiwi](https://okiwi.org/){:rel="nofollow"},
-Meetups, Brown Bag Lunches, Coding Dojos and entire conferences like the [BDX I/O](https://www.bdx.io/){:rel="nofollow"}.
+during the last ten years with a shift from mostly online sharing to Groups such as [Okiwi](https://okiwi.org/),
+Meetups, Brown Bag Lunches, Coding Dojos and entire conferences like the [BDX I/O](https://www.bdx.io/).
 
 Software development is not just defined by a set of people writing lines of code. This step is preceded and followed
 by a list of decisions that will ease future maintenance, if applicable. Developers are constantly reading software thus
@@ -33,7 +33,7 @@ architecture), reading and attending presentations, etc.
 ## Tests
 ### General recommendations
 
-Carefully follow the [Test Pyramid](https://testpyramid.com/){:rel="nofollow"}: start with a large base of relevant Unit
+Carefully follow the [Test Pyramid](https://testpyramid.com/): start with a large base of relevant Unit
 tests, then a smaller count of Integration tests and optionally a sufficient number of End-to-End tests. Unit tests are
 fast and cheap so you should have as much as you can. If your Integration or End-to-End tests fail, add new underlying
 tests so that you will detect the error faster next time.
@@ -55,8 +55,8 @@ less block, one operator change, a condition swap, etc. Run the same tests on ea
 mutant is considered "killed". If one mutant survives then the mutation has not been detected, which means that the
 tests are not strong enough to capture behavioral changes.
 
-In JavaScript, you can use [Stryker](https://stryker-mutator.io/){:rel="nofollow"} to run Mutation tests. It is very
-difficult to configure but works very well. An Awesome list dedicated to Mutation testing is available at [theofidry/awesome-mutation-testing](https://github.com/theofidry/awesome-mutation-testing){:rel="nofollow"}.
+In JavaScript, you can use [Stryker](https://stryker-mutator.io/) to run Mutation tests. It is very
+difficult to configure but works very well. An Awesome list dedicated to Mutation testing is available at [theofidry/awesome-mutation-testing](https://github.com/theofidry/awesome-mutation-testing).
 
 Beware: Mutation testing is **very** expensive. The number of mutations to test increases with the size of your code.
 Since your tests also increase over time, that means that Mutation testing time increases quadratically at best. It is
@@ -68,21 +68,21 @@ recommended to use this technique occasionally, on critical code and during a Co
 
 You never need to comment everything as long as your code is clear.
 
-> Good read: [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882){:rel="nofollow"},
+> Good read: [Clean Code: A Handbook of Agile Software Craftsmanship](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882),
 > by Robert C. Martin.
 
 The number of code smells is positively correlated with the number of bugs in your application. There are tools that can
-detect such issues such as your favorite linter or [SonarQube](https://www.sonarqube.org/){:rel="nofollow"}. Used
+detect such issues such as your favorite linter or [SonarQube](https://www.sonarqube.org/). Used
 correctly, their reports help technical teams identifying issues and solving errors before they happen, reducing
 maintenance costs for companies and future developers.
 
-> Good read: [The Developer coefficient (study)](https://stripe.com/reports/developer-coefficient-2018){:rel="nofollow"},
+> Good read: [The Developer coefficient (study)](https://stripe.com/reports/developer-coefficient-2018),
 > by Stripe and Harris Poll, September 2018.
 
 ### Bugs and debt
 
 Sometimes, the correction of an issue may necessitate the correction of another issue if not more. Living with legacy
-code may have a disastrous impact on developers such as skill or motivation loss. This situation can be related to the [Boiling Frog metaphor](https://en.wikipedia.org/wiki/Boiling_frog){:rel="nofollow"}.
+code may have a disastrous impact on developers such as skill or motivation loss. This situation can be related to the [Boiling Frog metaphor](https://en.wikipedia.org/wiki/Boiling_frog).
 
 It is normal for technical debt to evolve with time. Sometimes, you have to make concessions for some piece of software
 to be ready sooner. Keep in mind that, much like an actual loan, technical debt must be repaid as soon as possible and
@@ -100,11 +100,11 @@ often see the end result but not the investment to reach it and may not be up to
 practices. Development teams are considered like black boxes that produce software. From the outside, the following
 indicators are available: Time, Cost and Scope. Each of these indicators has an influence on the product quality.
 
-> Good read: [Monkey User: Tech Debt](https://www.monkeyuser.com/2018/tech-debt/){:rel="nofollow"}
+> Good read: [Monkey User: Tech Debt](https://www.monkeyuser.com/2018/tech-debt/)
 
 Technical debt can become a real blocker for companies; it can slow down development to a crawl and developers that do
 something about it are slower, may have no impact on the code base and may even get scolded because they contribute less
-functional value. In contrast, defining objectives based on metrics can be very dangerous as [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law){:rel="nofollow"}
+functional value. In contrast, defining objectives based on metrics can be very dangerous as [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law)
 formulated _"Any observed statistical regularity will tend to collapse once pressure is placed upon it for control
 purposes."_
 

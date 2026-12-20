@@ -3,9 +3,9 @@ categories: ["meetups/bdx-io"]
 title: "Lazy Loading: Boost your Angular applications"
 ---
 
-By [Damien Riccio](https://twitter.com/damienriccio){:rel="nofollow"}, Developer @ 4SH  
-By [Elian Oriou](https://twitter.com/eoriou){:rel="nofollow"}, Tech Lead @ 4SH  
-[Video \[FR\]](https://www.youtube.com/watch?v=DWZWWeJDwCw){:rel="nofollow"}
+By [Damien Riccio](https://twitter.com/damienriccio), Developer @ 4SH  
+By [Elian Oriou](https://twitter.com/eoriou), Tech Lead @ 4SH  
+[Video \[FR\]](https://www.youtube.com/watch?v=DWZWWeJDwCw)
 
 ## A scenario
 
@@ -60,8 +60,8 @@ app. As soon as there are Lazy Loaded components, each one is packed with an ind
 required dependencies for the component. That is why the same dependency may appear multiple times in the same
 application.
 
-Fortunately, Angular offers a syntax allowing you to fine-tune the loading behavior of a module: the static functions [forRoot](https://angular.io/api/router/RouterModule#forRoot){:rel="nofollow"}
-and [forChild](https://angular.io/api/router/RouterModule#forChild){:rel="nofollow"}, which both return [ModuleWithProviders](https://angular.io/api/core/ModuleWithProviders){:rel="nofollow"}.
+Fortunately, Angular offers a syntax allowing you to fine-tune the loading behavior of a module: the static functions [forRoot](https://angular.io/api/router/RouterModule#forRoot)
+and [forChild](https://angular.io/api/router/RouterModule#forChild), which both return [ModuleWithProviders](https://angular.io/api/core/ModuleWithProviders).
 
 ## Better practices
 
@@ -69,9 +69,9 @@ Modules loaded lazily are great for performance but what if we could go further 
 all or loading them just before they are needed? Both of these are actually possible.
 
 To avoid loading an unnecessary module, you could use the concept of Guards, which would execute a predicate determining
-if a module ought to be loaded or not in an application. Typically, we use the [CanActivate](https://angular.io/api/router/CanActivate){:rel="nofollow"}
+if a module ought to be loaded or not in an application. Typically, we use the [CanActivate](https://angular.io/api/router/CanActivate)
 guard when an application is statically loaded to decide whether a component should be loaded in memory or not. Here, we
-want to prevent the component from being loaded at all, which can be accomplished with the usage of the [CanLoad](https://angular.io/api/router/CanLoad){:rel="nofollow"}
+want to prevent the component from being loaded at all, which can be accomplished with the usage of the [CanLoad](https://angular.io/api/router/CanLoad)
 guard instead. The implementation only slightly differs but the result is much more convincing.
 
 Now, if your modules are heavy, even in case they are lazily loaded, this can cause a bad user experience. By default,
@@ -79,9 +79,9 @@ Angular does not interfere with loading strategies; it does not define any. This
 modules that are not subjected to load guards, described in the previous paragraph. The result is transparent for the
 final user, as unused network and computational capacity will be employed to download modules in the background. In
 other words, the experience should not be altered significantly and the application will feel snappier. To make this
-change, in the [ExtraOptions](https://angular.io/api/router/ExtraOptions#preloadingStrategy){:rel="nofollow"} of the
-forRoot static function, you must set the preloading strategy to [PreloadAllModules](https://angular.io/api/router/PreloadAllModules){:rel="nofollow"}
-instead of [NoPreloading](https://angular.io/api/router/NoPreloading){:rel="nofollow"}, which is the default.
+change, in the [ExtraOptions](https://angular.io/api/router/ExtraOptions#preloadingStrategy) of the
+forRoot static function, you must set the preloading strategy to [PreloadAllModules](https://angular.io/api/router/PreloadAllModules)
+instead of [NoPreloading](https://angular.io/api/router/NoPreloading), which is the default.
 
 ```js
 RouterModule.forRoot(ROUTES, {preloadingStrategy: PreloadAllModules})
@@ -91,7 +91,7 @@ RouterModule.forRoot(ROUTES, {preloadingStrategy: PreloadAllModules})
 
 The `forRoot` and `forChild` syntax can get very verbose and make tree shaking less efficient and bloat your
 applications. To avoid this, it is possible to indicate to injectable services, right from the `@Injectable` decorator,
-in which other components it will be injected by using the [providedIn](https://angular.io/api/core/Injectable#providedIn){:rel="nofollow"}
+in which other components it will be injected by using the [providedIn](https://angular.io/api/core/Injectable#providedIn)
 parameter.
 
 Tree shaking can now safely remove the injectable from the injector as it is now provided to a defined set of modules.

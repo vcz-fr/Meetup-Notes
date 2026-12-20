@@ -3,8 +3,8 @@ categories: ["meetups/bdx-js"]
 title: "Monorepo and JavaScript: discovering Nx"
 ---
 
-By [Frédéric Hémery](https://twitter.com/FredericHemery){:rel="nofollow"}, Front tech lead @ Betclic  
-[Video \[FR\]](https://www.youtube.com/watch?v=mrlxUNlgJQU){:rel="nofollow"}
+By [Frédéric Hémery](https://twitter.com/FredericHemery), Front tech lead @ Betclic  
+[Video \[FR\]](https://www.youtube.com/watch?v=mrlxUNlgJQU)
 
 ## Introduction
 
@@ -32,12 +32,12 @@ This strategy brings notable advantages:
 
 ## Nx
 
-[Nx](https://nx.dev/){:rel="nofollow"} is a collection of extensible tools for managing monorepos. It supports an ever
+[Nx](https://nx.dev/) is a collection of extensible tools for managing monorepos. It supports an ever
 increasing list of projects and frameworks such as Angular, React, Node.js, WebComponents, NestJS, Next.js as ExpressJS.
-The integration of these projects is maintained by ex-Googlers from the Angular team, under the lead of [Nrwl](https://nrwl.io/){:rel="nofollow"}.
+The integration of these projects is maintained by ex-Googlers from the Angular team, under the lead of [Nrwl](https://nrwl.io/).
 
-Based on [Angular Schematics](https://angular.io/guide/schematics){:rel="nofollow"}, which has been released with
-Angular 6 -[Release announcement](https://blog.angular.io/version-6-of-angular-now-available-cc56b0efa7a4){:rel="nofollow"}-,
+Based on [Angular Schematics](https://angular.io/guide/schematics), which has been released with
+Angular 6 -[Release announcement](https://blog.angular.io/version-6-of-angular-now-available-cc56b0efa7a4)-,
 Nx can perform complex instructions on a set of files.
 
 This tool comes with two interfaces: a CLI and the Nx console. Both make it possible to consult the project dependency
@@ -47,7 +47,7 @@ and test times and is more effective the more the project is divided into compon
 also key to the parallel execution of project-scoped commands.
 
 To get even faster, Nx caches some computations to avoid re-executing large workloads. This concept has also been taken
-to the Cloud with [Nx Cloud](https://nx.app/){:rel="nofollow"}. This solution made for teams and CI environments
+to the Cloud with [Nx Cloud](https://nx.app/). This solution made for teams and CI environments
 increments on the idea of caching large computations: the output of a command should be deterministic based on the code
 and the dependencies of a project. As such, NxCloud keeps a record of both so that if multiple developers or a CI system
 execute the same command with the same inputs, the command is run only once.
@@ -64,5 +64,5 @@ Migrating a project to Nx is as simple as respecting its file tree structure.
 
 ### Is it possible to execute commands at the file granularity?
 
-No. To obtain a similar effect, it is possible to use [lint-staged](https://github.com/okonet/lint-staged){:rel="nofollow"}
+No. To obtain a similar effect, it is possible to use [lint-staged](https://github.com/okonet/lint-staged)
 or to divide libraries enough so that changes represent a larger part of their codebase.

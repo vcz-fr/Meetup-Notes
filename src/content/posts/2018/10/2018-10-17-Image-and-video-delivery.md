@@ -3,19 +3,19 @@ categories: ["meetups/bdx-js"]
 title: "Delivering beautiful and fast images and video"
 ---
 
-By [Doug Sillars](https://twitter.com/dougsillars){:rel="nofollow"}, Freelance Developer - [Personal website](https://dougsillars.com/){:rel="nofollow"}
+By [Doug Sillars](https://twitter.com/dougsillars), Freelance Developer - [Personal website](https://dougsillars.com/)
 
 ## Introduction
 
-In the domain of Web performance, the best free developer tools you can find in the market are [Lighthouse](https://developers.google.com/web/tools/lighthouse/){:rel="nofollow"}
-and [WebPageTest.org](https://www.webpagetest.org/){:rel="nofollow"}.
+In the domain of Web performance, the best free developer tools you can find in the market are [Lighthouse](https://developers.google.com/web/tools/lighthouse/)
+and [WebPageTest.org](https://www.webpagetest.org/).
 
-[Cloudinary](https://cloudinary.com/){:rel="nofollow"} is a good tool if you wish to resize or apply filters to images
+[Cloudinary](https://cloudinary.com/) is a good tool if you wish to resize or apply filters to images
 and videos! Its free tier gives a large head start to individuals and small businesses.
 
 ## Working with images
 
-A few months ago, Google released [Butteraugli](https://github.com/google/butteraugli){:rel="nofollow"}. This tool
+A few months ago, Google released [Butteraugli](https://github.com/google/butteraugli). This tool
 analyzes the psychovisual similarity of images in order, for example, to choose the absolute best quality when compressing
 an image. The structural similarity is a number that relates to how close two images look like for our psychovisual
 systems.
@@ -26,7 +26,7 @@ compression, never forget about cropping and resizing your images to serve just 
 users. Remember that reducing your image dimensions by a factor of two divides the number of pixels by a factor of four,
 which can vastly reduce the size of your original image!
 
-The ["srcset" attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#attr-srcset){:rel="nofollow"} can
+The ["srcset" attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#attr-srcset) can
 help you when you need to serve responsive images, i.e. when you would like to serve the image that fits the viewport
 the most. That way, the same HTML can expose different images depending on your screen resolution!
 

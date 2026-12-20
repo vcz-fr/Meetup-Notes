@@ -5,7 +5,7 @@ title: "Backend for Frontend and Redux, explained from scratch"
 
 ## Backend for Frontend: A tailor-made API
 By Pierre Trollé, Core React developer @ ManoMano  
-[Blog Post](https://blog.octo.com/les-indispensables-dun-projet-frontend-un-backend-for-frontend-une-api-sur-mesure/){:rel="nofollow"}
+[Blog Post](https://blog.octo.com/les-indispensables-dun-projet-frontend-un-backend-for-frontend-une-api-sur-mesure/)
 
 ### Gist
 
@@ -47,7 +47,7 @@ The BFF layer can regroup aggregations and simple tasks but will more often than
 responses.
 
 ## I never understood Redux; I'll rewrite it!
-By [Florian Kauder](https://twitter.com/aamulumi){:rel="nofollow"}, Co-Founder @ KBDev  
+By [Florian Kauder](https://twitter.com/aamulumi), Co-Founder @ KBDev  
 
 ### Redux
 

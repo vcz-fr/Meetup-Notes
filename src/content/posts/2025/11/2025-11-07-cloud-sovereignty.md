@@ -42,10 +42,10 @@ hyperscalers for their unfathomable amount of connected computing resources.
 
 A **Platform as a Service** provider is a service model where users provision a managed bundled application such as a
 database or container orchestration service. PaaS providers are designed for developers to reduce the complexity of
-managing their application platform. [Upsun](https://upsun.com){:rel="nofollow"} (formerly platform.sh), [Scalingo](https://scalingo.com){:rel="nofollow"},
-[Clever Cloud](https://www.clever.cloud){:rel="nofollow"}, [Heroku](https://www.heroku.com){:rel="nofollow"} and some of
-the hyperscaler offers such as [Google App Engine](https://cloud.google.com/appengine){:rel="nofollow"} and [AWS Elastic
-Beanstalk](https://aws.amazon.com/elasticbeanstalk/){:rel="nofollow"} are examples of PaaS providers.
+managing their application platform. [Upsun](https://upsun.com) (formerly platform.sh), [Scalingo](https://scalingo.com),
+[Clever Cloud](https://www.clever.cloud), [Heroku](https://www.heroku.com) and some of
+the hyperscaler offers such as [Google App Engine](https://cloud.google.com/appengine) and [AWS Elastic
+Beanstalk](https://aws.amazon.com/elasticbeanstalk/) are examples of PaaS providers.
 
 ## Complex constructs
 
@@ -69,9 +69,9 @@ and can also be used for scenarios of rapid datacenter exits.
 connectivity. For critical workloads, this ensures they or the control plane cannot phone home nor be accessed from outside
 their designated network area. Such installations usually respond to strict technical requirements. Air-gapped being a
 flavor, all the different Cloud offerings are technically achievable; [_Clever Cloud
-AirGap_](https://www.clever.cloud/clever-cloud-airgap/){:rel="nofollow"} provides a software-only solution, [_Google
-Distributed Cloud air-gapped_](https://cloud.google.com/distributed-cloud-air-gapped){:rel="nofollow"} brings _Google
-Cloud Platform_ anywhere and [Clarence](https://clarence-cloud.com){:rel="nofollow"} is a _Google Cloud Platform_
+AirGap_](https://www.clever.cloud/clever-cloud-airgap/) provides a software-only solution, [_Google
+Distributed Cloud air-gapped_](https://cloud.google.com/distributed-cloud-air-gapped) brings _Google
+Cloud Platform_ anywhere and [Clarence](https://clarence-cloud.com) is a _Google Cloud Platform_
 control plane operated by Proximus and LuxConnect, a Belgian and a Luxembourgish IT actor.
 
 **Confidential Computing** is a relatively new offering whose goal is to encrypt data not only at rest and during
@@ -81,7 +81,7 @@ variants with different properties: Confidential VMs and Secure Enclaves.
 
 **Local Controls** is a new offering that addresses one of the most common issues with the public Cloud; providers
 encrypt data with keys they possess. Local Controls is about separating the computing resources of the Cloud from the
-source of trust —encryption primitives— into two separate administrative entities. [S3NS](https://www.s3ns.io/en/offers/local-controls-by-S3NS){:rel="nofollow"},
+source of trust —encryption primitives— into two separate administrative entities. [S3NS](https://www.s3ns.io/en/offers/local-controls-by-S3NS),
 for instance, combines the _Google Cloud Platform_ control plane with the _Thales CipherTrust Data Security Platform_
 source of trust.
 
@@ -90,9 +90,9 @@ governance of the solution is guaranteed to be local and it is certified to run 
 regulations of the same jurisdiction. Unfortunately, all is not perfect as the first solutions to have achieved this
 certification are derived from hyperscaler control planes:
 
-- [Bleu](https://www.bleucloud.fr){:rel="nofollow"} is a collaboration between Capgemini and Orange offering Azure and
+- [Bleu](https://www.bleucloud.fr) is a collaboration between Capgemini and Orange offering Azure and
   other Microsoft services in a trusted environment;
-- [PREMI3NS](https://www.s3ns.io/en/offres/premi3ns-trusted-cloud){:rel="nofollow"} is the _Trusted Cloud_ version of
+- [PREMI3NS](https://www.s3ns.io/en/offres/premi3ns-trusted-cloud) is the _Trusted Cloud_ version of
   S3NS. It too runs the _Google Cloud Platform_ control plane.
 
 This leads to legal complexities due to the provenance of the control plane, both technical and governance-related. To
@@ -109,8 +109,8 @@ a two-week lag to a release in their environment. This lag is not specific to _T
 observe it in "Sovereign" or "Federal" installations managed by public Cloud Service Providers. What is new with
 _Trusted Cloud_ is the control plane source code access from local actors!
 
-There have been attempts to create **European Cloud** providers such as [Gaia-X](https://gaia-x.eu){:rel="nofollow"},
-OVHcloud, [AWS European Sovereign Cloud](https://aws.eu){:rel="nofollow"} and SAP, but they do not fall under any
+There have been attempts to create **European Cloud** providers such as [Gaia-X](https://gaia-x.eu),
+OVHcloud, [AWS European Sovereign Cloud](https://aws.eu) and SAP, but they do not fall under any
 official classification. Gaia-X, for instance, does not aim to be a provider anymore but a "framework" while AWS
 European Sovereign Cloud is a locally governed entity of _Amazon Web Services_ running in Germany separately from other _Amazon Web Services_ Regions but still owned by a US
 company, which is not perfectly sovereign.
@@ -118,8 +118,8 @@ company, which is not perfectly sovereign.
 ## SecNumCloud 3.2
 
 Certain states created their regulatory frameworks and requirement specifications. In France, the government agency in
-charge of cybersecurity, [ANSSI](https://cyber.gouv.fr){:rel="nofollow"}, manages a [collection of regulatory
-frameworks](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/comprendre-levaluation-de-securite/qualification-de-produit-et-services/referentiels-qualification/){:rel="nofollow"}
+charge of cybersecurity, [ANSSI](https://cyber.gouv.fr), manages a [collection of regulatory
+frameworks](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/comprendre-levaluation-de-securite/qualification-de-produit-et-services/referentiels-qualification/)
 related to information systems.
 
 Regarding SecNumCloud 3.2, the approval process follows six major steps:
@@ -132,7 +132,7 @@ Regarding SecNumCloud 3.2, the approval process follows six major steps:
 6. Renewal: partially each year, complete requalification every three years
 
 Not everything needs to get qualified for SecNumCloud, only IT products and services. The end-to-end qualification may
-not even be necessary in certain cases. For instance, [Whaller](https://whaller.com/en/){:rel="nofollow"} has been
+not even be necessary in certain cases. For instance, [Whaller](https://whaller.com/en/) has been
 qualified "by composition" because the software passed the Qualification step and the underlying hosting provider is
 qualified as well.
 

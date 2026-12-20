@@ -5,7 +5,7 @@ title: "Extensible architecture with Laravel"
 
 ## Extensible architecture with Laravel
 
-By [Marty Lamoureux](https://twitter.com/martylamoureux){:rel="nofollow"}, CTO & Co-Founder @ DynamicScreen
+By [Marty Lamoureux](https://twitter.com/martylamoureux), CTO & Co-Founder @ DynamicScreen
 
 ### Extensibility
 
@@ -87,11 +87,11 @@ extensions are present at the same time. This method helps avoiding regressions.
 
 ## Laradock: a full PHP development environment for Docker
 
-By [Julien Vitte](https://twitter.com/pitchart){:rel="nofollow"}, Lead Web Developer @ InsideGroup
+By [Julien Vitte](https://twitter.com/pitchart), Lead Web Developer @ InsideGroup
 
 ### Presentation
 
-[Laradock](https://laradock.io/){:rel="nofollow"} is a set of preconfigured Docker containers using Docker and
+[Laradock](https://laradock.io/) is a set of preconfigured Docker containers using Docker and
 Docker-compose, preferably with Linux.
 
 The Quick start is very straight-forward:

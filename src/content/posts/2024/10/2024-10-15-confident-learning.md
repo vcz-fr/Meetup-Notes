@@ -11,7 +11,7 @@ than the quality of input. Why are inputs not always as good? Human error, ambig
 
 ### Confident Learning
 
-There are solutions to noisy data. According to [this survey](https://github.com/songhwanjun/Awesome-Noisy-Labels){:rel="nofollow"},
+There are solutions to noisy data. According to [this survey](https://github.com/songhwanjun/Awesome-Noisy-Labels),
 there are two main approaches:
 
 - Cleaning the data, applying rank pruning;
@@ -23,7 +23,7 @@ uniform errors and does not require identified labels! While this seems too good
 implements techniques like pruning via the confusion matrix, counting to remove or penalize untrustworthy data from
 every class and ranking.
 
-> In Python, use [cleanlab](https://pypi.org/project/cleanlab/){:rel="nofollow"} to test dataset cleaning techniques.
+> In Python, use [cleanlab](https://pypi.org/project/cleanlab/) to test dataset cleaning techniques.
 
 Datalab can find duplicates, non-independent or identically distributed data (iid) and duplicates between the training
 and test sets. If an error is reported, immediately check the test set in priority. Training sets outliers will not pass
@@ -64,7 +64,7 @@ We also distinguish four steps in a modular pipeline: pre-retrieval / indexation
 generation. We will explore techniques for each of these steps.
 
 Before that, we posit that Graph RAG is a way to combine Graph data to vector data where the graph part represents a
-knowledge graph and the vector part are embeddings. The LLM could generate [Text2Cypher](https://github.com/neo4j-labs/text2cypher/){:rel="nofollow"}
+knowledge graph and the vector part are embeddings. The LLM could generate [Text2Cypher](https://github.com/neo4j-labs/text2cypher/)
 to query the knowledge graph and semantic search for the embeddings. In this sense, Graph RAG is a good way to add
 context to a prompt from its constituting elements.
 
@@ -109,7 +109,7 @@ databases, knowledge becomes a living organism and outputs can be validated. Vec
 while graph databases store the reasoning!
 
 Last but not least, how can these complex pipelines be tested? If they are indeed modular, each section can be tested
-independently. To play with the approach, try [Kotaemon](https://github.com/Cinnamon/kotaemon){:rel="nofollow"}.
+independently. To play with the approach, try [Kotaemon](https://github.com/Cinnamon/kotaemon).
 
 ### Questions and Answers
 #### Are there other ways to benchmark these pipelines? Are there limits?
@@ -130,7 +130,7 @@ other use cases, building its own RAG may be relevant.
 
 #### Is it better to use off-the-shelf chunking libraries or custom-made ones?
 
-Your strategy will depend on what you wish to achieve. In most cases, [LlamaIndex](https://docs.llamaindex.ai/en/stable/){:rel="nofollow"}
+Your strategy will depend on what you wish to achieve. In most cases, [LlamaIndex](https://docs.llamaindex.ai/en/stable/)
 is good enough. Furthermore, the chunking strategy for embeddings and knowledge graphs is tightly coupled to the
 prediction model.
 

@@ -37,7 +37,7 @@ and automation. Eddy followed a similar Individual Contributor to Manager path, 
 ### About management style
 
 Michael aspires to bringing support and help to his peers, to make them autonomous and independent. This takes time. To
-do so, he engages with managers to refine their role. In other words, he is aiming for the [Servant Leadership](https://en.wikipedia.org/wiki/Servant_leadership){:rel="nofollow"}
+do so, he engages with managers to refine their role. In other words, he is aiming for the [Servant Leadership](https://en.wikipedia.org/wiki/Servant_leadership)
 in his organizations, structuring it so that most decisions are taken at the operational level. This management style
 may not produce the same results in two different organizations, though.
 
@@ -49,7 +49,7 @@ praising his management style. One of the best validations.
 
 Here are some key messages:
 
-1. Everyone has [Impostor Syndrome](https://en.wikipedia.org/wiki/Impostor_syndrome){:rel="nofollow"};
+1. Everyone has [Impostor Syndrome](https://en.wikipedia.org/wiki/Impostor_syndrome);
 1. Manager roles are vague, so much so that it does not translate well from company to company. Managers build their
    responsibilities;
 1. Everything can be improved. And if you don't like something don't wait for someone else to do something about it, fix

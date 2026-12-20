@@ -6,7 +6,7 @@ title: "Flashlight from scratch"
 By Alexandre Moureaux, Mobile Performance Expert @ BAM  
 
 Why would anyone need to build their own performance testing tool? Some organizations are mature enough that their
-performance needs become very specific. [Lighthouse](https://developer.chrome.com/docs/lighthouse/){:rel="nofollow"} is
+performance needs become very specific. [Lighthouse](https://developer.chrome.com/docs/lighthouse/) is
 a tool of this space made by Google that analyzes web page performance over many aspects and computes a performance
 score for web and mobile. It is integrated within the Google Chrome dev tools and is a very capable and versatile
 testing utility.
@@ -36,16 +36,16 @@ on measured performance. Also mind the way the application run as debug mode is 
 How would you call a **lighthouse** that fits in a pocket? A flashlight!
 
 Lighthouse can be used on any website. Can we achieve the same on any Android app with an equivalent solution? First,
-you will need [Android Debug Bridge](https://developer.android.com/tools/adb){:rel="nofollow"} or _adb_ to communicate
+you will need [Android Debug Bridge](https://developer.android.com/tools/adb) or _adb_ to communicate
 with an Android phone over its debug interface. Android is based on Linux and has a shell on which we can execute
-commands such as [`top`](https://www.man7.org/linux/man-pages/man1/top.1.html){:rel="nofollow"}.
+commands such as [`top`](https://www.man7.org/linux/man-pages/man1/top.1.html).
 
 How can one estimate the power consumption of the JavaScript thread of React Native apps? By using the `-H` option
 of `top`, which shows threads. While this approach works, `top` is resource-heavy and even appears in the list if you
 increase the sampling rate. Its format is difficult to parse and there is a limit to the sampling rate.
 
 To get better results, we need to turn to its code in the Android Open Source Project to understand where `top` sources
-its data. The code can be searched at [https://cs.android.com/](https://cs.android.com/){:rel="nofollow"}. It turns out
+its data. The code can be searched at [https://cs.android.com/](https://cs.android.com/). It turns out
 `top` reads its data from `/proc/${process_id}/task`. Every app has one or multiple processes with each a process_id and
 to retrieve it you need the app identifier, which can be its package name, the bundle name, and so on.
 
@@ -57,21 +57,21 @@ thread including its name.
 
 By retrieving the information of all the threads in the app, we can find the one named `mqt_v_js` which represents the
 JavaScript thread of the React Native app and focus on its statistics. The meaning of each column in the `/stat` file is
-explained in [this documentation](https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html){:rel="nofollow"}. The 14th
+explained in [this documentation](https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html). The 14th
 and 15th columns are `utime` and `stime` and they represent the user time and the system time as measured in clock
 ticks. Added together, they represent the time the CPU spent on the app.
 
-To measure fps, use [`atrace`](https://perfetto.dev/docs/data-sources/atrace){:rel="nofollow"} which traces Android and
+To measure fps, use [`atrace`](https://perfetto.dev/docs/data-sources/atrace) which traces Android and
 app events. Its output can be used to build flame graphs as it returns the list of instructions and functions that run
 the creation of views in Android. One function stands out in particular: `Choreographer#doFrame`. This one triggers
 regularly and the difference between two invocations leads to believe that it is responsible for the app framerate. As a
 reminder, to achieve a stable 60 fps the app must be able to produce 60 frames every second evenly spread. The time
 allocated for one frame, also called "frame budget" is 1000ms / 60fps ≈ 16.67ms per frame.
 
-Introducing [Flashlight](https://flashlight.dev/){:rel="nofollow"}. Install this tool on your computer, plug your phone
+Introducing [Flashlight](https://flashlight.dev/). Install this tool on your computer, plug your phone
 and enable USB debugging to access it through `adb`. Run `flashlight measure` to start the service, auto-detect the app,
 play with it and watch the stats. End-to-end tests can be run with `flashlight test`. Flashlight can run on a CI/CD in a
-device farm and has a dashboard. For deterministic end-to-end test measurements, check out [Maestro](https://github.com/mobile-dev-inc/maestro){:rel="nofollow"}.
+device farm and has a dashboard. For deterministic end-to-end test measurements, check out [Maestro](https://github.com/mobile-dev-inc/maestro).
 
 Soon, Flashlight will show more measurements, support iOS and AI features.
 
@@ -97,4 +97,4 @@ Native apps.
 
 ### Can profiles be extracted as proper flame graphs?
 
-Use [Perfetto](https://perfetto.dev){:rel="nofollow"} with an atrace export.
+Use [Perfetto](https://perfetto.dev) with an atrace export.

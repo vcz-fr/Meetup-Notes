@@ -3,16 +3,16 @@ categories: ["meetups/afup-bdx"]
 title: "Making a living with Open Source"
 ---
 
-By [Mickaël Andrieu](https://twitter.com/mickael_andrieu){:rel="nofollow"}, Freelance - [Website](http://www.mickael-andrieu.com/){:rel="nofollow"}
+By [Mickaël Andrieu](https://twitter.com/mickael_andrieu), Freelance - [Website](http://www.mickael-andrieu.com/)
 
 By definition, a company that develops open source software can hardly sell it, since its sources are available and
 could very well be packaged by any third party or final user. Nevertheless, there are countless alternatives:
-- Launching services that share the base project ideas: Symfony does that with [Blackfire](https://blackfire.io/){:rel="nofollow"},
+- Launching services that share the base project ideas: Symfony does that with [Blackfire](https://blackfire.io/),
   their trainings and their certifications;
 - Offer integration or third party maintenance services;
 - Provide a marketplace and partnerships, like PrestaShop;
-- Have an Enterprise Edition with richer services. This solution is notably used by [Akeneo PIM](https://www.akeneo.com/){:rel="nofollow"}
-  with [Ask Franklin](https://www.akeneo.com/ask-franklin/){:rel="nofollow"}, formerly known as pim.ai and [Akeneo Onboarder](https://www.akeneo.com/akeneo-onboarder/){:rel="nofollow"}.
+- Have an Enterprise Edition with richer services. This solution is notably used by [Akeneo PIM](https://www.akeneo.com/)
+  with [Ask Franklin](https://www.akeneo.com/ask-franklin/), formerly known as pim.ai and [Akeneo Onboarder](https://www.akeneo.com/akeneo-onboarder/).
 
 Working by yourself with Open Source can have a meaningful impact in your life:
 - Opens doors: expertise, technical writing reviews, trainings;

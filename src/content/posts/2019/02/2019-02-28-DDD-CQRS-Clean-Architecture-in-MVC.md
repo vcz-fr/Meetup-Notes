@@ -3,8 +3,8 @@ categories: ["meetups/afup-bdx"]
 title: "DDD, CQ(R)S and Clean Architecture in an MVC framework"
 ---
 
-By [Julien Vitte](https://twitter.com/pitchart){:rel="nofollow"}, Lead Web Developer @ Inside Group  
-[Slides](https://pitchart.github.io/ddd-cqrs-mvc/){:rel="nofollow"}
+By [Julien Vitte](https://twitter.com/pitchart), Lead Web Developer @ Inside Group  
+[Slides](https://pitchart.github.io/ddd-cqrs-mvc/)
 
 ## Context
 
@@ -16,7 +16,7 @@ the frequent and fast delivery of high-value features.
 ## The theory
 ### Clean Architecture
 
-Interesting read: [*The Clean Architecture* from *The Clean Code Blog*](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html){:rel="nofollow"}
+Interesting read: [*The Clean Architecture* from *The Clean Code Blog*](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 
 Applied to this project, the Clean Architecture would simplify testing and reduce the development feedback loop to speed
 up feature development and future changes and migrations. In a domain where change is in every mind, reducing the impact
@@ -38,7 +38,7 @@ similarly cautious with libraries and frameworks.
 
 ### Domain-Driven Design
 
-[Good read](http://dddcommunity.org/learning-ddd/what_is_ddd/){:rel="nofollow"}
+[Good read](http://dddcommunity.org/learning-ddd/what_is_ddd/)
 
 Semantically speaking, CRUD can limit your team. CRUD is an acronym for "Create, Read, Update, Delete" and represents a
 normalised way to consume and update resources. While this way might work for generic resources such as orders and
@@ -105,7 +105,7 @@ your Command. As for Queries, they should only be used for searches and counts. 
 filters and specifications.
 
 The Specification Pattern can be seen as a way to represent business rules in a generic and reusable fashion. The usual
-strategy is to use a DSL that acts as an SQL replacement. For PHP, [K-Phoen/rulerz](https://github.com/K-Phoen/rulerz){:rel="nofollow"}
+strategy is to use a DSL that acts as an SQL replacement. For PHP, [K-Phoen/rulerz](https://github.com/K-Phoen/rulerz)
 is a good candidate.
 
 ## Closing words

@@ -18,7 +18,7 @@ defined in business domains with specialized teams working on their components a
 friction when multiple businesses need to be integrated together and customers are researching a deep level of
 integration and cohesiveness. At scale, this leads to lots of backends, API contracts and data sources. Teams must
 distribute their contracts, improve them, communicate, interface, test. Everything becomes more difficult at scale,
-monoliths become distributed, leading to the infamous [SAGA pattern](https://microservices.io/patterns/data/saga.html){:rel="nofollow"}
+monoliths become distributed, leading to the infamous [SAGA pattern](https://microservices.io/patterns/data/saga.html)
 where one service orchestrate lower-level ones in a transactional fashion.
 
 Specializing development leads to more difficulties when dealing with cross-functional features. How do we avoid this

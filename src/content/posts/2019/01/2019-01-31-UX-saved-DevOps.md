@@ -3,12 +3,12 @@ categories: ["meetups/gdg-bdx"]
 title: "The UX saved my DevOps"
 ---
 
-By [Estelle Landry](https://twitter.com/estelandry){:rel="nofollow"}, Product Owner and UX Designer @ Elium  
-By [François Teychené](https://twitter.com/fteychene){:rel="nofollow"}, Cloud developer @ Saagie
+By [Estelle Landry](https://twitter.com/estelandry), Product Owner and UX Designer @ Elium  
+By [François Teychené](https://twitter.com/fteychene), Cloud developer @ Saagie
 
-[Video \[FR\]](https://www.youtube.com/watch?v=zXz2ZrL2yTM){:rel="nofollow"}
+[Video \[FR\]](https://www.youtube.com/watch?v=zXz2ZrL2yTM)
 
-Good read, if you are interested in DevOps: [https://devops.com/](https://devops.com/){:rel="nofollow"}. Articles,
+Good read, if you are interested in DevOps: [https://devops.com/](https://devops.com/). Articles,
 webinars, and more.
 
 ## Introduction
@@ -44,7 +44,7 @@ The first objectives were the following:
 - Redefine what the DevOps team should and should not handle;
 - Enhance the communication.
 
-For that, the UX decided to use the [Speed Boat](http://www.agile-ux.com/2011/10/17/a-speed-boat-or-nothing/){:rel="nofollow"}
+For that, the UX decided to use the [Speed Boat](http://www.agile-ux.com/2011/10/17/a-speed-boat-or-nothing/)
 with a handful of developers, DevOps and operationals. This Agile exercise is intended for retrospectives, which is kind
 of the case here, considering this is a lingering issue. We can see the Speed Boat as a simple motor boat with anchors:
 - The destination represents your ideal, the situation you would like to reach;
@@ -64,7 +64,7 @@ the strategies of each team with each other and progress together:
 - Plan the capacity with the other teams.
 
 The DevOps were clearly in need of time and the developers relied on the DevOps team so this part needed multiple tools:
-one to align the teams and another to identify the root cause of the issues. Enter the Roadmap Board and the [Five Whys](https://en.wikipedia.org/wiki/5_Whys){:rel="nofollow"}.
+one to align the teams and another to identify the root cause of the issues. Enter the Roadmap Board and the [Five Whys](https://en.wikipedia.org/wiki/5_Whys).
 
 The Roadmap Board is simply a meta Kanban board, nothing fancy. With this board, every team knows about the
 interdependencies of each task. This may cause unexpected side effects like noticing that a large subset of these

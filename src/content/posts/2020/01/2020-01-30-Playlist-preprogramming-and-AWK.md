@@ -5,8 +5,8 @@ title: "Playlist preprogramming and AWK"
 
 ## Playlist preprogramming, from almost nothing to something cool
 
-By [Pierre Bertrand](https://twitter.com/pbnpierre){:rel="nofollow"}, Web developer @ Deezer  
-[Slides](https://www.slideshare.net/PierreBERTRAND6/playlist-preprogramming-from-almost-nothing-to-something-cool-askip){:rel="nofollow"}
+By [Pierre Bertrand](https://twitter.com/pbnpierre), Web developer @ Deezer  
+[Slides](https://www.slideshare.net/PierreBERTRAND6/playlist-preprogramming-from-almost-nothing-to-something-cool-askip)
 
 ### Context
 
@@ -41,7 +41,7 @@ has become possible to optimize performance by separating playlist and track ope
 events.
 
 The orchestration feature started by polling the way large CMSs were implementing it. It turns out CMSs only implement
-state changes for their contents however Deezer needed more flexibility. In that sense, the final solution is based on [Apache Kafka](https://kafka.apache.org/){:rel="nofollow"}.
+state changes for their contents however Deezer needed more flexibility. In that sense, the final solution is based on [Apache Kafka](https://kafka.apache.org/).
 This opened up extreme scalability with exactly once processing.
 
 On top of this system, adding notifications, reporting and monitoring was almost a given:
@@ -78,12 +78,12 @@ Actions are grouped and validated client-side before being sent and re-validated
 
 ## Aw[k]esome
 
-By [Benjamin Rambaud](https://twitter.com/rambaud_b){:rel="nofollow"}, PHP engineer @ ekino  
-[Slides](https://gitlab.com/beram-presentation/awkesome){:rel="nofollow"}
+By [Benjamin Rambaud](https://twitter.com/rambaud_b), PHP engineer @ ekino  
+[Slides](https://gitlab.com/beram-presentation/awkesome)
 
 ### A primer on awk
 
-[AWK](https://en.wikipedia.org/wiki/AWK){:rel="nofollow"} is a language that was created in 1977. Its name
+[AWK](https://en.wikipedia.org/wiki/AWK) is a language that was created in 1977. Its name
 originates from the initials of its authors, three accomplished developers named Alfred Aho, Peter Weinberger, and Brian
 Kernighan. This language performs well on text streams and gets mainly used for data transformation including log
 manipulation.
@@ -106,23 +106,23 @@ variables are natively supported such as the following:
 To match only certain lines, you would need to place a conditional statement at the beginning of the block. Example:
 `$0 ~ /^184/ { print "Hello world!\n" }`.
 
-awk also exposes functions of its own, some even dedicated to [internationalization and localization](https://www.gnu.org/software/gawk/manual/html_node/Internationalization.html){:rel="nofollow"}
+awk also exposes functions of its own, some even dedicated to [internationalization and localization](https://www.gnu.org/software/gawk/manual/html_node/Internationalization.html)
 but also `system` for an OS command, `printf`, `sprintf`, etc. It is also possible to create functions which variables
 will be passed by copy and arrays by reference. The language supports `if` statements and loops.
 
-To debug on _gawk_, the best option is to use its integrated debugger based on [GDB](https://www.gnu.org/software/gdb/){:rel="nofollow"}
-by adding the `-D` option to the command line ([documentation](https://www.gnu.org/software/gawk/manual/html_node/Debugger-Invocation.html){:rel="nofollow"}).
+To debug on _gawk_, the best option is to use its integrated debugger based on [GDB](https://www.gnu.org/software/gdb/)
+by adding the `-D` option to the command line ([documentation](https://www.gnu.org/software/gawk/manual/html_node/Debugger-Invocation.html)).
 
 ### A few examples
 
 awk can be used for a multitude of applications. Not all of them may be recommended, though:
 
 - A minimalistic web server;
-- [Zodiac](https://github.com/nuex/zodiac){:rel="nofollow"}, a static website generator;
-- [Grawkit](https://grawkit.deuill.org/){:rel="nofollow"}, a Git graph generator;
-- [Translate Shell](https://www.soimort.org/translate-shell/){:rel="nofollow"}, a text translation readily available from
+- [Zodiac](https://github.com/nuex/zodiac), a static website generator;
+- [Grawkit](https://grawkit.deuill.org/), a Git graph generator;
+- [Translate Shell](https://www.soimort.org/translate-shell/), a text translation readily available from
   your CLI based on Google Translate, Bing Translator, Yandex.Translate, etc;
-- [AWKTC](https://github.com/mikkun/AWKTC){:rel="nofollow"}, a Tetris game;
-- [awkaster](https://github.com/TheMozg/awk-raycaster){:rel="nofollow"}, a FPS game;
-- Finally, the [slides](https://gitlab.com/beram-presentation/awkesome){:rel="nofollow"} of this presentation themselves
+- [AWKTC](https://github.com/mikkun/AWKTC), a Tetris game;
+- [awkaster](https://github.com/TheMozg/awk-raycaster), a FPS game;
+- Finally, the [slides](https://gitlab.com/beram-presentation/awkesome) of this presentation themselves
   use awk!

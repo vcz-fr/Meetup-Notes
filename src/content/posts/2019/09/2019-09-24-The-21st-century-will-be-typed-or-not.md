@@ -3,9 +3,9 @@ categories: ["meetups/okiwi"]
 title: "The 21st century will be typed... or will it?"
 ---
 
-By [Arnaud Bailly](https://twitter.com/dr_c0d3){:rel="nofollow"}, Developer @ Aleryo  
-[Slides](https://abailly.github.io/slides/xxi-century-shall-be-typed-okiwi.html#/){:rel="nofollow"} - [Code](https://github.com/abailly/xxi-century-typed){:rel="nofollow"} -
-[Video \[FR\]](https://www.youtube.com/watch?v=WQYKQK3MB2g){:rel="nofollow"}
+By [Arnaud Bailly](https://twitter.com/dr_c0d3), Developer @ Aleryo  
+[Slides](https://abailly.github.io/slides/xxi-century-shall-be-typed-okiwi.html#/) - [Code](https://github.com/abailly/xxi-century-typed) -
+[Video \[FR\]](https://www.youtube.com/watch?v=WQYKQK3MB2g)
 
 ## Introduction
 It has been a few years now that functional programming started taking off, out of its theoretical scope. Combined with
@@ -15,12 +15,12 @@ approach could bring business and development closer.
 ## Motivation
 Each project has a motivation. This one took the example of an accounting application. Even though accounting is not the
 most exciting field, what it lacks in interest it provides in terms of scope of work. For instance, rather than encoding
-entries as positive and negative sums, you could rely on the [Double-entry bookkeeping system](https://en.wikipedia.org/wiki/Double-entry_bookkeeping_system){:rel="nofollow"},
+entries as positive and negative sums, you could rely on the [Double-entry bookkeeping system](https://en.wikipedia.org/wiki/Double-entry_bookkeeping_system),
 i.e. use "credits" and "debits".
 
 ## Crux
 
-To create a proper ledger, you would need solid rules to implement, such as the [Fundamental accounting equation](https://en.wikipedia.org/wiki/Accounting_equation){:rel="nofollow"},
+To create a proper ledger, you would need solid rules to implement, such as the [Fundamental accounting equation](https://en.wikipedia.org/wiki/Accounting_equation),
 which is:
 > Assets + Expenses + Dividends = Liabilities + Contributed Capital + Revenue
 
@@ -59,7 +59,7 @@ If you are interested in advanced type systems, you might be interested in diggi
 - Dependent types: types and values live in close-ish worlds but run under different lifecycles. Types can depend upon
   values, though, like when you need to check for the presence of a certain number of items in a collection;
 - Equality type: crucial when testing, expresses an equilibrium, a strict relationship between two types to validate;
-- Proposition as a type: a type the expression of which is a proposition that is proved by its code by virtue of the [Curry-Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence){:rel="nofollow"}.
+- Proposition as a type: a type the expression of which is a proposition that is proved by its code by virtue of the [Curry-Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence).
 
 ## Conclusion
 

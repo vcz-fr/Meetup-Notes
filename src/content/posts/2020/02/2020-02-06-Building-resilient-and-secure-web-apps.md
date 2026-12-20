@@ -3,7 +3,7 @@ categories: ["meetups/aws-bdx"]
 title: "Building a resilient and secure web application on AWS"
 ---
 
-By [Guillaume Lannebere](https://twitter.com/guillan40){:rel="nofollow"}, IT Technical Architect @ Betclic Group
+By [Guillaume Lannebere](https://twitter.com/guillan40), IT Technical Architect @ Betclic Group
 
 ## Example
 
@@ -19,7 +19,7 @@ scalability and resilience issues that will become central to this presentation.
 that everything is publicly accessible, strong coupling between infrastructure elements and the absence of scalability
 hampers the growth of the service.
 
-These components include two [Angular](https://angular.io/){:rel="nofollow"} front-ends, a Tomcat server hosting a [Kotlin](https://kotlinlang.org/){:rel="nofollow"}
+These components include two [Angular](https://angular.io/) front-ends, a Tomcat server hosting a [Kotlin](https://kotlinlang.org/)
 API and a MySQL database. The new architecture will be cloud-native and based on classic AWS services.
 
 ## Migrating to AWS
@@ -57,7 +57,7 @@ the network in the right conditions:
 
 By default, AWS creates a VPC with public subnets. When there is a need for a more secure cloud architecture, this VPC
 should be deprovisioned and replaced. A VPC requires the association of a CIDR, a range of IP addresses that it covers.
-If you wish to create and visualize CIDR ranges, you may use [this application](https://cidr.xyz/){:rel="nofollow"}. In
+If you wish to create and visualize CIDR ranges, you may use [this application](https://cidr.xyz/). In
 VPCs, CIDR for IPv4 may not exceed `/16`. This means that you will have at most 2^(32-16) = 2^16 addresses at your
 disposal. Note that creating a VPC will not create any Subnet or Internet Gateway. It does create a Route table, a
 Network Access Control List and a Security Group, however.
@@ -72,7 +72,7 @@ router (second @), DNS server (third @), Reserved for future use (fourth @) and 
 CIDR between `/16` and `/28`, meaning it will contain at least 16 addresses of which five will be reserved. Do not
 forget to enable automatic assignation of IPv4 addresses on your public Subnets.
 
-From there on, it is possible to start creating components, starting with an off-the-shelf database. [Amazon Relational Database Service](https://aws.amazon.com/rds/){:rel="nofollow"}
+From there on, it is possible to start creating components, starting with an off-the-shelf database. [Amazon Relational Database Service](https://aws.amazon.com/rds/)
 or _Amazon RDS_ is among the slowest to provision so it is recommended starting with this one when hosting classic web
 applications on AWS. For demonstrations and small projects, there is a Free Tier that cancels most of the charges
 incurred with the usage of the service. In every case, a database should never be publicly accessible. It is to be only
@@ -84,7 +84,7 @@ are meant to enhance the read performance of your database.
 
 ## Starting instances
 
-[Security Groups](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html){:rel="nofollow"} are an
+[Security Groups](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html) are an
 essential security feature that may be understood like stateful firewalls which deny traffic by default. Security groups
 can be associated with most resources within VPCs including Amazon Elastic Compute Cloud instances, or _Amazon EC2_
 instances, which are basically rented computing capacity. Security Groups rules may allow inbound and outbound requests
@@ -92,14 +92,14 @@ from specific IPv4 and IPv6 CIDRs, other Security Groups or even itself. For ins
 database Security Group to allow connections on its default port from the instance Security Group. That would cause only
 these instances to be able to connect to the database, only to the authorized port.
 
-An [Amazon Machine Image](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html){:rel="nofollow"} or _AMI_
+An [Amazon Machine Image](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) or _AMI_
 generally contains the OS that would boot on an EC2. It is possible to pre-package additional software and application
 code in an AMI so that the instance would setup way faster, which will help with scaling. For elements that require
 configuration such as retrieving the latest version of a service or code, it is possible to pass scripts that would execute
 during the instance setup steps. This script is referred to as User-data.
 
 An EC2 may also use AWS services on its own. For instance, it could listen on a queue provided by [Amazon Simple Queue
-Service](https://aws.amazon.com/sqs/){:rel="nofollow"} or _Amazon SQS_. By default, this is impossible unless the
+Service](https://aws.amazon.com/sqs/) or _Amazon SQS_. By default, this is impossible unless the
 instance is authorized to do so using an Identity and Access Management Role or _IAM Role_. IAM Roles are the way to go
 to allow services to use AWS features like humans would do. Human users can also assume those roles in very specific
 cases, however IAM users may do the trick on simpler accounts.
@@ -112,7 +112,7 @@ In order to be truly resilient, each resource must be made available in at least
 application is still up and running. It is thus required to have a system that will detect outages and redirect the
 traffic to solve availability and elasticity issues.
 
-On AWS, there are three types of [Load Balancers](https://aws.amazon.com/elasticloadbalancing/){:rel="nofollow"}:
+On AWS, there are three types of [Load Balancers](https://aws.amazon.com/elasticloadbalancing/):
 
 - Classic, now deprecated but very basic and simple to use;
 - Network, a very performant low level (Layer 4) load balancer;
@@ -128,8 +128,8 @@ Availability Zones. An Application Load Balancer can contain one or more listene
 way traffic is routed to a defined Target group. Do not forget to add the instances to be covered in the Target Group of
 your load balancer.
 
-Additional AWS services may interact with your load balancer such as a [Web Application Firewall](https://aws.amazon.com/waf/){:rel="nofollow"}
-or a [request accelerator](https://aws.amazon.com/global-accelerator/){:rel="nofollow"} using the global AWS Content
+Additional AWS services may interact with your load balancer such as a [Web Application Firewall](https://aws.amazon.com/waf/)
+or a [request accelerator](https://aws.amazon.com/global-accelerator/) using the global AWS Content
 Delivery Network. Load balancer rules can also be configured to route based on the request data, use weights, etc.
 
 Load balancers also ping the applications to remove instances whenever they become unhealthy. This health check can be

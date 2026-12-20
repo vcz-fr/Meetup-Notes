@@ -5,7 +5,7 @@ title: "GraphQL and Preloading"
 
 ## Native GraphQL in PHP: a journey
 By Antoine Bousquet, Senior Software Engineer @ ManoMano  
-[Slides](https://docs.google.com/presentation/d/1F4L6IhhAOVVeaSsh5PVjYm85OB072KcSoA8BcCbKYIQ/){:rel="nofollow"}
+[Slides](https://docs.google.com/presentation/d/1F4L6IhhAOVVeaSsh5PVjYm85OB072KcSoA8BcCbKYIQ/)
 
 ### GraphQL
 
@@ -20,8 +20,8 @@ superior and using one over the other depends mainly on the situation at hand. F
 - GraphQL is better for presentation and self-service requesting.
 
 In a microservice context, each service will expose its API. When the number of service grows, there needs to be a way
-to make these APIs discoverable. With REST, one would use an API Gateway like [Kong Gateway](https://docs.konghq.com/gateway/latest/){:rel="nofollow"}.
-GraphQL has a similar concept: [Apollo Federation](https://www.apollographql.com/docs/federation/){:rel="nofollow"}.
+to make these APIs discoverable. With REST, one would use an API Gateway like [Kong Gateway](https://docs.konghq.com/gateway/latest/).
+GraphQL has a similar concept: [Apollo Federation](https://www.apollographql.com/docs/federation/).
 APIs automatically subscribe to the federation, clients request the federation server which then route the request to
 the correct API.
 
@@ -56,7 +56,7 @@ v [PHP µS]
 ```
 
 The next step in this transformation is to replace this JavaScript adapter with one in PHP to get rid of the
-intermediate REST API. [Lighthouse](https://lighthouse-php.com/){:rel="nofollow"} is a Laravel-compatible framework that
+intermediate REST API. [Lighthouse](https://lighthouse-php.com/) is a Laravel-compatible framework that
 can do that.
 
 ```
@@ -68,7 +68,7 @@ v [PHP µS + adapter]
 ```
 
 When the PHP microservice is ready, the JS adapter layer can be removed. This will free up valuable resources and
-latency for the end user. This is the last step in the road to federated GraphQL APIs. [graphql-php](https://webonyx.github.io/graphql-php/){:rel="nofollow"}
+latency for the end user. This is the last step in the road to federated GraphQL APIs. [graphql-php](https://webonyx.github.io/graphql-php/)
 is a thin layer around data access that provides a native unopinionated GraphQL implementation.
 
 ```
@@ -123,8 +123,8 @@ After this migration effort was complete, many intermediate services have been d
 amounts of development time and infrastructure costs.
 
 ## Preloading: a Post-Scriptum
-By [Grégoire Paris](https://twitter.com/greg0ire){:rel="nofollow"}, Staff Engineer @ ManoMano  
-[Slides](https://www.slideshare.net/greg0ire/preloading-a-postscriptumpdf){:rel="nofollow"}
+By [Grégoire Paris](https://twitter.com/greg0ire), Staff Engineer @ ManoMano  
+[Slides](https://www.slideshare.net/greg0ire/preloading-a-postscriptumpdf)
 
 ### PHP Preloading
 
@@ -133,7 +133,7 @@ representation of result of actual PHP code interpretation. These opcodes are th
 which produces the expected results for the web app.
 
 This intermediate representation makes PHP truly portable. If you wish to have a look at the opcode output for a given
-PHP code, go to [3v4l.org](https://3v4l.org){:rel="nofollow"} or install [the Vulcan Logic Dumper/Disassembler extension](http://pecl.php.net/package/vld){:rel="nofollow"}
+PHP code, go to [3v4l.org](https://3v4l.org) or install [the Vulcan Logic Dumper/Disassembler extension](http://pecl.php.net/package/vld)
 and run `php -d vld.active=1 script.php`. Recent versions of PHP can also run
 `php -d opcache.opt_debug_level=0x10000 script.php` (PHP 7.1+) to get the opcache instructions before optimization or
 `phpdbg -p* script.php` (PHP 5.6+).
@@ -156,7 +156,7 @@ case with preloading where syntactically validating class signatures takes incre
 as PHP types get more expressive. Without preloading, these resolutions are done at runtime. If you preload, the
 application crashes during the preloading process if a type issue is detected.
 
-Preloading can be invoked by calling the opcache API through a function to which one can pass one file to preload, [`opcache_compile_file("/path/to/file.php");`](https://www.php.net/manual/en/function.opcache-compile-file.php){:rel="nofollow"}.
+Preloading can be invoked by calling the opcache API through a function to which one can pass one file to preload, [`opcache_compile_file("/path/to/file.php");`](https://www.php.net/manual/en/function.opcache-compile-file.php).
 Opcache can be tested through the CLI but this is not recommended in a production setting!
 
 Symfony and other frameworks can too handle preloading and can make these decisions, request guidance or defer
@@ -168,7 +168,7 @@ There are major caveats with preloading:
   all your PHP files to preload are present before the process starts for the first time;
 - Preloaded scripts are global, shared across all php-fpm pools and not specific to any of them.
 
-You may check the preloading status of any file with [`opcache_get_status();`](https://www.php.net/manual/en/function.opcache-get-status.php){:rel="nofollow"}
+You may check the preloading status of any file with [`opcache_get_status();`](https://www.php.net/manual/en/function.opcache-get-status.php)
 and look for "opcache_statistics".
 
 Preloading is risky. It is a set of trade-offs between memory usage and execution time that can easily be surpassed by

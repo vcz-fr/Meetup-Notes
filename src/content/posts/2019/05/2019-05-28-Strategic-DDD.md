@@ -3,8 +3,8 @@ categories: ["meetups/okiwi"]
 title: "Strategic DDD: The minimum to know about DDD"
 ---
 
-By [Jean-Baptiste Dusseaut](https://twitter.com/bodysplash){:rel="nofollow"}, Principal Solution Architect @ LGO  
-[Video \[FR\]](https://vimeo.com/340070507){:rel="nofollow"}
+By [Jean-Baptiste Dusseaut](https://twitter.com/bodysplash), Principal Solution Architect @ LGO  
+[Video \[FR\]](https://vimeo.com/340070507)
 
 ## Getting to know DDD
 
@@ -79,8 +79,8 @@ surrounding bounded context and not the whole application.
 
 In any case, always start small, that is with a microservice ready monolith. This way, relationships are preserved and well modeled and you can switch to microservices any time or not at all, if there is no need in the end.
 
-The [Conway's law](https://en.wikipedia.org/wiki/Conway%27s_law){:rel="nofollow"} states that design and communication
-in a system usually mimic its containing organization structure. The [Inverse Conway Maneuver](http://betica.com/blog/2016/06/17/transform-your-organization-with-the-inverse-conway-maneuver/){:rel="nofollow"}
+The [Conway's law](https://en.wikipedia.org/wiki/Conway%27s_law) states that design and communication
+in a system usually mimic its containing organization structure. The [Inverse Conway Maneuver](http://betica.com/blog/2016/06/17/transform-your-organization-with-the-inverse-conway-maneuver/)
 tries to turn this law on its head: by clearly organizing the software, it attempts to influence the company itself.
 
 Even if one believes they may not need DDD, they still need to run a macro analysis to confirm that they do not need to
@@ -125,14 +125,14 @@ Logs can be considered a BC, albeit a common one, like authentication and author
 ### Definition of the ubiquitous language
 
 There is no strict obligation or recommended technology to create the ubiquitous language as long as the technology is
-expressive. You could use [F#](https://fsharp.org){:rel="nofollow"} and its type system to design the interactions, for
+expressive. You could use [F#](https://fsharp.org) and its type system to design the interactions, for
 instance.
 
 ### Applying DDD on legacy code
 
 From the business point of view, a Legacy is an application on which feature development takes a lot of resources.
 Applying DDD on a legacy software is like considering it as a black box and working around its limitations. Martin
-Fowler mentioned it as the [Strangler pattern](https://martinfowler.com/bliki/StranglerFigApplication.html){:rel="nofollow"}.
+Fowler mentioned it as the [Strangler pattern](https://martinfowler.com/bliki/StranglerFigApplication.html).
 
 ### Spreading the culture in a team
 

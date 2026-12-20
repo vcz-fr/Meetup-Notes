@@ -63,7 +63,7 @@ validated as a fine-tuning solution.
 
 Additional caution should be given about avoiding vendor lock-in by extensively comparing, reading API specifications,
 documentation, events, webhooks and data. Who owns the data and how easy is it to migrate off the service? Is it
-possible to only use and be charged for part of the platform? This is what the [MACH Alliance](https://machalliance.org/){:rel="nofollow"}
+possible to only use and be charged for part of the platform? This is what the [MACH Alliance](https://machalliance.org/)
 advocates for.
 
 Next comes the technical quality of each component: its maintainability, its performances, its scalability, its rate
@@ -89,12 +89,12 @@ integrate with provider APIs and constantly gain capabilities. And finally DXCPs
 
 DXCPs, or Digital eXperience Composition Platforms are tools that enable composing customer experiences without
 significant code experience! Using these platforms can create strong coupling with them, actually making them a SPoF;
-when they fail, your website or app is taken offline! Competitors in this space include [Builder](https://www.builder.io/){:rel="nofollow"},
-[Uniform](https://www.uniform.dev/){:rel="nofollow"} and [Plasmic](https://www.plasmic.app/){:rel="nofollow"}.
+when they fail, your website or app is taken offline! Competitors in this space include [Builder](https://www.builder.io/),
+[Uniform](https://www.uniform.dev/) and [Plasmic](https://www.plasmic.app/).
 
 Content Management Systems have been taking the direction of DXCPs for a long time too, especially Cloud-based ones. To
-this effect, Netlify launched their [Composable Web Platform](https://www.netlify.com/platform/){:rel="nofollow"}
-initiative that integrates data sources with frontends and visual editing! Vercel too engaged in [Visual Editing](https://vercel.com/docs/workflow-collaboration/visual-editing){:rel="nofollow"}.
+this effect, Netlify launched their [Composable Web Platform](https://www.netlify.com/platform/)
+initiative that integrates data sources with frontends and visual editing! Vercel too engaged in [Visual Editing](https://vercel.com/docs/workflow-collaboration/visual-editing).
 
 Web architecture is still an evolving science where Composable Architecture is only a trend. Today it accelerates
 success stories but comes with costs that will only come down once competition abounds and the dust settles in.

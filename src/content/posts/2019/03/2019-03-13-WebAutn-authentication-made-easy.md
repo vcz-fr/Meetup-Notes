@@ -3,10 +3,10 @@ categories: ["meetups/gdg-bdx"]
 title: "WebAuthn: Authentication made easy"
 ---
 
-By [Benoît Giraudou](https://twitter.com/joowgir){:rel="nofollow"}, Developer @ Zenika, [Personal website](http://joow.github.io/){:rel="nofollow"}  
-[Demo and slides](https://github.com/joow/webauthn-demo){:rel="nofollow"}
+By [Benoît Giraudou](https://twitter.com/joowgir), Developer @ Zenika, [Personal website](http://joow.github.io/)  
+[Demo and slides](https://github.com/joow/webauthn-demo)
 
-Good read: [Web Authentication API MDN page](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API){:rel="nofollow"}
+Good read: [Web Authentication API MDN page](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API)
 
 Before explaining what WebAuthn is, what is the difference between Authentication, Identification and Authorization?
 These three concepts are very different and have little to nothing in common.
@@ -22,9 +22,9 @@ propositions are not true anymore and that method of authentication is starting 
 combinations to remember or the need for systems that remember combinations for us. Today, we too often rely on third
 parties to protect our digital life!
 
-[XKCD: Password Strength](https://www.xkcd.com/936/){:rel="nofollow"} gives you hints on how to build a seemingly secure
+[XKCD: Password Strength](https://www.xkcd.com/936/) gives you hints on how to build a seemingly secure
 password.  
-[HaveIBeenPwned](https://haveibeenpwned.com/){:rel="nofollow"} tells you if your email appeared in a breach.  
+[HaveIBeenPwned](https://haveibeenpwned.com/) tells you if your email appeared in a breach.  
 
 Of course, today, you can raise the bar on the difficulty for anyone to access your account by opting in 2FA, or "2
 Factor Authentication". This concept adds a second factor of authentication, other than your memory. This second factor
@@ -34,17 +34,17 @@ be compromised with a picture or a mold of a face or finger. Emails, phone calls
 authenticators might be the only way to go today... When your network infrastructure does not reveal your information by
 acting as a Man-In-The-Middle. The situation is such that banks are rolling back their SMS-based 2FA.
 
-[Evilginx](https://breakdev.org/evilginx-advanced-phishing-with-two-factor-authentication-bypass/){:rel="nofollow"} is a
+[Evilginx](https://breakdev.org/evilginx-advanced-phishing-with-two-factor-authentication-bypass/) is a
 web proxy that can emulate a phishing campaign. Use it for demonstration purposes only and ask for permission before
 using it as this tool can actually retrieve real user information!
 
-A few years ago, the [FIDO Alliance](https://fidoalliance.org/){:rel="nofollow"}, a working group dedicated to
+A few years ago, the [FIDO Alliance](https://fidoalliance.org/), a working group dedicated to
 Authentication, released the U2F standard for third-party authentication devices. Unfortunately, this protocol only
 worked on Firefox and on Google Chrome, behind a preference. The Web Authentication API, on the other hand, is available
 on Edge, Firefox and Google Chrome. This specification is very young and adoption is just starting with companies like
 Dropbox.
 
-These third party devices work as [Public-key cryptography](https://en.wikipedia.org/wiki/Public-key_cryptography){:rel="nofollow"}
+These third party devices work as [Public-key cryptography](https://en.wikipedia.org/wiki/Public-key_cryptography)
 systems. They can be used to securely exchange messages, establish shared secrets and sign and verify challenges. Here,
 the latter property is used:
 - The web server sends a challenge to the browser;

@@ -3,7 +3,7 @@ categories: ["meetups/afup-bdx"]
 title: "A well-prepared Dependency Injection Container"
 ---
 
-By [Nicolas Perussel](https://twitter.com/mamoot64){:rel="nofollow"}, PHP Architect @ ekino
+By [Nicolas Perussel](https://twitter.com/mamoot64), PHP Architect @ ekino
 
 ## History
 
@@ -63,7 +63,7 @@ of that feature since the Container is dumped in the database and must therefore
 
 The rewrites also have some bad sides:
 * There is no Expression Language;
-* Symfony's console cannot be used at its full potential for debug. [Drush](https://www.drush.org/){:rel="nofollow"} and [Drupal console](https://drupalconsole.com/){:rel="nofollow"}
+* Symfony's console cannot be used at its full potential for debug. [Drush](https://www.drush.org/) and [Drupal console](https://drupalconsole.com/)
   are positioned as alternatives;
 * Drupal's services are public! This decision has been made to maintain the ideas of Drupal within its Symfony
   implementation;
@@ -76,7 +76,7 @@ Drupal has not been developed _with_ Symfony. It is rather _compatible_ with it.
 
 ### Are there other tools to make the developer experience better?
 
-ekino created a tool called "[Drupal-debug](https://github.com/ekino/drupal-debug){:rel="nofollow"}" which extends the
+ekino created a tool called "[Drupal-debug](https://github.com/ekino/drupal-debug)" which extends the
 Kernel to improve the developer experience with Drupal.
 
 ### What happens when two modules are registered for the same service?

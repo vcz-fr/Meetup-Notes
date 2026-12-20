@@ -16,16 +16,16 @@ This news segment would generate a spectacular need for IT infrastructure scalin
 Fortunately, these events can be prepared and Wanteed would need to do the following before the news segment goes live:
 
 1. Finding a user from Marseille that would agree to appearing in the segment;
-2. Notifying partners to ensure they can withstand the exceptional load: [Cloudflare](https://www.cloudflare.com/){:rel="nofollow"},
-   [Mailjet](https://www.mailjet.com/){:rel="nofollow"}, [Unleash](https://www.getunleash.io/){:rel="nofollow"};
+2. Notifying partners to ensure they can withstand the exceptional load: [Cloudflare](https://www.cloudflare.com/),
+   [Mailjet](https://www.mailjet.com/), [Unleash](https://www.getunleash.io/);
 3. Anticipate as much as possible thanks to the community, analyze known weaknesses and components.
 
 ### Planning phase begins
 
 Worst case scenario, the infrastructure catastrophically fails because of an overload of visitors. A temporary
-redirection ([HTTP 302](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302){:rel="nofollow"}) leading to a
+redirection ([HTTP 302](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302)) leading to a
 static homepage dedicated to the event to optimize for conversion could mitigate this. And if this were to fail, a
-static homepage deployed with Cloudflare and Infrastructure as Code with [Terraform](https://www.terraform.io/){:rel="nofollow"}
+static homepage deployed with Cloudflare and Infrastructure as Code with [Terraform](https://www.terraform.io/)
 could do the trick. This page would display if the website starts returning server errors.
 
 The database is a common source of bottlenecks. That one is not easy to solve: should vertical or horizontal scaling be
@@ -51,8 +51,8 @@ The infrastructure is up and ready to welcome large swathes of users, all the te
 on the two instances of the daily news just in case. Nothing on Saturday, nothing on Sunday. Oh well...
 
 This gives one additional week to test out the infrastructure. During this week, the team would concentrate on testing
-bottlenecks with a load testing tool. [Artillery](https://www.artillery.io/){:rel="nofollow"} was the tool of choice,
-with its YAML configuration and its simple interface. And better scaling scripts would be written with [Terraform](https://www.terraform.io/){:rel="nofollow"}.
+bottlenecks with a load testing tool. [Artillery](https://www.artillery.io/) was the tool of choice,
+with its YAML configuration and its simple interface. And better scaling scripts would be written with [Terraform](https://www.terraform.io/).
 The result of 10 Virtual Users hammering production-like infrastructure for over five minutes: timeouts and 5xx HTTP
 errors. The largest infra had fewer timeouts and some ID collisions with 60% CPU on the database. Good enough.
 
@@ -95,7 +95,7 @@ By Laurent Bouquin, Intégrateur d'application @ Daveo
 By Bastien Ceriani, DevOps Engineer @ ManoMano  
 By Olivier Pillaud-Tirard, Cloud Architect @ ManoMano
 
-Some time ago, developers and operations were completely working separately. [AWS CDK](https://aws.amazon.com/cdk/){:rel="nofollow"}
+Some time ago, developers and operations were completely working separately. [AWS CDK](https://aws.amazon.com/cdk/)
 was a dream opportunity for developers to use their favorite programming language to develop their infrastructure. Well,
 as soon as it truly embraces AWS.
 
@@ -107,9 +107,9 @@ all places. With all the monolith break up action going on, patterns started to 
 were being deployed, perhaps the time was ripe for some abstraction. And at the time, Terraform was all the rage and
 modules were the go-to way of abstracting common infrastructure bits.
 
-Then the applications started being deployed to [Amazon ECS](https://aws.amazon.com/ecs/){:rel="nofollow"} and [Amazon EKS](https://aws.amazon.com/eks/){:rel="nofollow"},
+Then the applications started being deployed to [Amazon ECS](https://aws.amazon.com/ecs/) and [Amazon EKS](https://aws.amazon.com/eks/),
 respectively AWS's managed container and Kubernetes services. This started changing the game and developers would
-benefit from being autonomous with their deployments, possibly using [Helm](https://helm.sh/){:rel="nofollow"}.
+benefit from being autonomous with their deployments, possibly using [Helm](https://helm.sh/).
 Operations and SREs were close from the feature teams and some feedback was being exchanged but one thing appeared
 clear: development teams aren't buying it. The tooling was designed by SREs for SREs. Outages happen to the best of us,
 it's not a matter of _if_ but a matter of _when_ they happen and when they did, developers were not autonomous. SREs had
@@ -121,12 +121,12 @@ great but developers were not feeling it. So what's up?
 
 ### CDK, that unsung hero
 
-CDK has been announced some time before re:Invent 2018 ([blog post](https://aws.amazon.com/blogs/developer/aws-cdk-developer-preview/){:rel="nofollow"})
-and made generally available in July 2019 ([blog post](https://aws.amazon.com/about-aws/whats-new/2019/07/the-aws-cloud-development-kit-aws-cdk-is-now-generally-available1/){:rel="nofollow"}).
-When interest in this technology was building up, [cdk8s](https://cdk8s.io/){:rel="nofollow"} and [CDKTF](https://developer.hashicorp.com/terraform/cdktf){:rel="nofollow"}
+CDK has been announced some time before re:Invent 2018 ([blog post](https://aws.amazon.com/blogs/developer/aws-cdk-developer-preview/))
+and made generally available in July 2019 ([blog post](https://aws.amazon.com/about-aws/whats-new/2019/07/the-aws-cloud-development-kit-aws-cdk-is-now-generally-available1/)).
+When interest in this technology was building up, [cdk8s](https://cdk8s.io/) and [CDKTF](https://developer.hashicorp.com/terraform/cdktf)
 were reaching a sufficient level of maturity, with a glimpse of developer-friendly interfaces.
 
-[CDK Constructs](https://docs.aws.amazon.com/cdk/v2/guide/constructs.html){:rel="nofollow"} sealed the deal. By their
+[CDK Constructs](https://docs.aws.amazon.com/cdk/v2/guide/constructs.html) sealed the deal. By their
 nature, they represent all the abstraction that is needed to engage with infrastructure. They can abstract a single
 service very well or connect a collection of them by taking care of repetitive or complicated stuff. Higher level
 Constructs would be opinionated in their security, cohesiveness and integration to simplify developer experience. This
@@ -138,7 +138,7 @@ The key to this adoption was good initial design, introducing key developers, pr
 the approach. As for the Constructs themselves, they adopted a product approach. If the product is good, it sells
 itself. Changelog, support, announcements and branding are an integral part of the product. And as with any product, the
 idea was to deliver fast and get feedback to iterate faster and faster. It started with the priority at that time, EKS
-APIs and [Amazon S3 buckets](https://aws.amazon.com/s3/){:rel="nofollow"} then the project grew and grew with the needs
+APIs and [Amazon S3 buckets](https://aws.amazon.com/s3/) then the project grew and grew with the needs
 and migrations from the Old way of running infrastructure were progressively automated.
 
 This product is not meant to cover 100% of the technical needs. Some services are not supported, some may never be. All

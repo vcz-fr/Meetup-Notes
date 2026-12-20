@@ -5,8 +5,8 @@ title: "Defensive programming"
 
 ## Good or Bad repository?
 
-By [Arnaud Langlade](https://twitter.com/arnolanglade){:rel="nofollow"}, Developer @ Akeneo / Sylius  
-[AFUP page](https://afup.org/talks/2822-quelle-difference-y-a-t-il-entre-le-bon-et-le-mauvais-repository){:rel="nofollow"} - [Slides](https://arnolanglade.gitlab.io/bad-or-good-repository){:rel="nofollow"}
+By [Arnaud Langlade](https://twitter.com/arnolanglade), Developer @ Akeneo / Sylius  
+[AFUP page](https://afup.org/talks/2822-quelle-difference-y-a-t-il-entre-le-bon-et-le-mauvais-repository) - [Slides](https://arnolanglade.gitlab.io/bad-or-good-repository)
 
 A repository must represent a collection of objects and not an entire project. The base contract of a repository should
 only contain an "add", a "get", a "remove" and a "nextID" function. These functions may throw a `\LogicException`
@@ -30,7 +30,7 @@ Tips and tricks:
 
 ## Defensive programming
 
-By [Nicolas Perussel](https://twitter.com/mamoot64){:rel="nofollow"}, PHP Architect @ ekino
+By [Nicolas Perussel](https://twitter.com/mamoot64), PHP Architect @ ekino
 
 Defensive programming can be seen as a collection of practices that will solidify your code in order to prevent future
 breakage by other developers. It is mostly used when High Availability or security are top priorities but can be applied
@@ -45,7 +45,7 @@ any time and for any language.
   - Liskov substitution: replaceability;
   - Interface segregation: Client-specific over General-purpose;
   - Dependency inversion: depend upon abstractions.
-- Unit tests: a must have. Test your tests with [Mutation testing](https://en.wikipedia.org/wiki/Mutation_testing){:rel="nofollow"}
+- Unit tests: a must have. Test your tests with [Mutation testing](https://en.wikipedia.org/wiki/Mutation_testing)
 - Inject dependencies via the constructor parameters, not via setters to guarantee the presence of the dependency in the
   subsequent code;
 - Attributes should be private and provided with an initialization value;

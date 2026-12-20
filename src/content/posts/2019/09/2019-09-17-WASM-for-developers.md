@@ -3,7 +3,7 @@ categories: ["meetups/bdx-js"]
 title: "WebAssembly for developers (web... or not)"
 ---
 
-By [Horacio Gonzalez](https://twitter.com/lostinbrittany){:rel="nofollow"}, Dev Rel @ OVH
+By [Horacio Gonzalez](https://twitter.com/lostinbrittany), Dev Rel @ OVH
 
 ## Introduction
 
@@ -23,8 +23,8 @@ The first versions of JavaScript have been released around 1995. JavaScript was 
 language and needed to be completed by Java applets that were inefficient and did not execute in your browser but rather
 in an add-on system. Then came Flash, with similar drawbacks and more vulnerabilities than we can count.
 
-In 2010, for some reason [Alon Zakai](https://twitter.com/kripken){:rel="nofollow"} decided to create a tool to compile
-C to JavaScript using Clang and LLVM and called it [Emscripten](https://emscripten.org/){:rel="nofollow"}. [LLVM](https://llvm.org/){:rel="nofollow"}
+In 2010, for some reason [Alon Zakai](https://twitter.com/kripken) decided to create a tool to compile
+C to JavaScript using Clang and LLVM and called it [Emscripten](https://emscripten.org/). [LLVM](https://llvm.org/)
 is a compiler framework and toolkit that helps with cross-language code compilation. Thanks to LLVM, Emscripten
 unknowingly opened JavaScript to many, many other languages than just C and C++!
 
@@ -32,10 +32,10 @@ Unfortunately for Emscripten, the initial performance of the solution was poor. 
 JavaScript: because the language is dynamic, some instructions cannot be optimized until the very last moment. Moreover,
 there are many hacks in the JavaScript engines that make each browser implementation unique. To counter that, in 2013,
 Emscripten decided to concentrate on a subset of JavaScript that was compatible with Ahead of Time compilation. This
-subset is known as [asm.js](http://asmjs.org/){:rel="nofollow"}. This alone made Emscripten relevant!
+subset is known as [asm.js](http://asmjs.org/). This alone made Emscripten relevant!
 
-If you wish to try out WASM, you can do so in [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/){:rel="nofollow"}
-or its refreshed version [WebAssembly Studio](https://webassembly.studio/){:rel="nofollow"}. You can also use the local
+If you wish to try out WASM, you can do so in [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/)
+or its refreshed version [WebAssembly Studio](https://webassembly.studio/). You can also use the local
 toolkit `emcc` to compile your WASM code on your machine or on your CI. The name reflects `gcc` applied to Emscripten.
 You might want to start a web server to serve your files on localhost as well; some browsers content security policies
 might prevent you from retrieving content from the file system directly. This will avoid the issue.
@@ -71,19 +71,19 @@ though it will be simplified soon by lightening the required wrapper boilerplate
 
 ## Cool stuff
 
-WASM has its own package manager, [WAPM](https://wapm.io/){:rel="nofollow"}, where you will find all sorts of packages
-that will complement your applications and allow you to iterate much faster on your development. With [Wasmer](https://wasmer.io/){:rel="nofollow"},
+WASM has its own package manager, [WAPM](https://wapm.io/), where you will find all sorts of packages
+that will complement your applications and allow you to iterate much faster on your development. With [Wasmer](https://wasmer.io/),
 the technology gets out of the browser and can reach your OS! Using both of these ideas, you can create applications
-that will rely on standard packages that you can even compile yourself to create rich and performant applications. [Squoosh](https://squoosh.app/){:rel="nofollow"},
+that will rely on standard packages that you can even compile yourself to create rich and performant applications. [Squoosh](https://squoosh.app/),
 the image compressor, is a perfect example of that, since it bundles several image compression algorithms in a single
 **web** application and is very performant.
 
 WASM eliminates JavaScript's bottlenecks. It is way easier to optimize as each JavaScript engine has its own way to
 understand and optimize the scripts. With WASM, variance is an order of magnitude less pronounced. And if you are
-interested in WebAssembly but only know TypeScript, this is no problem: thanks to [AssemblyScript](https://docs.assemblyscript.org/){:rel="nofollow"}
-and the [Binaryen](https://github.com/WebAssembly/binaryen){:rel="nofollow"} toolkit, you can develop WebAssembly
+interested in WebAssembly but only know TypeScript, this is no problem: thanks to [AssemblyScript](https://docs.assemblyscript.org/)
+and the [Binaryen](https://github.com/WebAssembly/binaryen) toolkit, you can develop WebAssembly
 applications using a subset of TypeScript without cutting on predictability or performance! And you can even develop in
-your browser with [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/){:rel="nofollow"} or [WebAssembly Studio](https://webassembly.studio/){:rel="nofollow"},
+your browser with [WebAssembly Explorer](https://mbebenita.github.io/WasmExplorer/) or [WebAssembly Studio](https://webassembly.studio/),
 as mentioned earlier.
 
 ## The future

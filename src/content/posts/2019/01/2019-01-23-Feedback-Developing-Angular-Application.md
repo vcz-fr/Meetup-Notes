@@ -4,8 +4,8 @@ title: "Feedback: Developing an application with Angular"
 ---
 
 Frédéric Hémery, Lead Developer Angular Expert Team @ Betclic  
-[Thomas Marcelin](https://twitter.com/ThomasMarcelin){:rel="nofollow"}, Developer @ Betclic  
-[Slides](https://www.slideshare.net/secret/4VGmpAjjnDoIVq){:rel="nofollow"} - [Video \[FR\]](https://www.youtube.com/watch?v=eMDGNNy77Y8){:rel="nofollow"}
+[Thomas Marcelin](https://twitter.com/ThomasMarcelin), Developer @ Betclic  
+[Slides](https://www.slideshare.net/secret/4VGmpAjjnDoIVq) - [Video \[FR\]](https://www.youtube.com/watch?v=eMDGNNy77Y8)
 
 ## A bit of context
 
@@ -51,7 +51,7 @@ developers from sending code that is not tested or covered enough.
 
 The test process is the following: a large base of unit tests, then integration / SSR tests, then functional /
 end-to-end tests and finally human and business tests with dedicated QA teams. The QA teams automate their tests with
-the [Cucumber](https://cucumber.io/){:rel="nofollow"} framework. They make sure to cover critical features and keep the
+the [Cucumber](https://cucumber.io/) framework. They make sure to cover critical features and keep the
 test scenarios up to date.
 
 Their Git flow is classic: they have a development branch which developers branch out from to develop their features.
@@ -64,8 +64,8 @@ Some recommendations from the team:
 - Keep your builds small, always keep tab of their size during your CI;
 - Stay up to date with your technologies, especially Angular: Angular 8 promises to speed up rendering with its new
   engine;
-- Use performance tools at every step: [WebPageTest](https://www.webpagetest.org/){:rel="nofollow"}, [Lighthouse](https://developers.google.com/web/tools/lighthouse/){:rel="nofollow"},
-  [YellowLab](https://yellowlab.tools/){:rel="nofollow"}, etc.
+- Use performance tools at every step: [WebPageTest](https://www.webpagetest.org/), [Lighthouse](https://developers.google.com/web/tools/lighthouse/),
+  [YellowLab](https://yellowlab.tools/), etc.
 
 ## Organization
 

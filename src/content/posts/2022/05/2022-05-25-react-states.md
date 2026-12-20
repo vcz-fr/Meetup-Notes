@@ -3,8 +3,8 @@ categories: ["meetups/bdx-js"]
 title: "React in all of its states"
 ---
 
-By [Amélie Benoit](https://twitter.com/ameliebenoit33){:rel="nofollow"}, Senior Software Engineer @ Busbud  
-[Slides](https://raw.githubusercontent.com/abenoit/react-states/main/React%20dans%20tous%20ses%20e%CC%81tats%20-%20Devoxx%202022.pdf){:rel="nofollow"}
+By [Amélie Benoit](https://twitter.com/ameliebenoit33), Senior Software Engineer @ Busbud  
+[Slides](https://raw.githubusercontent.com/abenoit/react-states/main/React%20dans%20tous%20ses%20e%CC%81tats%20-%20Devoxx%202022.pdf)
 
 ## State of the Art
 
@@ -15,7 +15,7 @@ States in React are application or component memory behaviors. They are defined 
 
 Every React component holds their own state. When two components wish to share their state with each other, they must
 communicate up to their closest common ancestor then back to each other. While this approach of passing state from one
-component to its parent or child works, it is inefficient and does not scale. That's where [Redux](https://redux.js.org/){:rel="nofollow"}
+component to its parent or child works, it is inefficient and does not scale. That's where [Redux](https://redux.js.org/)
 comes in.
 
 Redux was created in 2015, two years after React itself. Redux is predictable as it is based on pure functions
@@ -26,9 +26,9 @@ While Redux and React go well together, Redux works with other JavaScript framew
 
 ## Searching for alternatives
 
-For some demos, check out this [GitHub project](https://github.com/abenoit/react-states){:rel="nofollow"}.
+For some demos, check out this [GitHub project](https://github.com/abenoit/react-states).
 
-Over the years, the community has created practices around Redux, ones that shaped [Redux Toolkit](https://redux-toolkit.js.org/){:rel="nofollow"}.
+Over the years, the community has created practices around Redux, ones that shaped [Redux Toolkit](https://redux-toolkit.js.org/).
 This solution is opinionated, which makes it ideal when needs in terms of state management are basic. Does it make a
 difference compared to native React though? Well yes considering you still have to pass state as props in native React.
 Unless...
@@ -37,12 +37,12 @@ Unless you start using contemporary practices such as component composition. Wha
 that gets shared in a component tree? Other components would all refer to that one. That is the approach chosen by
 Bootstrap.
 
-A second, more elegant alternative would be [React Context](https://reactjs.org/docs/context.html){:rel="nofollow"}.
+A second, more elegant alternative would be [React Context](https://reactjs.org/docs/context.html).
 Context presents itself as a component tree wrapper containing state that any deep child can retrieve, thus
 shortcircuiting the whole parent-child prop passing. However, the immutability of state often causes undesired component
 rerendering which is avoidable but worsens development experience.
 
-Enters [Recoil](https://recoiljs.org/){:rel="nofollow"}, which has been developed by Facebook specifically for React,
+Enters [Recoil](https://recoiljs.org/), which has been developed by Facebook specifically for React,
 which lowers the barrier of entry for new users. Recoil uses two main concepts:
 
 - Atoms, which are state fragments with a default value. You can update and subscribe to Atoms;
@@ -50,7 +50,7 @@ which lowers the barrier of entry for new users. Recoil uses two main concepts:
   when Atom values change;
 - Hooks implement asynchronous requests.
 
-Recoil natively supports React constructs such as [React.Suspense](https://reactjs.org/docs/react-api.html#reactsuspense){:rel="nofollow"},
+Recoil natively supports React constructs such as [React.Suspense](https://reactjs.org/docs/react-api.html#reactsuspense),
 which again greatly simplifies the code: no more effects, loading or state management. UI state finally manages UI. Even
 getting to the same point as native React or Redux is easier, that is how productive one can get when using Recoil.
 
@@ -67,14 +67,14 @@ What to choose depends on the problem you are trying to solve:
 - Many other solutions exist. State management is definitely not a solved problem today. The solution really depends on
   the problem you are trying to solve.
 
-To increase the signal to noise ratio when it comes to UI state and data cache, you could use [React Query](https://react-query.tanstack.com/){:rel="nofollow"}
-and [Redux Toolkit Query](https://redux-toolkit.js.org/tutorials/rtk-query){:rel="nofollow"}. When it comes to UI state,
+To increase the signal to noise ratio when it comes to UI state and data cache, you could use [React Query](https://react-query.tanstack.com/)
+and [Redux Toolkit Query](https://redux-toolkit.js.org/tutorials/rtk-query). When it comes to UI state,
 do not be afraid of drilldown. React's own state is often sufficient for these simple states.
 
 ## Questions and Answers
 ### What happens when a Recoil Selector malfunctions?
 
-You can use [Error Boundaries](https://reactjs.org/docs/error-boundaries.html){:rel="nofollow"} to contain errors within
+You can use [Error Boundaries](https://reactjs.org/docs/error-boundaries.html) to contain errors within
 a given component tree. Selectors should detect async errors by themselves nevertheless we still recommend testing these
 claims.
 

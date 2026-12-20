@@ -4,7 +4,7 @@ title: "Index me baby!"
 ---
 
 By Nerea Enrique, PHP Engineer @ ekino  
-[Slides repository](https://github.com/Curryed/search){:rel="nofollow"}
+[Slides repository](https://github.com/Curryed/search)
 
 ## Search engines
 
@@ -20,7 +20,7 @@ results. This is akin to a librarian which will find and fetch books based on a 
 ## Some Maths
 
 Indexing and retrieval is based on scoring documents. There are many ranking functions designed to optimize the speed
-and accuracy of the search such as [BM25](https://en.wikipedia.org/wiki/Okapi_BM25){:rel="nofollow"} —Best Matching 25—,
+and accuracy of the search such as [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) —Best Matching 25—,
 but here we will focus on a simple yet functional one. We will need to define the following indicators:
 
 - **Inverse Document Frequency** is the relevance of a term compared to a document base. It is computed by dividing the total number of documents by the number of documents containing the search term, then applying a log function;
@@ -64,9 +64,9 @@ similarity is a complex feature for indexes.
 
 ### What are some alternatives to Elasticsearch?
 
-Alternatives to [Elasticsearch](https://www.elastic.co/elasticsearch){:rel="nofollow"} include [OpenSearch](https://opensearch.org/){:rel="nofollow"},
-[Meilisearch](https://www.meilisearch.com/){:rel="nofollow"}, [Apache Solr](https://solr.apache.org/){:rel="nofollow"}, [Apache Lucene](https://lucene.apache.org/){:rel="nofollow"}
-and [Fuse.js](https://www.fusejs.io/){:rel="nofollow"}.
+Alternatives to [Elasticsearch](https://www.elastic.co/elasticsearch) include [OpenSearch](https://opensearch.org/),
+[Meilisearch](https://www.meilisearch.com/), [Apache Solr](https://solr.apache.org/), [Apache Lucene](https://lucene.apache.org/)
+and [Fuse.js](https://www.fusejs.io/).
 
 ### Is it possible to create custom analyzers?
 

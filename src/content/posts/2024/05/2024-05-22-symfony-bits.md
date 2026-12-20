@@ -6,12 +6,12 @@ title: "Bits about Symfony"
 ## Unlock the Power of Time: Discover the Symfony Scheduler Component
 
 By Kélian Bousquet, Developer @ SensioLabs  
-[Slides](https://afup.symfony-scheduler.kelianbousquet.com/){:rel="nofollow"}
+[Slides](https://afup.symfony-scheduler.kelianbousquet.com/)
 
 Before diving into the Component, let's mention that the idea is nothing new. In Windows, the Task Scheduler component
 has been around since 1995. The universally famous "cron" utility in Unix/Linux systems dates back to the 70s, having
 been designed at Bell Labs. These two options still see massive use to this day, especially cron. If you are not
-familiar with the cron syntax, head to [Crontab Guru](https://crontab.guru/){:rel="nofollow"} to design your
+familiar with the cron syntax, head to [Crontab Guru](https://crontab.guru/) to design your
 five-component cron schedules.
 
 ### The Symfony Scheduler Component
@@ -27,7 +27,7 @@ plain PHP code! The Symfony framework follows this release cycle:
 - New releases come out every six months in May and November. This leads to one major version being released every two
   years.
 
-There are 73 Symfony components today. [Scheduler](https://symfony.com/doc/current/scheduler.html){:rel="nofollow"} has
+There are 73 Symfony components today. [Scheduler](https://symfony.com/doc/current/scheduler.html) has
 been introduced with Symfony 6.3, released in May 2023. Guillaume Loulier, a SensioLabs developer who is also the
 first to pass the Symfony 7 certification, is the author of that component.
 
@@ -41,18 +41,18 @@ messages that it then forwards to Messenger.
 To run the component, execute `php bin/console messenger:consume scheduler_schedulename`. Scheduler starts waiting for
 messages. There are multiple ways to implement this component, including a more generic one. Here are some options:
 
-- Periodic triggers with the [`#[AsPeriodicTask]`](https://symfony.com/doc/current/scheduler.html#asperiodictask-example){:rel="nofollow"}
+- Periodic triggers with the [`#[AsPeriodicTask]`](https://symfony.com/doc/current/scheduler.html#asperiodictask-example)
   annotation. It supports a start, end and a jitter attribute to avoid load spikes during common task processing
   periods;
 - Custom handlers require more work with the implementation of a class implementing `ScheduleProviderInterface` and
   annotated with `#[AsSchedule]` and a second class annotated with `#[AsMessageHandler]` which is in charge of
   processing the messages;
-- To decide when a Task should be triggered, use [Custom Triggers](https://symfony.com/doc/current/scheduler.html#custom-triggers){:rel="nofollow"}.
+- To decide when a Task should be triggered, use [Custom Triggers](https://symfony.com/doc/current/scheduler.html#custom-triggers).
   They require a class that implements `TriggerInterface` where the public method `getNextRunDate` determines the next
   trigger date after a given `DateTimeImmutable`. The class annotated with `#[AsSchedule]` must consume this trigger in
   its public `getSchedule` method.
 
-Debugging time-based implementations requires special tooling. [faketime](https://github.com/wolfcw/libfaketime){:rel="nofollow"}
+Debugging time-based implementations requires special tooling. [faketime](https://github.com/wolfcw/libfaketime)
 is a good option. `faketime 'someValidISODateTime' php bin/console debug:scheduler` will print a table listing
 schedules, providers and their next run date. This command supports passing a custom date or specifying the schedule to
 check for.
@@ -94,7 +94,7 @@ It can be configured thanks to the Messenger component. There, you can also set 
 ## This is GotenbergBundle
 
 By Adrien Roches, Developer @ SensioLabs  
-[Slides](https://neirda24.github.io/meetup-gotenberg-bundle){:rel="nofollow"}
+[Slides](https://neirda24.github.io/meetup-gotenberg-bundle)
 
 [Gotenberg](https://gotenberg.dev/) is a Docker-based API that generates PDFs from HTML, Markdown, Word, LibreOffice,
 Excel documents and so on. It can merge files, capture screenshots, edit metadata and more! Its notable competitors are
@@ -103,7 +103,7 @@ fpdf (bad Developer eXperience), wkhtmltopdf (Critical vulnerabilities, don't us
 
 ### SDK
 
-Gotenberg has a [PHP SDK](https://github.com/gotenberg/gotenberg-php){:rel="nofollow"} acting as an API client.
+Gotenberg has a [PHP SDK](https://github.com/gotenberg/gotenberg-php) acting as an API client.
 Developers must pay attention as assets have to be added to document generation invocations and must be included with a
 relative link in the HTML. Moreover, the invocation must be completely static. There is no way to generate table rows
 from an array, even the configuration is static. Fortunately the SDK is framework-agnostic, which is also unfortunate as
@@ -163,7 +163,7 @@ integration with the Profiler in Debug mode and virtually all Gotenberg options 
 To use Twig within the Bundle, you'll need to invoke
 `$this->gotenberg->html()->content("myfile.twig")->fileName("my-file.pdf")->generate()`. Builder-like APIs make code
 readable linearly and can be part of good DX. Autocompletion is the other part of a good experience and this is
-accomplished using [PhpStorm Hashes](https://www.jetbrains.com/help/phpstorm/symfony-creating-helper-functions.html#hashes){:rel="nofollow"},
+accomplished using [PhpStorm Hashes](https://www.jetbrains.com/help/phpstorm/symfony-creating-helper-functions.html#hashes),
 which, when added to code comments and with the addition of metadata file, guide PhpStorm's autocompletions. Constants
 would go into a `.phpstorm.meta.php` file. Its syntax is terrible, the behavior is not guaranteed by the IDE and the
 integration is far from complete.

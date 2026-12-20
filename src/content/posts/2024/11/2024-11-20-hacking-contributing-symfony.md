@@ -4,10 +4,10 @@ title: "I hacked then contributed to Symfony"
 ---
 
 By Andoni Larzabal, PHP developer @ Conserto  
-[Slides](https://slides.com/andonilarzabal/j-ai-contribue-a-symfony-c4a4c6){:rel="nofollow"}
+[Slides](https://slides.com/andonilarzabal/j-ai-contribue-a-symfony-c4a4c6)
 
 The story starts with a project where a Zend component returned XML that needed to be updated by a Symfony app with one
-requirement: never using [CDATA sections](https://en.wikipedia.org/wiki/CDATA#CDATA_sections_in_XML){:rel="nofollow"}.
+requirement: never using [CDATA sections](https://en.wikipedia.org/wiki/CDATA#CDATA_sections_in_XML).
 CDATA allows escaping content that could be considered valid XML. In this case, the XML consumers did not support CDATA
 and adding support would require significantly more engineering effort than avoiding including them in the first place.
 
@@ -21,12 +21,12 @@ more than one of them.
 No decoration is possible: that method is private. Here are some alternatives:
 
 - Modifying the code in the dependencies directory: nope, it would be replaced on the next reinstall;
-- Suggesting the change in a GitHub issue on the [Symfony project](https://github.com/symfony/symfony){:rel="nofollow"}:
+- Suggesting the change in a GitHub issue on the [Symfony project](https://github.com/symfony/symfony):
   that might take too long for anything to happen;
 - Hack the code using namespacing to circumvent the issue.
 
 Indeed, the code used namespacing but invoked `preg_match` without the leading prefix "\\" which meant that, by default,
-PHP looks for that function in the current namespace before defaulting to the [runtime function of the same name](https://www.php.net/manual/en/function.preg-match.php){:rel="nofollow"}.
+PHP looks for that function in the current namespace before defaulting to the [runtime function of the same name](https://www.php.net/manual/en/function.preg-match.php).
 This overloading works but is risky: this hack can cause unexpected results from the uninformed user point of view,
 which in turn may lead to maintenance issues. Furthermore, it cannot be trusted: if the class code changes in just the
 wrong way, the hack stops working. No choice then: contributing to the core is inevitable.
@@ -40,7 +40,7 @@ The implementation is where it starts to get interesting: you will need to be co
 working from a dedicated branch in your fork. Commit your changes to that branch, add tests and documentation, submit
 the Pull Request and then wait for the review. This first experience will introduce you to the contribution workflow and
 good code hygiene. Indeed, tests are a good habit. If you wish to learn more about the Symfony community, visit the
-following page: [https://symfony.com/community](https://symfony.com/community){:rel="nofollow"}.
+following page: [https://symfony.com/community](https://symfony.com/community).
 
 Once the Pull Request has been reviewed and accepted, expect an email stating the contribution has been merged to the
 core! Contributing truly is for everyone: there is no minimum lines of code or skills and the GitHub repository has
@@ -68,7 +68,7 @@ direction.
 
 ### Are there other alternatives rather than contributing?
 
-Well yes, you could patch vendors with [Composer Patches](https://www.cweagans.net/project/composer-patches/){:rel="nofollow"}
+Well yes, you could patch vendors with [Composer Patches](https://www.cweagans.net/project/composer-patches/)
 and a Git diff file.
 
 ### More about the missing "\\" in preg_match

@@ -27,7 +27,7 @@ Infrastructure as Code is awesome and should be the standard in every organizati
 - Untracked resources created outside of the provisioning loop may lead to undesirable side effects like differences
   between stages.
 
-Kubernetes-based Infrastructure as Code solutions such as [Crossplane](https://www.crossplane.io){:rel="nofollow"}
+Kubernetes-based Infrastructure as Code solutions such as [Crossplane](https://www.crossplane.io)
 are designed to reduce the prevalence of these issues.
 
 ### Crossplane
@@ -50,15 +50,15 @@ of the managed resources, Crossplane will reset the resource configuration to it
 
 #### Deeper under the hood
 
-Crossplane creates a set of [CustomResourceDefinitions (CRDs)](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/){:rel="nofollow"}
+Crossplane creates a set of [CustomResourceDefinitions (CRDs)](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/)
 once installed. It won't immediately be able to provision Cloud resources, as this requires authorization from the Cloud
 provider. However, it's possible to replicate what would happen in a real AWS Account by additionally setting up
-[Minikube](https://minikube.sigs.k8s.io){:rel="nofollow"} and [LocalStack](https://www.localstack.cloud){:rel="nofollow"}.
-For real environments, we would create a Crossplane [ProviderConfig](https://docs.crossplane.io/latest/packages/providers/#provider-configuration){:rel="nofollow"}
+[Minikube](https://minikube.sigs.k8s.io) and [LocalStack](https://www.localstack.cloud).
+For real environments, we would create a Crossplane [ProviderConfig](https://docs.crossplane.io/latest/packages/providers/#provider-configuration)
 to configure the connection to the Cloud provider.
 
 Crossplane is not limited to adding infrastructure, it can also import existing resources by "Observing" them through
-[managementPolicies](https://docs.crossplane.io/latest/managed-resources/managed-resources/#managementpolicies){:rel="nofollow"}.
+[managementPolicies](https://docs.crossplane.io/latest/managed-resources/managed-resources/#managementpolicies).
 Once the resource has been properly configured, the managementPolicy can be adapted so that Crossplane can act on the
 resource.
 
@@ -146,11 +146,11 @@ resources manually doesn't cut it because Helm only manages resources created by
 scratch either in a production environment. So is all hope lost?
 
 Not really, but only because the etcd database was backed up. Restoring the service required extracting the right data
-and manually applying the missing resources with a Shell script. Solutions such as [Velero](https://velero.io){:rel="nofollow"}
+and manually applying the missing resources with a Shell script. Solutions such as [Velero](https://velero.io)
 can protect against these kinds of incidents, if only they are installed before they happen.
 
-There are alternate solutions: if the deployments were automated through [Argo CD](https://argo-cd.readthedocs.io/en/stable/){:rel="nofollow"}
-or [Flux](https://fluxcd.io){:rel="nofollow"}, the source of truth would have moved from Kubernetes-managed resources
+There are alternate solutions: if the deployments were automated through [Argo CD](https://argo-cd.readthedocs.io/en/stable/)
+or [Flux](https://fluxcd.io), the source of truth would have moved from Kubernetes-managed resources
 to Git. By the way Argo CD is compatible with Helm but does not use Helm under the hood while Flux does! Flux is
 thus exposed to some Helm issues. In any case, GitOps prevents certain classes of issues but are not effective against
 all of them.
@@ -161,7 +161,7 @@ that a release happened.
 #### Two VirtualServices, one URL
 
 An Ingress is a Kubernetes resource that enables connectivity from the outside world to services within the cluster.
-This is like a reverse proxy but for Kubernetes. A VirtualService is basically the same thing specific to [Istio](https://istio.io){:rel="nofollow"}.
+This is like a reverse proxy but for Kubernetes. A VirtualService is basically the same thing specific to [Istio](https://istio.io).
 
 This story is about a microservice developed specifically for an iteration of a yearly event. Each year, a new one is
 developed and hosted in Kubernetes. In these situations, developers tend to copy-paste code to avoid having to redo
@@ -172,16 +172,16 @@ Half of the network calls to the service responded with 4xx and the rest with 5x
 it should have been. This was caused by a load balancing mechanism similar to a round robin from the Ingress controller
 to the two VirtualServices. There is no definitive fix, however there are solutions to validate manifests before
 applying them: ValidatingAdmissionWebhooks and ValidatingAdmissionPolicies
-([documentation](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/){:rel="nofollow"}).
+([documentation](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)).
 
-While they are not very ops-friendly today, solutions like [Open Policy Agent](https://www.openpolicyagent.org){:rel="nofollow"}
-and [Kyverno](https://kyverno.io){:rel="nofollow"} implement the specification well enough that such issues can be
+While they are not very ops-friendly today, solutions like [Open Policy Agent](https://www.openpolicyagent.org)
+and [Kyverno](https://kyverno.io) implement the specification well enough that such issues can be
 prevented with custom rules.
 
 #### Certificate Authority expiry
 
 In Kubernetes, all system communication is encrypted. Managed Kubernetes offerings hide this from administrators, but in
-clusters deployed manually with tools such as [kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/){:rel="nofollow"}
+clusters deployed manually with tools such as [kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/)
 cluster administrators must monitor certificate renewal even though it is automated by default.
 
 In this story, certificates were _manually_ managed, which must be avoided when possible. Certificates were about to
@@ -207,14 +207,14 @@ Renewing certificates manually is far from simple as it requires following a seq
 Don't manage certificates manually unless you **really** have a good reason to. Monitor your certificates regardless of
 if their renewal is automated or not, put calendar events if you need to. If you are developing an app that talks with
 Kubernetes components using a ServiceAccount, don't use the long-lived token issued with the Service Account and
-generate time-bound tokens using the [TokenRequest API](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-request-v1/){:rel="nofollow"}.
-Finally, you may use [enix/x509-certificate-exporter](https://github.com/enix/x509-certificate-exporter){:rel="nofollow"}
+generate time-bound tokens using the [TokenRequest API](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-request-v1/).
+Finally, you may use [enix/x509-certificate-exporter](https://github.com/enix/x509-certificate-exporter)
 to monitor your certificates' expiration.
 
 #### systemd, where are you?
 
 In this story, a manually deployed cluster was being migrated to a kubeadm one. The intentions were commendable: Ubuntu
-22.04 (latest stable at the time), [Cilium CNI](https://cilium.io/use-cases/cni/){:rel="nofollow"}, baremetal nodes,
+22.04 (latest stable at the time), [Cilium CNI](https://cilium.io/use-cases/cni/), baremetal nodes,
 immutable infrastructure (cattle, rather than pets) and GitOps-managed apps.
 
 During the migrations, nodes only became responsive on their management IP and the other network interfaces were down.
@@ -230,7 +230,7 @@ updates on every node of the cluster.
 
 Whether you like it or not, you cannot delete systemd and should not stop updating your nodes. However, you could set up
 your systems differently: creating a secure base image, testing it and deploying it in a rolling update. Ideally, you
-might prefer minimalistic OSes like [Talos Linux](https://www.talos.dev){:rel="nofollow"} or [Flatcar Container Linux](https://www.flatcar.org){:rel="nofollow"},
+might prefer minimalistic OSes like [Talos Linux](https://www.talos.dev) or [Flatcar Container Linux](https://www.flatcar.org),
 which only contain the absolute minimum to run containers and cannot be modified at runtime.
 
 ### Takeaways

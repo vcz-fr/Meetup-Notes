@@ -3,19 +3,19 @@ categories: ["meetups/bdx-js"]
 title: "Don't listen to Twitter: GraphQL is cool again!"
 ---
 
-By [Jean-Yves Couët](https://twitter.com/jycouet){:rel="nofollow"}, Founder @ Dynamic Process  
+By [Jean-Yves Couët](https://twitter.com/jycouet), Founder @ Dynamic Process  
 
 ## A little bit of history
 
-A long time ago, communication between services used [SOAP](https://en.wikipedia.org/wiki/SOAP){:rel="nofollow"}
-(Simple Object Access Protocol). [REST](https://en.wikipedia.org/wiki/Representational_state_transfer){:rel="nofollow"}
+A long time ago, communication between services used [SOAP](https://en.wikipedia.org/wiki/SOAP)
+(Simple Object Access Protocol). [REST](https://en.wikipedia.org/wiki/Representational_state_transfer)
 (Representational state transfer) came soon after, to better organize APIs and interactions. REST was closely followed
-by [OData](https://en.wikipedia.org/wiki/Open_Data_Protocol){:rel="nofollow"} (Open Data Protocol) to simplify
+by [OData](https://en.wikipedia.org/wiki/Open_Data_Protocol) (Open Data Protocol) to simplify
 interoperability and discoverability.
 
-GraphQL was created in 2012 at Facebook and opensourced in 2015. Today, it freely lives on thanks to the [GraphQL Foundation](https://graphql.org/foundation/){:rel="nofollow"}.
+GraphQL was created in 2012 at Facebook and opensourced in 2015. Today, it freely lives on thanks to the [GraphQL Foundation](https://graphql.org/foundation/).
 
-Finally came [tRPC](https://trpc.io/){:rel="nofollow"} which for TypeScript backends and frontends allows types be
+Finally came [tRPC](https://trpc.io/) which for TypeScript backends and frontends allows types be
 shared across the boundary! It is an excellent piece of technology and yet, as it does not cover the full spectrum of
 what GraphQL can accomplish, GraphQL is still cool!
 
@@ -29,7 +29,7 @@ No matter the frontend or backend language, GraphQL will work identically. You w
 respectively describe the data you want to fetch and mutate. "Mutating" is more appropriate for the datastore as a
 mutation can create, update or delete data.
 
-You can learn more about GraphQL by reading [this documentation](https://graphql.org/learn/){:rel="nofollow"}.
+You can learn more about GraphQL by reading [this documentation](https://graphql.org/learn/).
 
 Historically, backends held the responsibility of hosting application code, data and views. Having everything close has
 practicality as some frameworks strongly bind views to data and add checks to ensure the view does not display undefined
@@ -44,11 +44,11 @@ translate complex experiences as a result. Could a frontend be pre-rendered in a
 meta-frameworks come in: SvelteKit, Next.js, Nuxt handle Server-Side Rendering then bind the application state
 client-side. This is the best of both worlds.
 
-Enters [Houdini](https://houdinigraphql.com/){:rel="nofollow"}.
+Enters [Houdini](https://houdinigraphql.com/).
 
 ## Demos
 
-The [Graph*i*QL Playground](https://github.com/graphql/graphiql){:rel="nofollow"} is a staple in GraphQL environments. It is an
+The [Graph*i*QL Playground](https://github.com/graphql/graphiql) is a staple in GraphQL environments. It is an
 equivalent of REST's Swagger interactive documentation page. GraphiQL Playground comes with auto-completion, interactive
 querying and the ability to discover types and fields with keyboard shortcuts. Much like an IDE but with data.
 
@@ -74,7 +74,7 @@ Other directives exist, such as `@paginate`. This one takes arguments to facilit
   interaction;
 - `@paginate (mode: Infinite)` which works identically but keep data that has already been retrieved.
 
-This is what's missing in tRPC: use cases. And if you want to know more about Houdini, go read [the documentation](https://houdinigraphql.com){:rel="nofollow"}!
+This is what's missing in tRPC: use cases. And if you want to know more about Houdini, go read [the documentation](https://houdinigraphql.com)!
 
 ## Questions and Answers
 ### Has it been difficult to keep up with Svelte's frequent changes?
@@ -85,7 +85,7 @@ for Houdini in the end.
 ### How did you become a contributor?
 
 Jean-Yves got into SvelteKit soon after its inception and has been dabbling with GraphQL since 2016 or 2017. This was
-the perfect occasion to integrate GraphQL to SvelteKit with [KitQL](https://www.kitql.dev/){:rel="nofollow"}.
+the perfect occasion to integrate GraphQL to SvelteKit with [KitQL](https://www.kitql.dev/).
 
 Soon after, he has been introduced with Houdini's core maintainer, who had a totally different approach to the same use
 cases. The relationship worked out and the ideas from both projects were consolidated into Houdini.

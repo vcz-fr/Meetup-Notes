@@ -86,12 +86,12 @@ The tools above were all used in the iconic _"I have a dream"_ speech by Martin 
 
 #### What are some good books to learn more about speech?
 
-- _Bien parler en public_, Laura Sibony ([link](https://www.marabout.com/livre/bien-parler-en-public-9782501150859/){:rel="nofollow"})
-- _Porter sa voix - S'affirmer par la parole_, Stéphane de Freitas, Gaëlle Rolin ([link](https://www.lerobert.com/essais-et-litterature/grand-oral/essais/porter-sa-voix-s-affirmer-par-la-parole-9782321012900.html){:rel="nofollow"})
-- _Le Pouvoir rhétorique_, Clément Viktorovitch ([link](https://www.seuil.com/ouvrage/le-pouvoir-rhetorique-clement-viktorovitch/9782021465877){:rel="nofollow"})
-- _How to be Heard: Secrets for Powerful Speaking and Listening_, Julian Treasure ([link](https://howtobeheardbook.com/){:rel="nofollow"})
-- _L’Atelier slam_, Julien Barret, Lyor, Rouda ([link](https://julienbarret.com/livres-podcasts-videos-articles/latelier-slam/){:rel="nofollow"})
-- TED Talks by Chris Anderson ([link](https://www.ted.com/speakers/chris_anderson_ted){:rel="nofollow"})
+- _Bien parler en public_, Laura Sibony ([link](https://www.marabout.com/livre/bien-parler-en-public-9782501150859/))
+- _Porter sa voix - S'affirmer par la parole_, Stéphane de Freitas, Gaëlle Rolin ([link](https://www.lerobert.com/essais-et-litterature/grand-oral/essais/porter-sa-voix-s-affirmer-par-la-parole-9782321012900.html))
+- _Le Pouvoir rhétorique_, Clément Viktorovitch ([link](https://www.seuil.com/ouvrage/le-pouvoir-rhetorique-clement-viktorovitch/9782021465877))
+- _How to be Heard: Secrets for Powerful Speaking and Listening_, Julian Treasure ([link](https://howtobeheardbook.com/))
+- _L’Atelier slam_, Julien Barret, Lyor, Rouda ([link](https://julienbarret.com/livres-podcasts-videos-articles/latelier-slam/))
+- TED Talks by Chris Anderson ([link](https://www.ted.com/speakers/chris_anderson_ted))
 
 #### What is the source of the public speaking hobby?
 
@@ -126,13 +126,13 @@ thing to do, so it proceeded without formal validation from the top.
 
 Comes September and another bad news struck: the budget cuts also affects the mobile apps maintenance. The "mobility"
 team had to learn about a dozen of technologies from the Android and Apple ecosystems to keep the apps from decaying.
-Or... they could implement a hybrid app that could work for both ecosystems using technologies like [Cordova](https://cordova.apache.org/){:rel="nofollow"} or [Xamarin](https://xamarin.github.io/){:rel="nofollow"}.
+Or... they could implement a hybrid app that could work for both ecosystems using technologies like [Cordova](https://cordova.apache.org/) or [Xamarin](https://xamarin.github.io/).
 
 October 2015, and the tasks came back. Also with them a presentation of the API redesign effort, which was announced as
 75% complete in just 90 days. The architects could not believe it and criticized the design decisions, even though the
 feedback was overwhelmingly positive and the project validated!
 
-In March 2015, the release of [React Native](https://reactnative.dev/){:rel="nofollow"} shook the tech world! 
+In March 2015, the release of [React Native](https://reactnative.dev/) shook the tech world! 
 Internally, it led to slides and meetings with the CIO. Risks were analyzed, insider information from the React Native
 team, return on investment and alternatives were considered. The truly convincing slide was the one that dived into
 three scenarios: no app redesign, separate native apps and React Native. Plus one more thing: introduce React on the web

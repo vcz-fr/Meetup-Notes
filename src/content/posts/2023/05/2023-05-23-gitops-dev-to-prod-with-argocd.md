@@ -3,7 +3,7 @@ categories: ["meetups/ippevents"]
 title: "GitOps: From dev to prod with Argo CD"
 ---
 
-By [Vivien Maleze](https://twitter.com/VMaleze){:rel="nofollow"}, Architect @ Ippon Technologies  
+By [Vivien Maleze](https://twitter.com/VMaleze), Architect @ Ippon Technologies  
 
 ## X as Code
 
@@ -25,8 +25,8 @@ real time. Current Push deployments can only go so far.
 Alternatives exist and one of them is the Pull deployment: the code versioning system becomes the single source of truth
 that is actively monitored by deployment agents. These agents synchronize infrastructure state with the code versioning
 system and hold the access that they require to provision applications thus simplifying security and operations across
-the board. [Argo CD](https://argoproj.github.io/cd/){:rel="nofollow"} is one of such tools and natively works with [Helm](https://helm.sh/){:rel="nofollow"}
-and [Kustomize](https://kustomize.io/){:rel="nofollow"}.
+the board. [Argo CD](https://argoproj.github.io/cd/) is one of such tools and natively works with [Helm](https://helm.sh/)
+and [Kustomize](https://kustomize.io/).
 
 The Pull deployment model also simplifies responsibility sharing: developers are responsible for the service and its
 packaging and operators are responsible for the deployment. Specific deployment tooling is now integrated with the

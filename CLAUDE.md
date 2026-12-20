@@ -40,7 +40,7 @@ were kept identical to the Jekyll site.
 | `src/content/groups/<id>.md` | Meetup groups: `collection` (matches the posts' `categories`), `human-name`, optional intro text |
 | `src/content.config.ts` | Collections. Post ids keep the raw path (no slugify) so the filename can be parsed |
 | `src/lib/posts.ts` | Post URL, date, plain text, word count and reading time (170 wpm), date formats |
-| `src/lib/kramdown-ial.mjs` | Sätteri mdast plugin for kramdown's `{:rel="nofollow"}` after links and images |
+| `src/lib/nofollow.mjs` | Sätteri mdast plugin: `rel="nofollow"` on every link outside vcz.fr |
 | `src/layouts/Base.astro` | The only layout: `<head>` (SEO, canonical, feed link, JSON-LD), header |
 | `src/pages/` | Home (renders `README.md`), `[...post].astro`, `meetups/`, `search.astro`, `404.astro` |
 | `src/pages/_<name>.js` | A page's scripts, next to it and bundled by Vite: `_search.js` and the vendored `_fuse.min.js` |
@@ -65,7 +65,8 @@ were kept identical to the Jekyll site.
 - **Feed ids:** Atom entry ids are the post URL without `.html`, as jekyll-feed made them. Changing them makes feed
   readers show every entry as unread again.
 - **kramdown leftovers in posts:**
-  - `{:rel="nofollow"}` is handled by `src/lib/kramdown-ial.mjs`. Links without it get no `nofollow`, on purpose.
+  - Don't write `{:rel="nofollow"}`: `src/lib/nofollow.mjs` adds it to every link outside vcz.fr and its subdomains,
+    and kramdown attribute lists are no longer parsed, so one would show as text.
   - Definition lists (`: definition`) are enabled in `astro.config.mjs`.
   - Liquid does not run: link other posts by root-relative URL, not `{% post_url %}`.
 - **Astro 7's Markdown processor is Sätteri,** not unified: remark/rehype plugins don't apply. A Sätteri plugin is a
@@ -73,7 +74,7 @@ were kept identical to the Jekyll site.
 - **CommonMark is stricter than kramdown:** a sub-list under `1.` needs 3 spaces of indent, tables need a `|---|` row,
   a line starting with `2019.` becomes a list, and switching between `-` and `*` starts a new list.
 - **Heading ids** (github-slugger) matched kramdown's on every existing post. External deep links depend on them.
-- **Markdown cache:** Astro caches rendered Markdown. After changing `src/lib/kramdown-ial.mjs`, delete `.astro` and
+- **Markdown cache:** Astro caches rendered Markdown. After changing `src/lib/nofollow.mjs`, delete `.astro` and
   `node_modules/.astro` before building.
 - **Search:** `search.astro` imports `src/pages/_search.js`, which imports the vendored `_fuse.min.js`; Vite bundles
   both. Fuse is deliberately not an npm dependency. Upgrade by copying `dist/fuse.min.mjs` from the npm package over

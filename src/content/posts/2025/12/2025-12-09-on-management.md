@@ -78,7 +78,7 @@ situations:
 These are situations where information loss caused by writing is actually detrimental to the organization. Writing is by
 definition low-fidelity and relies on culture and biases to communicate messages. Meeting each other is essential and
 can lift miscommunications. A good read on this: [_La Carte des différences culturelles: 8 clés pour travailler à
-l'international_](https://www.editions-tredaniel.com/la-carte-des-differences-culturelles-p-9690.html){:rel="nofollow"},
+l'international_](https://www.editions-tredaniel.com/la-carte-des-differences-culturelles-p-9690.html),
 by Erin Meyer.
 
 Being fully remote does not help when most of the team is located in a wildly different time zone. This is the case

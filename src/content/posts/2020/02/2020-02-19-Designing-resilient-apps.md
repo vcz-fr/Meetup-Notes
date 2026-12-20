@@ -3,7 +3,7 @@ categories: ["meetups/afup-bdx"]
 title: "Designing resilient apps in 2020"
 ---
 
-By [Mickaël Andrieu](https://twitter.com/AndrieuMickael){:rel="nofollow"}, Software architect & Instructor
+By [Mickaël Andrieu](https://twitter.com/AndrieuMickael), Software architect & Instructor
 
 ## The recent history of PrestaShop
 
@@ -56,7 +56,7 @@ answers, you might knock again, then a third time, etc. The way you knock, your 
 social contract and in turn of your own Circuit Breaker.
 
 ![How a Circuit Breaker works](/assets/global/2020-02-19_Designing-resilient-apps/circuit-breaker.png)  
-How a Circuit Breaker works, credits: [PrestaShop/circuit-breaker](https://github.com/PrestaShop/circuit-breaker/){:rel="nofollow"}
+How a Circuit Breaker works, credits: [PrestaShop/circuit-breaker](https://github.com/PrestaShop/circuit-breaker/)
 
 In the best scenario, the circuit is said to be **closed** and the covered system to be open. When facing
 unavailability, the circuit applies a degraded behavior. It is then said to be **open** and the covered system to be
@@ -68,16 +68,16 @@ present a degraded mode to the requester.
 
 ## In PHP
 
-By the end of 2017, only one library implemented the **Circuit Breaker pattern**: [Ganesha](https://github.com/ackintosh/ganesha){:rel="nofollow"}.
-However, its architecture was not satisfactory enough. This led to the implementation of [PrestaShop/circuit-breaker](https://github.com/PrestaShop/circuit-breaker/){:rel="nofollow"},
+By the end of 2017, only one library implemented the **Circuit Breaker pattern**: [Ganesha](https://github.com/ackintosh/ganesha).
+However, its architecture was not satisfactory enough. This led to the implementation of [PrestaShop/circuit-breaker](https://github.com/PrestaShop/circuit-breaker/),
 now in use in more than 150k websites!
 
-[Resiliency](https://github.com/loveOSS/resiliency){:rel="nofollow"} is another implementation derived from
+[Resiliency](https://github.com/loveOSS/resiliency) is another implementation derived from
 **circuit-breaker**. Refreshed, more promising and easy to install: `composer require love-oss/resiliency`.
 
 Resiliency operates around four major components:
 
-- An HTTP client: [Guzzle](https://github.com/guzzle/guzzle){:rel="nofollow"} by default;
+- An HTTP client: [Guzzle](https://github.com/guzzle/guzzle) by default;
 - A persistent storage for the Circuit Breaker state;
 - A configuration object for values such as timeouts;
 - An event dispatcher to add behaviors.
@@ -91,7 +91,7 @@ The chosen HTTP client must handle HTTP as well as HTTPS and support timeouts. R
 Guzzle 7 and Symfony HTTP Client.
 
 PHP processes die after the end of each request but the Circuit Breaker pattern requires remembering a state. To that
-end, Resiliency supports in-memory persistence that can be used in tests or with an async PHP installation, files, [Doctrine ORM](https://www.doctrine-project.org/){:rel="nofollow"},
+end, Resiliency supports in-memory persistence that can be used in tests or with an async PHP installation, files, [Doctrine ORM](https://www.doctrine-project.org/),
 Memcached, Redis, etc. This is rendered possible thanks to the usage of the Symfony Cache component.
 
 ## Testing
@@ -117,7 +117,7 @@ It is URL-based and creates a different circuit breaker per URL, excluding resou
 
 ### Is it possible to generalize Resiliency to any external call instead of just HTTP?
 
-There is a good example about that in C#: [Polly](https://github.com/App-vNext/Polly){:rel="nofollow"}. By the way,
+There is a good example about that in C#: [Polly](https://github.com/App-vNext/Polly). By the way,
 Resiliency takes inspiration from that library, notably its event system, Isolation and Reset behaviors.
 
 ### Is Resiliency still maintained?

@@ -1,4 +1,4 @@
-[![CC BY-ND 4.0](/assets/global/cc-by-nd-4.0.png)](http://creativecommons.org/licenses/by-nd/4.0/){:rel="nofollow"}
+[![CC BY-ND 4.0](/assets/global/cc-by-nd-4.0.png)](http://creativecommons.org/licenses/by-nd/4.0/)
 
 This repository contains the notes I have taken during events and conferences I attended. They are not exhaustive and
 may contain more than what was presented live.
@@ -21,4 +21,4 @@ The contents of this repository are placed under the CC BY-ND 4.0 license.
 
 ## Acknowledgements
 
-* License Markdown: [https://github.com/idleberg/Creative-Commons-Markdown](https://github.com/idleberg/Creative-Commons-Markdown){:rel="nofollow"}
+* License Markdown: [https://github.com/idleberg/Creative-Commons-Markdown](https://github.com/idleberg/Creative-Commons-Markdown)

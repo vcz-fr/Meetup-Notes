@@ -5,9 +5,9 @@ title: "CI/CD & HPC"
 
 ## CI/CD: Five million workers
 
-By [Benjamin Coenen](https://twitter.com/BnJ25){:rel="nofollow"}, Software developer @ OVH  
-By [Richard Le Terrier](https://twitter.com/richardlte){:rel="nofollow"}, Software engineer @ OVH - [Personal website](https://richardlt.github.io/){:rel="nofollow"}  
-By [Steven Guiheux](https://twitter.com/sguiheux){:rel="nofollow"}, Software developer @ OVH
+By [Benjamin Coenen](https://twitter.com/BnJ25), Software developer @ OVH  
+By [Richard Le Terrier](https://twitter.com/richardlte), Software engineer @ OVH - [Personal website](https://richardlt.github.io/)  
+By [Steven Guiheux](https://twitter.com/sguiheux), Software developer @ OVH
 
 ### History
 
@@ -45,7 +45,7 @@ No tool available at the time could match all of these needs. OVH chose to devel
 
 ### Continuous Delivery Service
 
-[100% open source](https://github.com/ovh/cds){:rel="nofollow"}, developed in Go and Angular. Derives from the needs of
+[100% open source](https://github.com/ovh/cds), developed in Go and Angular. Derives from the needs of
 OVH and CI/CD's literature. It reached the point where CDS currently deploys CDS!
 
 **Flexibility**
@@ -103,12 +103,12 @@ documentation.
 
 Code-level tests avoid regressions and bugs. Packaging induce portability, reproducibility, quick deployment.
 Integration and High-level testing reproduces use cases, API calls, CLI commands. You can automate all of this and more
-with tools like [Newman](https://github.com/postmanlabs/newman){:rel="nofollow"} and [Venom](https://github.com/ovh/venom){:rel="nofollow"}.
-Write documentation, build and publish it from GitLab with [Slate](https://github.com/lord/slate){:rel="nofollow"} or [Sphinx](http://www.sphinx-doc.org/en/stable/){:rel="nofollow"}.
+with tools like [Newman](https://github.com/postmanlabs/newman) and [Venom](https://github.com/ovh/venom).
+Write documentation, build and publish it from GitLab with [Slate](https://github.com/lord/slate) or [Sphinx](http://www.sphinx-doc.org/en/stable/).
 
 For your deployments, orchestrate your applications and the infrastructure running them. Always think about managed
 solutions, they are often more cost-efficient, scalable and resilient than running everything by yourself. Also use
-templates for your deployments: with [Helm](https://helm.sh/){:rel="nofollow"}, you can redeploy services on Kubernetes without
+templates for your deployments: with [Helm](https://helm.sh/), you can redeploy services on Kubernetes without
 reinventing the wheel every time. You can also learn how to use hooks to automate database migrations and pre-post
 deployment tasks.
 
@@ -123,7 +123,7 @@ solve runner scalability issues and work on a canary release system.
 
 ## Is HPC cloudable?
 
-By [Benjamin Barthe](https://twitter.com/b4mb0u){:rel="nofollow"}, HPC expert @ Atos
+By [Benjamin Barthe](https://twitter.com/b4mb0u), HPC expert @ Atos
 
 ### Presentation
 
@@ -136,7 +136,7 @@ like low-latency networks and protocols (InfiniBand, Omni-Path Architecture, Bul
 microsecond latencies!). Similarly, to spend more time computing, it is necessary to sometimes store billions of files, at
 times reaching an Exabyte (1000 Petabytes or 1M Terabytes) and operate on them at speeds ranging from 100GBps to 1TBps.
 
-Currently, the most powerful supercomputer on Earth listed on [Top500](https://www.top500.org/){:rel="nofollow"}, the
+Currently, the most powerful supercomputer on Earth listed on [Top500](https://www.top500.org/), the
 reference in the domain, is Summit, which totals 143PFlops, consumes just shy of 10MW, stores 250PB of files which
 transit at speeds of 2.5TBps!
 

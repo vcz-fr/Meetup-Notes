@@ -3,17 +3,17 @@ categories: ["meetups/okiwi"]
 title: "Software craftsmanship: Back to basics"
 ---
 
-By [Frédéric Faure](https://twitter.com/ffaure32/){:rel="nofollow"}, @ Zenika - [Slides](https://www.slideshare.net/ffaure32/okiwi-software-craftsmanship-back-to-basics){:rel="nofollow"}
+By [Frédéric Faure](https://twitter.com/ffaure32/), @ Zenika - [Slides](https://www.slideshare.net/ffaure32/okiwi-software-craftsmanship-back-to-basics)
 
 Some good reads:
-- [The Pragmatic Programmer](https://www.oreilly.com/library/view/the-pragmatic-programmer/020161622X/){:rel="nofollow"},
+- [The Pragmatic Programmer](https://www.oreilly.com/library/view/the-pragmatic-programmer/020161622X/),
   by Andrew Hunt and David Thomas
-- [The Software Craftsman](https://www.oreilly.com/library/view/the-software-craftsman/9780134052625/){:rel="nofollow"},
+- [The Software Craftsman](https://www.oreilly.com/library/view/the-software-craftsman/9780134052625/),
   by Sandro Mancuso
 
 ## Agile and Software Craftsmanship
 
-The [Agile Manifesto](https://agilemanifesto.org/){:rel="nofollow"} is at the heart of the Software Craftsmanship
+The [Agile Manifesto](https://agilemanifesto.org/) is at the heart of the Software Craftsmanship
 culture, so much that the names of great programmers co-signed it. The subsequent evolutions of the Agile community,
 like the Scrum implementation, cast doubt on the effectiveness of Agile in organizations. The co-signers themselves
 denounced faulty practices such as Agile Certifications that diverted the ownership of the values from development teams
@@ -21,16 +21,16 @@ to managers.
 
 During his keynote of Agile 2008, Robert C. Martin proposed a fifth value for Agile and revised it to "Craftsmanship
 over Execution". He pointed out that most development teams add value without enough regards to their product quality.
-Soon after, the [Software Craftsmanship Manifesto](http://manifesto.softwarecraftsmanship.org/){:rel="nofollow"} was
+Soon after, the [Software Craftsmanship Manifesto](http://manifesto.softwarecraftsmanship.org/) was
 born. Even though it did not take over Agile, its ideas are still present and relevant today.
 
-The founding ideas of Software Craftsmanship are much like the good points of the *[Compagnons du Devoir](https://en.wikipedia.org/wiki/Compagnons_du_Devoir){:rel="nofollow"}*:
+The founding ideas of Software Craftsmanship are much like the good points of the *[Compagnons du Devoir](https://en.wikipedia.org/wiki/Compagnons_du_Devoir)*:
 community, support and learning. To achieve a high quality of work, you need to know the tools you are using, softwares
 and physical. Rather than judging the work of others, you need to consider their ecosystem and position at the time they
-created it, as the [Prime Directive](http://agileretrospectivewiki.org/index.php?title=The_Prime_Directive){:rel="nofollow"}
+created it, as the [Prime Directive](http://agileretrospectivewiki.org/index.php?title=The_Prime_Directive)
 in Agile teaches us.
 
-Most of the ideas of the Agile philosophy were already implemented in [eXtreme Programming](http://www.extremeprogramming.org/){:rel="nofollow"}.
+Most of the ideas of the Agile philosophy were already implemented in [eXtreme Programming](http://www.extremeprogramming.org/).
 Scrum itself has many similarities with XP and organizations tend to naturally use a mix of Scrum and XP. eXtreme
 Programming is often disregarded because of its name, even though "extreme" is only referring to the best practices.
 
@@ -44,7 +44,7 @@ All developers should have experience in everything but should also possess thei
 **Code review**
 
 : "You are not your code". A person can be completely different depending on their mental state, their maturity, etc.
-Reviews are a good occasion to abandon one's ego. Apply the commandments of [Egoless programming](https://blog.codinghorror.com/the-ten-commandments-of-egoless-programming/){:rel="nofollow"}
+Reviews are a good occasion to abandon one's ego. Apply the commandments of [Egoless programming](https://blog.codinghorror.com/the-ten-commandments-of-egoless-programming/)
 on a daily basis.
 
 **Pair programming**
@@ -64,14 +64,14 @@ variety of situations: code style, Agile, workflow, etc.
 **TDD**
 
 : Red, Green, Blue. Never underestimate refactoring. Refactoring does not only apply to code: tests also need to be
-refactored. Structure your tests with Given-When-Then. A good read: [SourceMaking](https://sourcemaking.com/){:rel="nofollow"}
+refactored. Structure your tests with Given-When-Then. A good read: [SourceMaking](https://sourcemaking.com/)
 
 **Refactoring**
 
 : "Refactor Mercilessly". Always reflect your intentions with your code and minimize duplications. When facing legacy
-code, identify the simplest violation, fix it and iterate. Good read: [Working Effectively with Legacy Code](https://www.oreilly.com/library/view/working-effectively-with/0131177052/){:rel="nofollow"},
+code, identify the simplest violation, fix it and iterate. Good read: [Working Effectively with Legacy Code](https://www.oreilly.com/library/view/working-effectively-with/0131177052/),
 by Michael Feathers.  
-In case of dire legacy situations, you can use [Golden Master Testing](https://michaelfeathers.silvrback.com/characterization-testing){:rel="nofollow"},
+In case of dire legacy situations, you can use [Golden Master Testing](https://michaelfeathers.silvrback.com/characterization-testing),
 also called Characterization Testing, to think about your legacy as a black box and map out how it works by adding
 tests. The produced set of tests becomes your reference that you will work to eliminate over time by migrating to better
 practices as this technique leads to tests that are hard to maintain.
@@ -85,7 +85,7 @@ planned.
 **Documentation**
 
 : Document if and only if you will use the documentation. If it is not read or updated, do not invest time on it.
-Document yourself with the practices of [Living Documentation](https://livingdoco.com/){:rel="nofollow"}.
+Document yourself with the practices of [Living Documentation](https://livingdoco.com/).
 
 **CI/CD**
 
@@ -107,7 +107,7 @@ You might encounter the following acronyms during your daily tasks. Understand t
 - **YAGNI**: You aren't gonna need it. Do not anticipate needs or over-engineer your solutions just for the sake of
   genericity;
 - **SOLID**: Single responsibility, Open–closed, Liskov substitution, Interface segregation, Dependency inversion.
-  Decouple your code responsibly. [Kevlin Henney](http://kevlin.eu){:rel="nofollow"} made a talk about [SOLID principles deconstruction](https://www.youtube.com/watch?v=tMW08JkFrBA){:rel="nofollow"};
+  Decouple your code responsibly. [Kevlin Henney](http://kevlin.eu) made a talk about [SOLID principles deconstruction](https://www.youtube.com/watch?v=tMW08JkFrBA);
 - **DDD**: Domain-Driven Design. Try to create a common language between the development and the client.
 
 ### Attitude
@@ -116,10 +116,10 @@ Here are some key elements that, applied by everyone in a development team, can 
 - **The scout rule**: Leave the code better than when you find it. This applies between any two points in time;
 - **Egoless programming**: Mentioned before in this presentation. It is a set of points that can be used to live with
   better peace of mind as a programmer;
-- **Broken window theory**: [An explanation of the theory](https://www.britannica.com/topic/broken-windows-theory){:rel="nofollow"}.
+- **Broken window theory**: [An explanation of the theory](https://www.britannica.com/topic/broken-windows-theory).
   Applied to software engineering, this theory is the belief that sooner or later, issues left unchecked lead to more
   serious violations of code practices;
-- **The Stone Soup**: Originally a [folk story](https://en.wikipedia.org/wiki/Stone_Soup){:rel="nofollow"}, the Stone
+- **The Stone Soup**: Originally a [folk story](https://en.wikipedia.org/wiki/Stone_Soup), the Stone
   Soup tells us that we need to share and collaborate at our scale to reach something bigger. We all should behave in
   exemplar ways, participating in workshops, teaching, sharing knowledge and pulling everyone upwards. Crafts swap is a
   good way to apply this on a larger scale: two different companies exchanging team members can teach them new sets of

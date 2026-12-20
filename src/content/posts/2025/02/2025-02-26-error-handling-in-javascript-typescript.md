@@ -4,7 +4,7 @@ title: "Error management in JavaScript and TypeScript"
 ---
 
 By Clément Ollivier, Frontend Staff Engineer @ HelloAsso  
-[Slides](https://gestion-erreurs-js.clem.codes/){:rel="nofollow"}
+[Slides](https://gestion-erreurs-js.clem.codes/)
 
 ## Anatomy of an error
 
@@ -68,7 +68,7 @@ error-handling code, creating a self-sustaining loop. For this situation, there 
 - Implement non-critical side effects such as telemetry with dead simple code;
 - Use `try {} catch {}` blocks with empty `catch` statements to prevent the looping behavior;
 - Implement an asynchronous version of the side effect to reduce any impact on the main process of the app and handle
-  errors. This can be a valid use case for [Web Beacons](https://developer.mozilla.org/en-US/docs/Web/API/Beacon_API){:rel="nofollow"}.
+  errors. This can be a valid use case for [Web Beacons](https://developer.mozilla.org/en-US/docs/Web/API/Beacon_API).
 
 Error handling in your code is as important as business logic; there is a balance to strike to allow the user to
 continue using the app while handling the error on the background. This requires implementing solid exception handling
@@ -77,7 +77,7 @@ responsibility segregation in a way that most errors can be handled locally and 
 up with added context. Note that if the top context cannot handle the error, the program automatically stops.
 
 A `try {} catch {}` block can execute multiple statements but will stop at the first one. This can be useful in the
-context of complex procedures that require proper client-side cleanup if one instruction fails. [Robert C. Martin](https://en.wikipedia.org/wiki/Robert_C._Martin){:rel="nofollow"}
+context of complex procedures that require proper client-side cleanup if one instruction fails. [Robert C. Martin](https://en.wikipedia.org/wiki/Robert_C._Martin)
 recommends implementing proper exception mechanisms, to avoid `null` and to implement exception handling before business
 logic. Unfortunately for JavaScript and TypeScript developers, it is not possible at the time to indicate in a function
 signature that it may throw an exception. This issue has been identified and discussed at length within the community
@@ -88,10 +88,10 @@ Exceptions are standard within JavaScript and interrupt the program flow as expe
 and are not suited for collectable errors such as form validation issues. This makes them suitable for critical errors
 and code consumed by third parties.
 
-Rust has two options for proper error handling as described [here](https://doc.rust-lang.org/std/macro.panic.html){:rel="nofollow"}:
+Rust has two options for proper error handling as described [here](https://doc.rust-lang.org/std/macro.panic.html):
 
 - The `panic!()` macro;
-- The `Result<T,E>` type ([documentation](https://doc.rust-lang.org/std/result/){:rel="nofollow"}), which is a template
+- The `Result<T,E>` type ([documentation](https://doc.rust-lang.org/std/result/)), which is a template
 Enum that can contain either a value or an error depending on the execution of a function.
 
 The `Result` type in Rust is interesting, because it implements a recoverable error mechanism for functions. It could be
@@ -105,12 +105,12 @@ Fail = { ok: false, error: Error }
 
 This pattern can be extended by adding functions to convert any function return to a `Result` instance. Such a
 function would implement a `try {} catch {}` block with basic error handling. While more errors become collectable,
-throwing exceptions does not interrupt flow anymore. If this pattern looks interesting, check out [NeverThrow](https://github.com/supermacro/neverthrow){:rel="nofollow"}.
+throwing exceptions does not interrupt flow anymore. If this pattern looks interesting, check out [NeverThrow](https://github.com/supermacro/neverthrow).
 
 Let's conclude with a slight mention of functional programming, which is based on principles of predictability and
 immutability. Functional programming is a mind-bending field that may be unsuited for Junior Software Engineers, but it
-does have implementations in JavaScript such as [fp-ts](https://gcanti.github.io/fp-ts/){:rel="nofollow"}, [ramda](https://ramdajs.com){:rel="nofollow"}
-and [Sanctuary](https://sanctuary.js.org){:rel="nofollow"}. This pattern yields a different error handling implementation
+does have implementations in JavaScript such as [fp-ts](https://gcanti.github.io/fp-ts/), [ramda](https://ramdajs.com)
+and [Sanctuary](https://sanctuary.js.org). This pattern yields a different error handling implementation
 based on chained calls and return matching.
 
 Functional programming has a steep learning curve but supports interrupting the flow **and** handling collectable

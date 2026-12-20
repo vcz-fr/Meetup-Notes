@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
-import { kramdownIal } from './src/lib/kramdown-ial.mjs';
+import { nofollow } from './src/lib/nofollow.mjs';
 
 export default defineConfig({
   site: 'https://meetups.vcz.fr',
@@ -8,7 +8,7 @@ export default defineConfig({
   build: { format: 'preserve' },
   markdown: {
     processor: satteri({
-      mdastPlugins: [kramdownIal],
+      mdastPlugins: [nofollow],
       // kramdown syntax used in posts.
       features: { definitionList: true },
     }),

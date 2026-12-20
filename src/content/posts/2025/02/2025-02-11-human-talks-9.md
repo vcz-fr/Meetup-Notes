@@ -20,7 +20,7 @@ design can convince of its importance.
 
 Second comes _Data_. Indeed, rather than receiving information from data analysts and reflecting them visually, why
 can't designers trace the information back to the source, learn to read it even if just basically and to contextualize
-it? This requires learning about new tools such as [Mixpanel](https://mixpanel.com){:rel="nofollow"}.
+it? This requires learning about new tools such as [Mixpanel](https://mixpanel.com).
 
 Being proactive is key: invite yourself to meetings, show your work, intercept and challenge roadmaps and help people
 work together! To that effect, you can add context to the work because you know the users and can communicate the right
