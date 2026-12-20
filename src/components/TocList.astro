@@ -1,0 +1,20 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+export interface TocNode extends MarkdownHeading {
+  children: TocNode[];
+}
+
+const { nodes } = Astro.props as { nodes: TocNode[] };
+---
+
+<ul>
+  {
+    nodes.map((node) => (
+      <li>
+        <a href={`#${node.slug}`}>{node.text}</a>
+        {node.children.length > 0 && <Astro.self nodes={node.children} />}
+      </li>
+    ))
+  }
+</ul>

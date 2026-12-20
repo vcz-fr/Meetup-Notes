@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const groups = (await getCollection('groups')).sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<Base title="Meetup groups">
+  <article class="prose">
+    <h1>Meetup groups</h1>
+    <ul class="group-list">
+      {
+        groups.map((group) => (
+          <li>
+            <a href={`/meetups/${group.id}.html`}>{group.data['human-name']}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Base>

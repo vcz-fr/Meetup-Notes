@@ -1,0 +1,31 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, xmlDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getCollection('groups')).map((group) => ({ params: { group: group.id }, props: { group } }));
+}
+
+const { group } = Astro.props as { group: CollectionEntry<'groups'> };
+const { Content } = await render(group);
+const posts = (await getPosts()).filter((post) => post.categories.includes(group.data.collection));
+const name = group.data['human-name'];
+---
+
+<Base title={name}>
+  <article class="prose">
+    <h1>{name}</h1>
+    <Content />
+    <ol class="post-list" reversed>
+      {
+        posts.map((post) => (
+          <li>
+            <time datetime={xmlDate(post.date)}>{formatDate(post.date)}</time>
+            <a href={post.url}>{post.entry.data.title}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </article>
+</Base>

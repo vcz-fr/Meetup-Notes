@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Search">
+  <div class="search-wrapper">
+    <h1>Search Meetups</h1>
+    <div class="search-box">
+      <label class="visually-hidden" for="search-input">Search meetup notes</label>
+      <input type="search" id="search-input" placeholder="Type to start searching..." autocomplete="off" />
+      <span id="search-status" class="status-indicator" aria-live="polite"></span>
+    </div>
+    <div id="search-results" class="results-container" aria-live="polite"></div>
+  </div>
+</Base>
+
+<script is:inline type="module" src="/assets/js/search.js"></script>
+
+<style is:global>
+  .search-wrapper {
+    max-width: var(--measure);
+    margin: 0 auto;
+  }
+  .search-wrapper h1 {
+    text-align: center;
+  }
+  .search-box {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font: inherit;
+    color: inherit;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+  }
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .status-indicator {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .result-item {
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .result-item h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+  }
+  .result-item .meta {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .result-item .excerpt {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+  }
+  .result-item .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .category-tag {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--code-bg);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  /* Show 15 results, the rest behind the "Show more" button. */
+  .results-container:not(.expanded) .result-item:nth-child(n + 16) {
+    display: none;
+  }
+  .no-results {
+    text-align: center;
+    color: var(--muted);
+  }
+  .show-more-btn {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 0.75rem 2rem;
+    font: inherit;
+    color: var(--bg);
+    background: var(--fg);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,4 @@
+[tools]
+# Node.js of Cloudflare Pages build image v3
+# Source: https://developers.cloudflare.com/pages/configuration/build-image/
+node = "22.23.4"

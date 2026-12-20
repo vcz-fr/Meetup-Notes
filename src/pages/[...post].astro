@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import { formatDate, getPosts, readingTime, xmlDate, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { post: post.path }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content, headings } = await render(post.entry);
+const minutes = readingTime(post.words);
+---
+
+<Base title={post.entry.data.title} description={post.text.slice(0, 160)} published={post.date}>
+  <article class="prose h-entry">
+    <header>
+      <h1 class="p-name">{post.entry.data.title}</h1>
+      <p class="meta">
+        <time class="dt-published" datetime={xmlDate(post.date)}>{formatDate(post.date)}</time>
+        {` · ${minutes} minute${minutes > 1 ? 's' : ''} read`}
+      </p>
+    </header>
+    <Toc headings={headings} />
+    <div class="e-content">
+      <Content />
+    </div>
+  </article>
+</Base>
