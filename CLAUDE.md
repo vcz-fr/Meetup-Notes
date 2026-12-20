@@ -29,6 +29,8 @@ were kept identical to the Jekyll site.
 - Legibility comes first: one comfortable column, system fonts, high contrast, light and dark themes, readable on a
   phone. Code blocks and tables scroll horizontally instead of overflowing.
 - **Baseline widely available** by default. A newly available feature needs a fallback or the owner's approval.
+  Vite rewrites CSS down to `vite.build.cssTarget` in `astro.config.mjs`, a dated snapshot of that line: move it
+  forward when using a newer feature, or the build silently polyfills or flattens it.
 
 ## Layout
 
@@ -46,6 +48,7 @@ were kept identical to the Jekyll site.
 | `src/components/Toc*.astro` | Table of contents nested from the rendered headings |
 | `src/styles/global.css` | All site CSS, plus Shiki's dark-theme switch |
 | `public/assets/global/`, `public/assets/slides/` | Post images and slide files, linked from posts by absolute path |
+| `public/_headers` | Cloudflare Pages response headers: Content-Security-Policy, immutable caching of `/_astro/*` |
 
 ## Pitfalls
 
@@ -77,6 +80,9 @@ were kept identical to the Jekyll site.
   `_fuse.min.js`. `content.json`, which it reads, is shaped like the Jekyll version, as is `stats.json`; keep both
   shapes stable. `_search.js` injects `content` with `innerHTML`, so `content` keeps HTML entities encoded, as
   Jekyll's `strip_html` did: never decode them there.
+- **Content-Security-Policy** (`public/_headers`): same-origin resources only, plus inline styles.
+  An external image, an inline script or an embed is blocked until the policy allows it. `astro preview` ignores
+  `_headers`: test the policy on a Pages preview deploy.
 - **Licence notices:** Vite's minifier drops every comment, including Fuse's own `/** … */` banner. `astro.config.mjs`
   keeps legal comments, so `_search.js` carries Fuse's notice as a `/*! … */` comment; keep it when editing.
 - **Node:** `mise.toml` pins 22.23.4, the default Node of Cloudflare's build image v3. Cloudflare doesn't read

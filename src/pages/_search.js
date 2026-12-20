@@ -50,7 +50,8 @@ import Fuse from './_fuse.min.js';
             statusIndicator.textContent = 'Error loading data.';
         } finally {
             isLoading = false;
-            statusIndicator.textContent = '';
+            // Keep the result count set by initFuse's search, or the error message.
+            if (statusIndicator.textContent === 'Loading...') statusIndicator.textContent = '';
         }
     }
 
@@ -96,6 +97,7 @@ import Fuse from './_fuse.min.js';
         // Check char constraint
         if (query.length < MIN_CHARS) {
             resultsContainer.innerHTML = '';
+            statusIndicator.textContent = '';
             updateURL('');
             return;
         }
@@ -108,6 +110,7 @@ import Fuse from './_fuse.min.js';
     }
 
     function renderResults(results) {
+        statusIndicator.textContent = results.length ? `${results.length} result${results.length > 1 ? 's' : ''}` : '';
         if (results.length === 0) {
             resultsContainer.innerHTML = '<div class="no-results">No results found.</div>';
             resultsContainer.classList.remove('expanded');
@@ -116,7 +119,10 @@ import Fuse from './_fuse.min.js';
 
         const html = results.map(result => {
             const doc = result.item;
-            const dateStr = doc.date ? new Date(doc.date).toLocaleDateString() : '';
+            // Same format as post pages; UTC, or dates shift by a day west of Greenwich.
+            const dateStr = doc.date
+                ? new Date(doc.date).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })
+                : '';
 
             let tagsHtml = '';
             if (doc.categories && doc.categories.length > 0) {
@@ -165,6 +171,7 @@ import Fuse from './_fuse.min.js';
         // Rule: Do nothing (clear results) if less than 3 chars
         if (query.length < MIN_CHARS) {
             resultsContainer.innerHTML = '';
+            statusIndicator.textContent = '';
             updateURL('');
             return;
         }

@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers: https://developers.cloudflare.com/pages/configuration/headers/
+# HSTS, nosniff and Referrer-Policy already come from the Cloudflare zone.
+# 'unsafe-inline' styles: Astro inlines the CSS and Shiki colours code with style attributes.
+/*
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+
+# Vite's content-hashed bundles never change under the same name.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

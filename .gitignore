@@ -25,11 +25,12 @@
 
 # Static files, served as-is
 !/public/
+!/public/_headers
 !/public/**/
+!/public/**/*.avif
 !/public/**/*.ico
 !/public/**/*.jpg
 !/public/**/*.pdf
 !/public/**/*.png
 !/public/**/*.pptx
 !/public/**/*.txt
-!/public/**/*.webp

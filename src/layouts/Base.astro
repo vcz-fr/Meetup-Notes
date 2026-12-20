@@ -52,7 +52,7 @@ const jsonLd = {
     <header class="site-header">
       <a class="site-title" href="/">{SITE.title}</a>
       <nav aria-label="Site">
-        <a href="/search">Search</a>
+        <a href="/search" aria-current={Astro.url.pathname.startsWith('/search') ? 'page' : undefined}>Search</a>
       </nav>
     </header>
     <main id="main">

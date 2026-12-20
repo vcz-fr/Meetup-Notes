@@ -14,6 +14,13 @@ export default defineConfig({
     }),
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
   },
-  // Vite drops every comment when minifying: keep legal ones (/*! … */, @license) for bundled licence notices.
-  vite: { build: { rolldownOptions: { output: { comments: { legal: true } } } } },
+  vite: {
+    build: {
+      // Vite's default CSS target is an older Baseline snapshot that flattens nesting and polyfills light-dark().
+      // Baseline widely available as of 2026-12: browsers released by 2024-06. Move it forward from time to time.
+      cssTarget: ['chrome126', 'edge126', 'firefox127', 'safari17.5', 'ios17.5'],
+      // Vite drops every comment when minifying: keep legal ones (/*! … */, @license) for bundled licence notices.
+      rolldownOptions: { output: { comments: { legal: true } } },
+    },
+  },
 });

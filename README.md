@@ -1,4 +1,4 @@
-[![CC BY-ND 4.0](https://i.creativecommons.org/l/by-nd/4.0/88x31.png)](http://creativecommons.org/licenses/by-nd/4.0/){:rel="nofollow"}
+[![CC BY-ND 4.0](/assets/global/cc-by-nd-4.0.png)](http://creativecommons.org/licenses/by-nd/4.0/){:rel="nofollow"}
 
 This repository contains the notes I have taken during events and conferences I attended. They are not exhaustive and
 may contain more than what was presented live.

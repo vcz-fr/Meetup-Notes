@@ -22,26 +22,26 @@ import Base from '../layouts/Base.astro';
   .search-wrapper {
     max-width: var(--measure);
     margin: 0 auto;
-  }
-  .search-wrapper h1 {
-    text-align: center;
+    h1 {
+      text-align: center;
+    }
   }
   .search-box {
     position: relative;
     margin-bottom: 2rem;
-  }
-  .search-box input {
-    width: 100%;
-    padding: 0.9rem 1rem;
-    font: inherit;
-    color: inherit;
-    background: var(--bg);
-    border: 2px solid var(--border);
-    border-radius: 8px;
-  }
-  .search-box input:focus {
-    outline: none;
-    border-color: var(--accent);
+    input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font: inherit;
+      color: inherit;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+    }
   }
   .status-indicator {
     position: absolute;
@@ -57,25 +57,25 @@ import Base from '../layouts/Base.astro';
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
-  }
-  .result-item h3 {
-    margin: 0 0 0.25rem;
-    font-size: 1.2rem;
-  }
-  .result-item .meta {
-    display: block;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
-  }
-  .result-item .excerpt {
-    margin: 0 0 0.75rem;
-    color: var(--muted);
-  }
-  .result-item .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.2rem;
+    }
+    .meta {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .excerpt {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
   }
   .category-tag {
     font-size: 0.8rem;

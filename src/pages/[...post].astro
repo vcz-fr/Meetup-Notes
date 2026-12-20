@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import { formatDate, getPosts, readingTime, xmlDate, type Post } from '../lib/posts';
@@ -11,6 +11,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const { Content, headings } = await render(post.entry);
 const minutes = readingTime(post.words);
+// Every post has one category, matching one group's `collection`.
+const group = (await getCollection('groups')).find((g) => post.categories.includes(g.data.collection));
 ---
 
 <Base title={post.entry.data.title} description={post.text.slice(0, 160)} published={post.date}>
@@ -19,6 +21,7 @@ const minutes = readingTime(post.words);
       <h1 class="p-name">{post.entry.data.title}</h1>
       <p class="meta">
         <time class="dt-published" datetime={xmlDate(post.date)}>{formatDate(post.date)}</time>
+        {group && <> · <a href={`/meetups/${group.id}`}>{group.data['human-name']}</a></>}
         {` · ${minutes} minute${minutes > 1 ? 's' : ''} read`}
       </p>
     </header>
